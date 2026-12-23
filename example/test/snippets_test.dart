@@ -276,6 +276,60 @@ void main() {
     (tester) => mount(tester, const _StaggeredList()),
   );
   testWidgets('spring-trail', (tester) => mount(tester, const _SpringTrail()));
+  testWidgets('cart-flight', (tester) => mount(tester, const _CartFlight()));
+  testWidgets('price-drop', (tester) => mount(tester, const _PriceDrop()));
+  testWidgets('coupon-tear', (tester) => mount(tester, const _CouponTear()));
+  testWidgets(
+    'parcel-tracker',
+    (tester) => mount(tester, const _ParcelTracker()),
+  );
+  testWidgets(
+    'colorway-picker',
+    (tester) => mount(tester, const _ColorwayPicker()),
+  );
+  testWidgets(
+    'transfer-flow',
+    (tester) => mount(tester, const _TransferFlow()),
+  );
+  testWidgets('wallet-stack', (tester) => mount(tester, const _WalletStack()));
+  testWidgets('scan-frame', (tester) => mount(tester, const _ScanFrame()));
+  testWidgets('coin-jar', (tester) => mount(tester, const _CoinJar()));
+  testWidgets('budget-split', (tester) => mount(tester, const _BudgetSplit()));
+  testWidgets('route-trace', (tester) => mount(tester, const _RouteTrace()));
+  testWidgets('map-pin', (tester) => mount(tester, const _MapPin()));
+  testWidgets(
+    'marker-cluster',
+    (tester) => mount(tester, const _MarkerCluster()),
+  );
+  testWidgets('split-flap', (tester) => mount(tester, const _SplitFlap()));
+  testWidgets('compass-dial', (tester) => mount(tester, const _CompassDial()));
+  testWidgets(
+    'typing-bubble',
+    (tester) => mount(tester, const _TypingBubble()),
+  );
+  testWidgets(
+    'voice-recorder',
+    (tester) => mount(tester, const _VoiceRecorder()),
+  );
+  testWidgets(
+    'reaction-picker',
+    (tester) => mount(tester, const _ReactionPicker()),
+  );
+  testWidgets(
+    'delivery-ticks',
+    (tester) => mount(tester, const _DeliveryTicks()),
+  );
+  testWidgets('story-player', (tester) => mount(tester, const _StoryPlayer()));
+  testWidgets(
+    'spectrum-bars',
+    (tester) => mount(tester, const _SpectrumBars()),
+  );
+  testWidgets(
+    'waveform-scrubber',
+    (tester) => mount(tester, const _WaveformScrubber()),
+  );
+  testWidgets('vinyl-player', (tester) => mount(tester, const _VinylPlayer()));
+  testWidgets('lyric-line', (tester) => mount(tester, const _LyricLine()));
 }
 
 class _LoginEntrance extends StatefulWidget {
@@ -1943,5 +1997,583 @@ class _SpringTrailState extends State<_SpringTrail>
       ColoredBox(color: Colors.pink),
     ],
     child: const Scaffold(),
+  );
+}
+
+class _CartFlight extends StatefulWidget {
+  const _CartFlight();
+  @override
+  State<_CartFlight> createState() => _CartFlightState();
+}
+
+class _CartFlightState extends State<_CartFlight>
+    with TickerProviderStateMixin {
+  int _count = 0;
+
+  @override
+  Widget build(BuildContext context) => CartFlight(
+    duration: const Duration(milliseconds: 720),
+    lift: 90,
+    spin: -0.5,
+    child: Column(
+      children: [
+        CartTarget(
+          child: Badge.count(
+            count: _count,
+            child: const Icon(Icons.shopping_bag_outlined),
+          ),
+        ),
+        Builder(
+          builder: (context) => FilledButton(
+            onPressed: () => CartFlight.of(context).fly(
+              from: context,
+              child: const Icon(Icons.local_cafe, size: 40),
+              onLanded: () => setState(() => _count++),
+            ),
+            child: const Text('Add'),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+class _PriceDrop extends StatefulWidget {
+  const _PriceDrop();
+  @override
+  State<_PriceDrop> createState() => _PriceDropState();
+}
+
+class _PriceDropState extends State<_PriceDrop> with TickerProviderStateMixin {
+  bool _offer = false;
+
+  @override
+  Widget build(BuildContext context) => PriceDrop(
+    price: 84,
+    salePrice: _offer ? 62 : null,
+    duration: const Duration(milliseconds: 900),
+    saleColor: const Color(0xFFC2304A),
+  );
+}
+
+class _CouponTear extends StatefulWidget {
+  const _CouponTear();
+  @override
+  State<_CouponTear> createState() => _CouponTearState();
+}
+
+class _CouponTearState extends State<_CouponTear>
+    with TickerProviderStateMixin {
+  bool _used = false;
+
+  @override
+  Widget build(BuildContext context) => CouponTear(
+    torn: _used,
+    onTorn: () => setState(() => _used = true),
+    tearDistance: 90,
+    stubWidth: 96,
+    fallDuration: const Duration(milliseconds: 720),
+    stub: const Text('Use'),
+    child: const Center(child: Text('15% off')),
+  );
+}
+
+class _ParcelTracker extends StatefulWidget {
+  const _ParcelTracker();
+  @override
+  State<_ParcelTracker> createState() => _ParcelTrackerState();
+}
+
+class _ParcelTrackerState extends State<_ParcelTracker>
+    with TickerProviderStateMixin {
+  int _stage = 0;
+
+  @override
+  Widget build(BuildContext context) => ParcelTracker(
+    stages: const ['Packed', 'Sent', 'Nearby', 'Delivered'],
+    current: _stage,
+    hopHeight: 26,
+    parcelSize: 34,
+    duration: const Duration(milliseconds: 900),
+  );
+}
+
+class _ColorwayPicker extends StatefulWidget {
+  const _ColorwayPicker();
+  @override
+  State<_ColorwayPicker> createState() => _ColorwayPickerState();
+}
+
+class _ColorwayPickerState extends State<_ColorwayPicker>
+    with TickerProviderStateMixin {
+  int _color = 0;
+
+  @override
+  Widget build(BuildContext context) => ColorwayPicker(
+    colors: const [Color(0xFF8A3FA8), Color(0xFF4B7B4A), Color(0xFFC2562D)],
+    labels: const ['Plum', 'Moss', 'Rust'],
+    index: _color,
+    onChanged: (i) => setState(() => _color = i),
+    duration: const Duration(milliseconds: 760),
+    tint: 0.72,
+    builder: (context, color) => Icon(Icons.chair, size: 120, color: color),
+  );
+}
+
+class _TransferFlow extends StatefulWidget {
+  const _TransferFlow();
+  @override
+  State<_TransferFlow> createState() => _TransferFlowState();
+}
+
+class _TransferFlowState extends State<_TransferFlow>
+    with TickerProviderStateMixin {
+  TransferPhase _phase = TransferPhase.idle;
+
+  @override
+  Widget build(BuildContext context) => TransferFlow(
+    phase: _phase,
+    coins: 3,
+    arc: 34,
+    period: const Duration(milliseconds: 1500),
+    from: const CircleAvatar(child: Text('M')),
+    to: const CircleAvatar(child: Text('K')),
+    onResolved: () => setState(() => _phase = TransferPhase.idle),
+  );
+}
+
+class _WalletStack extends StatefulWidget {
+  const _WalletStack();
+  @override
+  State<_WalletStack> createState() => _WalletStackState();
+}
+
+class _WalletStackState extends State<_WalletStack>
+    with TickerProviderStateMixin {
+  int? _card;
+
+  @override
+  Widget build(BuildContext context) => WalletStack(
+    selected: _card,
+    onSelected: (i) => setState(() => _card = i),
+    peek: 54,
+    tuckedPeek: 12,
+    radius: 20,
+    labels: const ['Joint', 'Travel', 'Everyday'],
+    cards: const [
+      ColoredBox(color: Color(0xFF1E4D3A)),
+      ColoredBox(color: Color(0xFFE2A33B)),
+      ColoredBox(color: Color(0xFF2D3A8C)),
+    ],
+  );
+}
+
+class _ScanFrame extends StatefulWidget {
+  const _ScanFrame();
+  @override
+  State<_ScanFrame> createState() => _ScanFrameState();
+}
+
+class _ScanFrameState extends State<_ScanFrame> with TickerProviderStateMixin {
+  Rect? _code;
+
+  @override
+  Widget build(BuildContext context) => ScanFrame(
+    found: _code,
+    inset: 44,
+    cornerLength: 30,
+    lockDuration: const Duration(milliseconds: 620),
+    onLocked: () => debugPrint('Open the payment sheet'),
+    // Your camera preview goes here.
+    child: const ColoredBox(color: Colors.black, child: SizedBox.expand()),
+  );
+}
+
+class _CoinJar extends StatefulWidget {
+  const _CoinJar();
+  @override
+  State<_CoinJar> createState() => _CoinJarState();
+}
+
+class _CoinJarState extends State<_CoinJar> with TickerProviderStateMixin {
+  int _saved = 6;
+
+  @override
+  Widget build(BuildContext context) =>
+      CoinJar(count: _saved, capacity: 40, gravity: 2400, bounce: 0.32);
+}
+
+class _BudgetSplit extends StatefulWidget {
+  const _BudgetSplit();
+  @override
+  State<_BudgetSplit> createState() => _BudgetSplitState();
+}
+
+class _BudgetSplitState extends State<_BudgetSplit>
+    with TickerProviderStateMixin {
+  bool _split = false;
+
+  @override
+  Widget build(BuildContext context) => BudgetSplit(
+    expanded: _split,
+    onTap: () => setState(() => _split = !_split),
+    barHeight: 34,
+    rowHeight: 50,
+    duration: const Duration(milliseconds: 900),
+    shares: const [
+      BudgetShare('Rent', 980, Color(0xFF12704A)),
+      BudgetShare('Food', 520, Color(0xFFE2A33B)),
+      BudgetShare('Travel', 390, Color(0xFFD9583B)),
+      BudgetShare('Other', 260, Color(0xFF4C63C9)),
+    ],
+  );
+}
+
+class _RouteTrace extends StatefulWidget {
+  const _RouteTrace();
+  @override
+  State<_RouteTrace> createState() => _RouteTraceState();
+}
+
+class _RouteTraceState extends State<_RouteTrace>
+    with TickerProviderStateMixin {
+  double _progress = 0;
+
+  @override
+  Widget build(BuildContext context) => RouteTrace(
+    progress: _progress,
+    duration: const Duration(milliseconds: 2600),
+    smoothness: 1.00,
+    strokeWidth: 7,
+    points: const [
+      Offset(0.14, 0.78),
+      Offset(0.38, 0.44),
+      Offset(0.66, 0.2),
+      Offset(0.86, 0.16),
+    ],
+    // Your map widget goes here.
+    child: GestureDetector(onTap: () => setState(() => _progress = 1)),
+  );
+}
+
+class _MapPin extends StatefulWidget {
+  const _MapPin();
+  @override
+  State<_MapPin> createState() => _MapPinState();
+}
+
+class _MapPinState extends State<_MapPin> with TickerProviderStateMixin {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) => MapPin(
+    label: 'Cafe Lumen',
+    icon: Icons.local_cafe,
+    selected: _open,
+    onTap: () => setState(() => _open = !_open),
+    size: 44,
+    dropHeight: 120,
+    duration: const Duration(milliseconds: 820),
+  );
+}
+
+class _MarkerCluster extends StatefulWidget {
+  const _MarkerCluster();
+  @override
+  State<_MarkerCluster> createState() => _MarkerClusterState();
+}
+
+class _MarkerClusterState extends State<_MarkerCluster>
+    with TickerProviderStateMixin {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) => MarkerCluster(
+    expanded: _open,
+    onExpand: () => setState(() => _open = true),
+    bounce: 0.32,
+    duration: const Duration(milliseconds: 480),
+    showLinks: true,
+    markers: const [
+      ClusterMarker(
+        offset: Offset(-80, -50),
+        label: 'Pier',
+        child: Icon(Icons.sailing),
+      ),
+      ClusterMarker(
+        offset: Offset(76, -64),
+        label: 'Park',
+        child: Icon(Icons.park),
+      ),
+      ClusterMarker(
+        offset: Offset(10, 84),
+        label: 'Cafe',
+        child: Icon(Icons.local_cafe),
+      ),
+    ],
+  );
+}
+
+class _SplitFlap extends StatefulWidget {
+  const _SplitFlap();
+  @override
+  State<_SplitFlap> createState() => _SplitFlapState();
+}
+
+class _SplitFlapState extends State<_SplitFlap> with TickerProviderStateMixin {
+  String _city = 'LISBON';
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onTap: () => setState(() => _city = 'KYOTO'),
+    child: SplitFlap(
+      text: _city,
+      columns: 9,
+      flipDuration: const Duration(milliseconds: 90),
+      maxFlips: 9,
+      stagger: const Duration(milliseconds: 45),
+    ),
+  );
+}
+
+class _CompassDial extends StatefulWidget {
+  const _CompassDial();
+  @override
+  State<_CompassDial> createState() => _CompassDialState();
+}
+
+class _CompassDialState extends State<_CompassDial>
+    with TickerProviderStateMixin {
+  double _heading = 320;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onTap: () => setState(() => _heading += 45),
+    child: CompassDial(
+      heading: _heading,
+      bearing: 64,
+      size: 230,
+      bounce: 0.42,
+      duration: const Duration(milliseconds: 760),
+    ),
+  );
+}
+
+class _TypingBubble extends StatefulWidget {
+  const _TypingBubble();
+  @override
+  State<_TypingBubble> createState() => _TypingBubbleState();
+}
+
+class _TypingBubbleState extends State<_TypingBubble>
+    with TickerProviderStateMixin {
+  String? _text;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onTap: () => setState(() => _text = 'Ferry leaves at ten.'),
+    child: TypingBubble(
+      message: _text == null ? null : Text(_text!),
+      period: const Duration(milliseconds: 1200),
+      dotSize: 8,
+      duration: const Duration(milliseconds: 420),
+    ),
+  );
+}
+
+class _VoiceRecorder extends StatefulWidget {
+  const _VoiceRecorder();
+  @override
+  State<_VoiceRecorder> createState() => _VoiceRecorderState();
+}
+
+class _VoiceRecorderState extends State<_VoiceRecorder>
+    with TickerProviderStateMixin {
+  Duration? _sent;
+
+  @override
+  Widget build(BuildContext context) => VoiceRecorder(
+    height: 56,
+    cancelDistance: 110,
+    lockDistance: 76,
+    level: () => 0.6, // from your recorder, 0 to 1
+    onStart: () => debugPrint('Start recording'),
+    onSend: (length) => setState(() => _sent = length),
+    onCancel: () => setState(() => _sent = null),
+    child: Padding(
+      padding: const EdgeInsets.only(left: 20),
+      child: Text(_sent == null ? 'Message' : 'Sent ${_sent!.inSeconds} s'),
+    ),
+  );
+}
+
+class _ReactionPicker extends StatefulWidget {
+  const _ReactionPicker();
+  @override
+  State<_ReactionPicker> createState() => _ReactionPickerState();
+}
+
+class _ReactionPickerState extends State<_ReactionPicker>
+    with TickerProviderStateMixin {
+  int? _reaction;
+
+  @override
+  Widget build(BuildContext context) => ReactionPicker(
+    selected: _reaction,
+    onSelected: (i) => setState(() => _reaction = i),
+    itemSize: 44,
+    magnification: 0.50,
+    duration: const Duration(milliseconds: 520),
+    labels: const ['Love', 'Like', 'Laugh'],
+    reactions: const [
+      Icon(Icons.favorite, color: Colors.red),
+      Icon(Icons.thumb_up, color: Colors.blue),
+      Icon(Icons.sentiment_very_satisfied, color: Colors.amber),
+    ],
+    child: const Card(child: Text('We got the keys!')),
+  );
+}
+
+class _DeliveryTicks extends StatefulWidget {
+  const _DeliveryTicks();
+  @override
+  State<_DeliveryTicks> createState() => _DeliveryTicksState();
+}
+
+class _DeliveryTicksState extends State<_DeliveryTicks>
+    with TickerProviderStateMixin {
+  DeliveryStatus _status = DeliveryStatus.sending;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onTap: () => setState(() => _status = DeliveryStatus.read),
+    child: DeliveryTicks(
+      status: _status,
+      size: 84,
+      duration: const Duration(milliseconds: 380),
+      readColor: const Color(0xFF3D55E8),
+    ),
+  );
+}
+
+class _StoryPlayer extends StatefulWidget {
+  const _StoryPlayer();
+  @override
+  State<_StoryPlayer> createState() => _StoryPlayerState();
+}
+
+class _StoryPlayerState extends State<_StoryPlayer>
+    with TickerProviderStateMixin {
+  int _story = 0;
+
+  @override
+  Widget build(BuildContext context) => StoryPlayer(
+    count: 3,
+    storyDuration: const Duration(milliseconds: 2000),
+    barHeight: 3.5,
+    onChanged: (i) => setState(() => _story = i),
+    onFinished: () => debugPrint('Close after story $_story'),
+    builder: (context, i) => ColoredBox(color: Colors.primaries[i]),
+  );
+}
+
+class _SpectrumBars extends StatefulWidget {
+  const _SpectrumBars();
+  @override
+  State<_SpectrumBars> createState() => _SpectrumBarsState();
+}
+
+class _SpectrumBarsState extends State<_SpectrumBars>
+    with TickerProviderStateMixin {
+  List<double> _levels = List.filled(20, 0.4);
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onTap: () => setState(() => _levels = List.filled(20, 0.9)),
+    child: SpectrumBars(
+      levels: _levels, // from your audio engine
+      height: 190,
+      gap: 5,
+      release: 0.22,
+      capGravity: 1.6,
+    ),
+  );
+}
+
+class _WaveformScrubber extends StatefulWidget {
+  const _WaveformScrubber();
+  @override
+  State<_WaveformScrubber> createState() => _WaveformScrubberState();
+}
+
+class _WaveformScrubberState extends State<_WaveformScrubber>
+    with TickerProviderStateMixin {
+  double _position = 0.2;
+
+  @override
+  Widget build(BuildContext context) => WaveformScrubber(
+    samples: const [0.2, 0.5, 0.9, 0.4, 0.7, 0.3, 0.8, 0.6],
+    position: _position,
+    onSeek: (p) => setState(() => _position = p),
+    height: 110,
+    swell: 0.70,
+    reach: 34,
+    barWidth: 4,
+  );
+}
+
+class _VinylPlayer extends StatefulWidget {
+  const _VinylPlayer();
+  @override
+  State<_VinylPlayer> createState() => _VinylPlayerState();
+}
+
+class _VinylPlayerState extends State<_VinylPlayer>
+    with TickerProviderStateMixin {
+  bool _playing = false;
+
+  @override
+  Widget build(BuildContext context) => VinylPlayer(
+    playing: _playing,
+    onTap: () => setState(() => _playing = !_playing),
+    speed: 33.3,
+    slide: 0.52,
+    showArm: true,
+    size: 196,
+    cover: const ColoredBox(color: Colors.deepOrange),
+  );
+}
+
+class _LyricLine extends StatefulWidget {
+  const _LyricLine();
+  @override
+  State<_LyricLine> createState() => _LyricLineState();
+}
+
+class _LyricLineState extends State<_LyricLine> with TickerProviderStateMixin {
+  Duration _position = Duration.zero;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onTap: () => setState(() => _position += const Duration(milliseconds: 250)),
+    child: LyricLine(
+      position: _position,
+      lift: 5,
+      style: const TextStyle(fontSize: 38),
+      activeColor: const Color(0xFFFFB35C),
+      words: const [
+        LyricWord('Leave', Duration.zero, Duration(milliseconds: 500)),
+        LyricWord(
+          'the',
+          Duration(milliseconds: 500),
+          Duration(milliseconds: 700),
+        ),
+        LyricWord(
+          'lights',
+          Duration(milliseconds: 700),
+          Duration(milliseconds: 1600),
+        ),
+      ],
+    ),
   );
 }

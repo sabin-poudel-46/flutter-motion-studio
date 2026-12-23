@@ -45,6 +45,90 @@ enum MotionCategory {
     'Physics, particles, liquid and depth',
     Color(0xFFF0A93C),
     Color(0xFF1B2038),
+  ),
+  commerce(
+    'Shopping',
+    'Carts, prices, coupons and deliveries',
+    Color(0xFF8A3FA8),
+    Color(0xFFF1E0F7),
+  ),
+  finance(
+    'Finance',
+    'Transfers, wallets, budgets and savings',
+    Color(0xFF12704A),
+    Color(0xFFD5EFDF),
+  ),
+  travel(
+    'Maps and travel',
+    'Routes, markers, bearings and departures',
+    Color(0xFF0B6A9E),
+    Color(0xFFCFE9F5),
+  ),
+  messaging(
+    'Messaging',
+    'Typing, voice notes, reactions and stories',
+    Color(0xFF3D55E8),
+    Color(0xFFDEE4FF),
+  ),
+  media(
+    'Audio and media',
+    'Players, spectra, waveforms and lyrics',
+    Color(0xFFFF7F5C),
+    Color(0xFF211825),
+  ),
+  charts(
+    'Charts',
+    'Data that moves without losing its meaning',
+    Color(0xFF2B4C86),
+    Color(0xFFDFE8F3),
+  ),
+  learning(
+    'Learning',
+    'Quizzes, word building, handwriting and lessons',
+    Color(0xFFA85200),
+    Color(0xFFFFE8CB),
+  ),
+  wellness(
+    'Wellness',
+    'Breathing, hydration and effort',
+    Color(0xFF0D747D),
+    Color(0xFFD0EFEE),
+  ),
+  weather(
+    'Weather',
+    'Skies, sun and wind',
+    Color(0xFF35659A),
+    Color(0xFFD8E7F5),
+  ),
+  productivity(
+    'Productivity',
+    'Calendars, ordering, focus and streaks',
+    Color(0xFF6546C4),
+    Color(0xFFE9E2FC),
+  ),
+  gaming(
+    'Games',
+    'Prizes, levels, loot and rankings',
+    Color(0xFFFFC53D),
+    Color(0xFF251C42),
+  ),
+  security(
+    'Security',
+    'Scans, locks and hidden content',
+    Color(0xFF356B2E),
+    Color(0xFFE0EDD9),
+  ),
+  assistant(
+    'AI assistants',
+    'Listening, thinking, streaming and working',
+    Color(0xFFA596FF),
+    Color(0xFF15172C),
+  ),
+  home(
+    'Smart home',
+    'Heat, light and shade',
+    Color(0xFF8A5424),
+    Color(0xFFF3E7D8),
   );
 
   const MotionCategory(this.label, this.blurb, this.accent, this.stage);
@@ -58,8 +142,11 @@ enum MotionCategory {
   /// Stage backdrop in the light theme.
   final Color stage;
 
-  /// Advanced effects are staged in the dark in both themes.
-  bool get alwaysDark => this == MotionCategory.advanced;
+  /// Categories about light and glow are staged in the dark in both themes.
+  bool get alwaysDark => switch (this) {
+    advanced || media || gaming || assistant => true,
+    _ => false,
+  };
 
   Color backdrop(Brightness brightness) =>
       brightness == Brightness.light || alwaysDark

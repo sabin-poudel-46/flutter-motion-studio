@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 
 /// Holds one mutable value for a demo.
 class Hold<T> extends StatefulWidget {
@@ -339,4 +340,261 @@ class DemoBar extends StatelessWidget {
       ],
     ),
   );
+}
+
+/// A glazed vase, for shopping demos.
+class Vase extends StatelessWidget {
+  const Vase(this.color, {super.key});
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) =>
+      CustomPaint(painter: _VasePainter(color), child: const SizedBox.expand());
+}
+
+class _VasePainter extends CustomPainter {
+  _VasePainter(this.color);
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final h = size.height;
+    final w = math.min(size.width, h * 0.72);
+    canvas.translate(size.width / 2, 0);
+    double x(double v) => w * v;
+    double y(double v) => h * v;
+    final body = Path()
+      ..moveTo(x(-0.2), y(0.03))
+      ..cubicTo(x(-0.12), y(0.16), x(-0.12), y(0.22), x(-0.17), y(0.3))
+      ..cubicTo(x(-0.6), y(0.48), x(-0.52), y(0.86), x(-0.22), y(0.98))
+      ..lineTo(x(0.22), y(0.98))
+      ..cubicTo(x(0.52), y(0.86), x(0.6), y(0.48), x(0.17), y(0.3))
+      ..cubicTo(x(0.12), y(0.22), x(0.12), y(0.16), x(0.2), y(0.03))
+      ..close();
+    canvas
+      ..drawPath(body, Paint()..color = color)
+      ..save()
+      ..clipPath(body)
+      // Raw clay below the dip line of the glaze.
+      ..drawRect(
+        Rect.fromLTRB(-w, y(0.8), w, h),
+        Paint()..color = const Color(0xFFE9D3B8),
+      )
+      ..drawOval(
+        Rect.fromCenter(
+          center: Offset(x(0.42), y(0.6)),
+          width: w * 0.62,
+          height: h * 0.9,
+        ),
+        Paint()..color = Colors.black.withValues(alpha: 0.1),
+      )
+      ..drawOval(
+        Rect.fromCenter(
+          center: Offset(x(-0.25), y(0.5)),
+          width: w * 0.1,
+          height: h * 0.22,
+        ),
+        Paint()..color = Colors.white.withValues(alpha: 0.35),
+      )
+      ..restore()
+      ..drawOval(
+        Rect.fromCenter(
+          center: Offset(0, y(0.03)),
+          width: w * 0.42,
+          height: h * 0.05,
+        ),
+        Paint()..color = Color.lerp(color, Colors.black, 0.4)!,
+      );
+  }
+
+  @override
+  bool shouldRepaint(_VasePainter old) => old.color != color;
+}
+
+/// Rebuilds every frame while [running], with the seconds since it started.
+class Clocked extends StatefulWidget {
+  const Clocked({super.key, required this.running, required this.builder});
+  final bool running;
+  final Widget Function(BuildContext context, double seconds) builder;
+
+  @override
+  State<Clocked> createState() => _ClockedState();
+}
+
+class _ClockedState extends State<Clocked> with SingleTickerProviderStateMixin {
+  late final Ticker _ticker;
+  double _seconds = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _ticker = createTicker(
+      (t) => setState(() => _seconds = t.inMicroseconds / 1e6),
+    );
+    if (widget.running) _ticker.start();
+  }
+
+  @override
+  void didUpdateWidget(Clocked oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.running == widget.running) return;
+    _seconds = 0;
+    widget.running ? _ticker.start() : _ticker.stop();
+  }
+
+  @override
+  void dispose() {
+    _ticker.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.builder(context, _seconds);
+}
+
+enum FaceKind { love, laugh, wow, sad, cross }
+
+/// Drawn reactions, so the demos do not depend on an emoji font.
+class Face extends StatelessWidget {
+  const Face(this.kind, {super.key});
+  final FaceKind kind;
+
+  @override
+  Widget build(BuildContext context) =>
+      CustomPaint(painter: _FacePainter(kind), child: const SizedBox.expand());
+}
+
+class _FacePainter extends CustomPainter {
+  _FacePainter(this.kind);
+  final FaceKind kind;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final u = size.shortestSide;
+    canvas.translate(size.width / 2, size.height / 2);
+    if (kind == FaceKind.love) {
+      final heart = Path()
+        ..moveTo(0, u * 0.42)
+        ..cubicTo(-u * 0.75, -u * 0.05, -u * 0.4, -u * 0.6, 0, -u * 0.2)
+        ..cubicTo(u * 0.4, -u * 0.6, u * 0.75, -u * 0.05, 0, u * 0.42)
+        ..close();
+      canvas
+        ..drawPath(heart, Paint()..color = const Color(0xFFF0385C))
+        ..drawOval(
+          Rect.fromCenter(
+            center: Offset(-u * 0.2, -u * 0.17),
+            width: u * 0.16,
+            height: u * 0.1,
+          ),
+          Paint()..color = const Color(0x8CFFFFFF),
+        );
+      return;
+    }
+    final skin = kind == FaceKind.cross
+        ? const Color(0xFFF26B3A)
+        : const Color(0xFFFFC83D);
+    const dark = Color(0xFF4A2B12);
+    final fill = Paint()..color = dark;
+    final line = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = u * 0.065
+      ..strokeCap = StrokeCap.round
+      ..color = dark;
+    canvas.drawCircle(Offset.zero, u * 0.47, Paint()..color = skin);
+    void eyes(double y, double w, double h) {
+      for (final x in [-0.17, 0.17]) {
+        canvas.drawOval(
+          Rect.fromCenter(
+            center: Offset(u * x, u * y),
+            width: u * w,
+            height: u * h,
+          ),
+          fill,
+        );
+      }
+    }
+
+    switch (kind) {
+      case FaceKind.love:
+        break;
+      case FaceKind.laugh:
+        for (final x in [-0.18, 0.18]) {
+          canvas.drawPath(
+            Path()
+              ..moveTo(u * (x - 0.09), -u * 0.05)
+              ..quadraticBezierTo(u * x, -u * 0.2, u * (x + 0.09), -u * 0.05),
+            line,
+          );
+        }
+        final mouth = Path()
+          ..moveTo(-u * 0.27, u * 0.06)
+          ..lineTo(u * 0.27, u * 0.06)
+          ..cubicTo(
+            u * 0.25,
+            u * 0.42,
+            -u * 0.25,
+            u * 0.42,
+            -u * 0.27,
+            u * 0.06,
+          )
+          ..close();
+        canvas
+          ..drawPath(mouth, fill)
+          ..save()
+          ..clipPath(mouth)
+          ..drawCircle(
+            Offset(0, u * 0.36),
+            u * 0.14,
+            Paint()..color = const Color(0xFFF0385C),
+          )
+          ..restore();
+      case FaceKind.wow:
+        eyes(-0.1, 0.1, 0.15);
+        canvas.drawOval(
+          Rect.fromCenter(
+            center: Offset(0, u * 0.2),
+            width: u * 0.2,
+            height: u * 0.26,
+          ),
+          fill,
+        );
+      case FaceKind.sad:
+        eyes(-0.03, 0.09, 0.12);
+        canvas
+          ..drawPath(
+            Path()
+              ..moveTo(-u * 0.15, u * 0.26)
+              ..quadraticBezierTo(0, u * 0.13, u * 0.15, u * 0.26),
+            line,
+          )
+          ..drawPath(
+            Path()
+              ..moveTo(u * 0.22, u * 0.07)
+              ..quadraticBezierTo(u * 0.34, u * 0.24, u * 0.22, u * 0.27)
+              ..quadraticBezierTo(u * 0.1, u * 0.24, u * 0.22, u * 0.07),
+            Paint()..color = const Color(0xFF4FA8F0),
+          );
+      case FaceKind.cross:
+        eyes(0, 0.09, 0.1);
+        canvas
+          ..drawLine(
+            Offset(-u * 0.28, -u * 0.17),
+            Offset(-u * 0.09, -u * 0.09),
+            line,
+          )
+          ..drawLine(
+            Offset(u * 0.28, -u * 0.17),
+            Offset(u * 0.09, -u * 0.09),
+            line,
+          )
+          ..drawLine(
+            Offset(-u * 0.12, u * 0.22),
+            Offset(u * 0.12, u * 0.22),
+            line,
+          );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_FacePainter old) => old.kind != kind;
 }
