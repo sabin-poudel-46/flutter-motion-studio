@@ -57,7 +57,7 @@ class _AvatarRevealState extends State<AvatarReveal>
   late final AnimationController _controller =
       AnimationController(vsync: this, duration: widget.duration)
         ..addStatusListener((status) {
-          if (status.isCompleted) widget.onCompleted?.call();
+          if (status.isCompleted) Motion.report(widget.onCompleted);
         });
   late final Animation<double> _picture = _slot(0, 0.65, const SpringCurve());
   late final Animation<double> _ring = _slot(0.1, 0.72, MotionCurves.move);

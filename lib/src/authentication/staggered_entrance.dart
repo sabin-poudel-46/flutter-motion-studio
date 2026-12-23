@@ -57,7 +57,7 @@ class _StaggeredEntranceState extends State<StaggeredEntrance>
   late final AnimationController _controller =
       AnimationController(vsync: this, duration: _total)
         ..addStatusListener((status) {
-          if (status.isCompleted) widget.onCompleted?.call();
+          if (status.isCompleted) Motion.report(widget.onCompleted);
         });
   bool _started = false;
 

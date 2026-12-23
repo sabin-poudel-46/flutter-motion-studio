@@ -95,7 +95,7 @@ class _FingerprintScanState extends State<FingerprintScan>
   late final AnimationController _end =
       AnimationController(vsync: this, duration: widget.resolveDuration)
         ..addStatusListener((s) {
-          if (s.isCompleted) widget.onResolved?.call();
+          if (s.isCompleted) Motion.report(widget.onResolved);
         });
   late ScanPhase _result = widget.phase;
 

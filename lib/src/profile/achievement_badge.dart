@@ -51,7 +51,7 @@ class _AchievementBadgeState extends State<AchievementBadge>
         duration: widget.duration,
         value: widget.unlocked ? 1 : 0,
       )..addStatusListener((status) {
-        if (status.isCompleted) widget.onRevealed?.call();
+        if (status.isCompleted) Motion.report(widget.onRevealed);
       });
 
   @override

@@ -1,4 +1,5 @@
 import 'package:flutter/physics.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
 /// Shared motion vocabulary.
@@ -37,9 +38,27 @@ abstract final class Motion {
   /// Plays [controller] from zero, or jumps to the end under reduced motion.
   static void play(BuildContext context, AnimationController controller) {
     if (reduced(context)) {
-      controller.value = controller.upperBound;
+      // Through the start, as a real run goes, so that every run is reported and
+      // not only the first.
+      controller
+        ..value = controller.lowerBound
+        ..value = controller.upperBound;
     } else {
       controller.forward(from: 0);
+    }
+  }
+
+  /// Calls [callback], waiting for the end of the frame if one is being built.
+  ///
+  /// Under reduced motion an animation can finish while its parent is still
+  /// building, when a callback that calls `setState` would throw.
+  static void report(VoidCallback? callback) {
+    if (callback == null) return;
+    final scheduler = SchedulerBinding.instance;
+    if (scheduler.schedulerPhase == SchedulerPhase.persistentCallbacks) {
+      scheduler.addPostFrameCallback((_) => callback());
+    } else {
+      callback();
     }
   }
 
@@ -199,7 +218,7 @@ class _SpringBuilderState extends State<SpringBuilder>
   void _retarget() {
     if (Motion.reduced(context)) {
       _controller.value = widget.value;
-      widget.onSettled?.call();
+      Motion.report(widget.onSettled);
       return;
     }
     _controller

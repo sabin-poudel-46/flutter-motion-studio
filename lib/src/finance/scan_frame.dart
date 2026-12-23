@@ -78,7 +78,7 @@ class _ScanFrameState extends State<ScanFrame> with TickerProviderStateMixin {
   late final AnimationController _lock =
       AnimationController(vsync: this, duration: widget.lockDuration)
         ..addStatusListener((s) {
-          if (s.isCompleted) widget.onLocked?.call();
+          if (s.isCompleted) Motion.report(widget.onLocked);
         });
   Rect? _last;
 

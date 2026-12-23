@@ -59,7 +59,7 @@ class _EnvelopeSendState extends State<EnvelopeSend>
         reverseDuration: widget.duration * 0.3,
         value: widget.sent ? 1 : 0,
       )..addStatusListener((status) {
-        if (status.isCompleted) widget.onDelivered?.call();
+        if (status.isCompleted) Motion.report(widget.onDelivered);
       });
 
   @override

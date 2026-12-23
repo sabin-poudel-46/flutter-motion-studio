@@ -67,7 +67,7 @@ class _FaceScanRingState extends State<FaceScanRing>
         duration: widget.duration,
         value: widget.complete ? 1 : 0,
       )..addStatusListener((s) {
-        if (s.isCompleted) widget.onCompleted?.call();
+        if (s.isCompleted) Motion.report(widget.onCompleted);
       });
 
   @override

@@ -64,7 +64,7 @@ class _TreasureChestState extends State<TreasureChest>
         reverseDuration: widget.duration * 0.35,
         value: widget.open ? 1 : 0,
       )..addStatusListener((s) {
-        if (s.isCompleted) widget.onOpened?.call();
+        if (s.isCompleted) Motion.report(widget.onOpened);
       });
 
   @override

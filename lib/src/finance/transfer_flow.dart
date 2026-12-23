@@ -102,7 +102,7 @@ class _TransferFlowState extends State<TransferFlow>
   late final AnimationController _resolve =
       AnimationController(vsync: this, duration: widget.resolveDuration)
         ..addStatusListener((s) {
-          if (s.isCompleted) widget.onResolved?.call();
+          if (s.isCompleted) Motion.report(widget.onResolved);
         });
   bool _started = false;
 

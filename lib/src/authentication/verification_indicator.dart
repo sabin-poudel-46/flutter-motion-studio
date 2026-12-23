@@ -74,7 +74,7 @@ class _VerificationIndicatorState extends State<VerificationIndicator>
   late final AnimationController _resolve =
       AnimationController(vsync: this, duration: widget.duration)
         ..addStatusListener((status) {
-          if (status.isCompleted) widget.onResolved?.call();
+          if (status.isCompleted) Motion.report(widget.onResolved);
         });
 
   bool get _done =>

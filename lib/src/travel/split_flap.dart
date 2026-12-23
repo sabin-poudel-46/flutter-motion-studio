@@ -69,7 +69,7 @@ class _SplitFlapState extends State<SplitFlap>
 
   late final AnimationController _time = AnimationController(vsync: this)
     ..addStatusListener((s) {
-      if (s.isCompleted) widget.onSettled?.call();
+      if (s.isCompleted) Motion.report(widget.onSettled);
     });
   late List<List<String>> _paths = [
     for (final c in _cells(widget)) [c],

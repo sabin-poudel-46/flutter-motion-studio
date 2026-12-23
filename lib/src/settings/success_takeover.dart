@@ -66,7 +66,7 @@ class _SuccessTakeoverState extends State<SuccessTakeover>
         reverseDuration: widget.duration * 0.3,
         value: widget.completed ? 1 : 0,
       )..addStatusListener((status) {
-        if (status.isCompleted) widget.onCompleted?.call();
+        if (status.isCompleted) Motion.report(widget.onCompleted);
       });
 
   @override
