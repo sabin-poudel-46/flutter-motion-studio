@@ -1,8 +1,8 @@
 # Status
 
-## 0.1.0 checklist
+## 0.2.0 checklist
 
-- [x] 77 components in seven categories, each in its own file
+- [x] 134 components in 21 categories, each in its own file
 - [x] Showcase: search, category, complexity and technique filters, live
       controls, playback, code, light and dark
 - [x] A GIF and a documentation page for every component
@@ -15,10 +15,14 @@
 
 ## Known limitations
 
-- **Tested on the iOS simulator only.** Android, web, macOS and physical devices
-  have not been run. The project folders for them are included.
+- **Tested on the iOS simulator only.** The Android, web and macOS apps
+  build, but have not been run. Nothing has been run on a physical device.
 - **No frame-time measurements.** The performance notes describe how each
   component is built. Profile on your own target devices.
+- **Security components are pictures, not protection.** They show a result your
+  code reports. `SpoilerVeil` keeps text from onlookers; it does not secure data.
+- **Wellness components are not medical devices.** `PulseTrace` draws a stylised
+  beat at a rate you give it, not a recording.
 - **GIFs are headless renders** of the running component, not screen captures.
   See [Recording](guides/recording.md).
 - **Not on pub.dev.** Install from GitHub for now.
@@ -27,4 +31,4 @@
 - **The showcase is in English**, and right-to-left layouts are untested.
 - **Pausing in the showcase uses `timeDilation`**, which slows the whole app,
   including page transitions, until the preview closes.
-- **The repository is about 90 MB**, nearly all of it GIFs.
+- **The repository is about 150 MB**, nearly all of it GIFs.

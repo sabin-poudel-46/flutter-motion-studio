@@ -2,7 +2,7 @@
 
 # All animations
 
-77 components: 24 implicit (◇) and 53 explicit (◆).
+134 components: 41 implicit (◇) and 93 explicit (◆).
 
 - **Implicit**: Value-driven. Change a property and it animates; there is no controller to manage.
 - **Explicit**: Timeline-driven. A controller, ticker, route or scroll position runs it, and the component manages its lifecycle.
@@ -118,3 +118,130 @@
 | [Stacked scroll cards](advanced/stacked-scroll-cards.md) | `StackedScrollCards` | ◆ | Advanced | Cards pin at the top and sink into a pile as the next one slides over them. |
 | [Reveal on scroll](advanced/staggered-list.md) | `RevealOnScroll` | ◆ | Intermediate | List rows tip up into place as they enter the screen. The first screenful arrives as a wave. |
 | [Spring trail](advanced/spring-trail.md) | `SpringTrail` | ◆ | Advanced | Drag a chain of bubbles that spring after one another, then throw it to dock on either side. |
+
+## [Shopping](commerce/README.md)
+
+| Animation | Component | | Complexity | What it does |
+| --- | --- | --- | --- | --- |
+| [Cart flight](commerce/cart-flight.md) | `CartFlight` | ◆ | Advanced | The product leaves its card, arcs across the screen and drops into the cart, which gives under the weight. |
+| [Price drop](commerce/price-drop.md) | `PriceDrop` | ◇ | Intermediate | The old price steps aside and is struck through while the new one takes its place and the saving pops in. |
+| [Coupon tear](commerce/coupon-tear.md) | `CouponTear` | ◆ | Advanced | Pull the stub and it tears along the perforation, hangs by its last fibre, then tumbles away. |
+| [Parcel tracker](commerce/parcel-tracker.md) | `ParcelTracker` | ◇ | Intermediate | A parcel hops along the order stages, crouching before each jump and stamping each stop as it lands. |
+| [Colourway picker](commerce/colorway-picker.md) | `ColorwayPicker` | ◆ | Intermediate | The colour you choose pours out of its swatch and floods the stage, and the product changes as the wave reaches it. |
+
+## [Finance](finance/README.md)
+
+| Animation | Component | | Complexity | What it does |
+| --- | --- | --- | --- | --- |
+| [Transfer flow](finance/transfer-flow.md) | `TransferFlow` | ◆ | Advanced | Coins spin along the line between two people until the bank answers, then the line seals or turns back. |
+| [Wallet stack](finance/wallet-stack.md) | `WalletStack` | ◇ | Intermediate | Tap a card and it slides out of the pile while the others drop to the bottom, one just behind the next. |
+| [Scan frame](finance/scan-frame.md) | `ScanFrame` | ◆ | Advanced | A viewfinder sweeps for a code, then snaps onto it and its corners grow until they close. |
+| [Coin jar](finance/coin-jar.md) | `CoinJar` | ◆ | Advanced | Coins drop into a savings jar, knock against each other and settle into a pile that is never quite the same twice. |
+| [Budget split](finance/budget-split.md) | `BudgetSplit` | ◇ | Intermediate | One stacked bar comes apart into labelled rows you can compare, and folds back into the total. |
+
+## [Maps and travel](travel/README.md)
+
+| Animation | Component | | Complexity | What it does |
+| --- | --- | --- | --- | --- |
+| [Route trace](travel/route-trace.md) | `RouteTrace` | ◇ | Advanced | The route fills in behind a marker that leans into every bend and closes the ring at its destination. |
+| [Map pin](travel/map-pin.md) | `MapPin` | ◆ | Intermediate | Pins fall under gravity, squash as they hit the map and send out a ripple. Tap one and its head opens into a label. |
+| [Marker cluster](travel/marker-cluster.md) | `MarkerCluster` | ◇ | Intermediate | A counted bubble bursts into the places inside it, each tied back to the centre by a line that thins and lets go. |
+| [Split-flap board](travel/split-flap.md) | `SplitFlap` | ◆ | Advanced | A departure board clatters through the alphabet, letter by letter, until every flap has landed. |
+| [Compass dial](travel/compass-dial.md) | `CompassDial` | ◇ | Intermediate | The card swings past north and settles, letters staying upright, and the destination glows when you face it. |
+
+## [Messaging](messaging/README.md)
+
+| Animation | Component | | Complexity | What it does |
+| --- | --- | --- | --- | --- |
+| [Typing bubble](messaging/typing-bubble.md) | `TypingBubble` | ◆ | Intermediate | Three dots breathe while someone types, then the same bubble grows into what they wrote. |
+| [Voice recorder](messaging/voice-recorder.md) | `VoiceRecorder` | ◆ | Advanced | Hold to record with a live waveform. Slide left to throw it away, or up to lock and talk hands-free. |
+| [Reaction picker](messaging/reaction-picker.md) | `ReactionPicker` | ◆ | Advanced | Hold a message and a bar of faces springs open. Slide across to choose, let go, and it lands on the bubble. |
+| [Delivery ticks](messaging/delivery-ticks.md) | `DeliveryTicks` | ◆ | Intermediate | A clock closes into a tick, a second tick is drawn beside it, and colour passes from one to the other when the message is read. |
+| [Story player](messaging/story-player.md) | `StoryPlayer` | ◆ | Intermediate | Stories advance on their own. Tap either side to move, or hold to pause and clear the interface. |
+
+## [Audio and media](media/README.md)
+
+| Animation | Component | | Complexity | What it does |
+| --- | --- | --- | --- | --- |
+| [Spectrum bars](media/spectrum-bars.md) | `SpectrumBars` | ◆ | Advanced | Bars leap with the sound and fall away slowly, leaving caps that hang for a moment before gravity takes them. |
+| [Waveform scrubber](media/waveform-scrubber.md) | `WaveformScrubber` | ◇ | Intermediate | Drag through a recording and the bars swell around your finger, so you can aim at a single beat. |
+| [Vinyl player](media/vinyl-player.md) | `VinylPlayer` | ◆ | Advanced | The record slides out of its sleeve, spins up to speed, and the arm swings over to lower the needle. |
+| [Lyric line](media/lyric-line.md) | `LyricLine` | ◇ | Intermediate | Words fill from left to right exactly as long as they are sung, rising slightly on their turn. |
+
+## [Charts](charts/README.md)
+
+| Animation | Component | | Complexity | What it does |
+| --- | --- | --- | --- | --- |
+| [Bars to line](charts/morph-chart.md) | `MorphChart` | ◇ | Advanced | Columns shrink onto their own points, and only then does a line join them. The same data, asked a different question. |
+| [Trend with scrubbing](charts/trend-chart.md) | `TrendChart` | ◆ | Advanced | The line draws itself in the direction of time. Drag, and a marker rides it from reading to reading. |
+| [Donut chart](charts/donut-chart.md) | `DonutChart` | ◇ | Intermediate | Slices sweep round into place. Tap one and it steps forward, the rest recede and the middle tells you what it is. |
+| [Radar morph](charts/radar-morph.md) | `RadarMorph` | ◇ | Intermediate | A profile reshapes corner by corner, clockwise, when you switch from one subject to the next. |
+| [Heat grid](charts/heat-grid.md) | `HeatGrid` | ◆ | Intermediate | Months of activity fill in as a diagonal wave. Drag over it and each day steps up to be read. |
+
+## [Learning](learning/README.md)
+
+| Animation | Component | | Complexity | What it does |
+| --- | --- | --- | --- | --- |
+| [Quiz choices](learning/quiz-choices.md) | `QuizChoices` | ◇ | Intermediate | A right answer hops and fills with colour. A wrong one shakes its head first, then the right one lights up. |
+| [Word bank](learning/word-bank.md) | `WordBank` | ◇ | Advanced | Tap a word and it flies up into the sentence. Tap it again and it returns to the gap it left. |
+| [Stroke guide](learning/stroke-guide.md) | `StrokeGuide` | ◆ | Advanced | A pen shows how each stroke is written. Then you trace it, and ink flows only while you follow. |
+| [Lesson path](learning/lesson-path.md) | `LessonPath` | ◆ | Intermediate | Colour runs along a winding trail to the next lesson, which pops open the moment it arrives. |
+
+## [Wellness](wellness/README.md)
+
+| Animation | Component | | Complexity | What it does |
+| --- | --- | --- | --- | --- |
+| [Breathing bloom](wellness/breathing-bloom.md) | `BreathingBloom` | ◆ | Intermediate | Petals slide out from behind one another as you breathe in, wait with you, and fold away as you breathe out. |
+| [Water fill](wellness/water-fill.md) | `WaterFill` | ◆ | Advanced | Water pours in, splashes where it lands and sloshes against the sides until it settles. |
+| [Pulse trace](wellness/pulse-trace.md) | `PulseTrace` | ◆ | Advanced | A pen sweeps across drawing one beat after another, wiping the old line just ahead of itself. |
+
+## [Weather](weather/README.md)
+
+| Animation | Component | | Complexity | What it does |
+| --- | --- | --- | --- | --- |
+| [Weather scene](weather/weather-scene.md) | `WeatherScene` | ◆ | Advanced | Clear sky clouds over, rain sets in, a storm glows in the distance. One sky, never a cut. |
+| [Sun arc](weather/sun-arc.md) | `SunArc` | ◇ | Intermediate | Drag the sun across the day. The sky warms at the edges, clears at noon and goes dark once it has set. |
+| [Wind field](weather/wind-field.md) | `WindField` | ◆ | Advanced | Streaks ride an invisible current. Turn the wind and they curve round to follow it. |
+
+## [Productivity](productivity/README.md)
+
+| Animation | Component | | Complexity | What it does |
+| --- | --- | --- | --- | --- |
+| [Folding calendar](productivity/folding-calendar.md) | `FoldingCalendar` | ◆ | Advanced | Pull up and the month folds down to the week you are in. Pull down and it opens again, right under your finger. |
+| [Spring reorder](productivity/spring-reorder.md) | `SpringReorder` | ◆ | Advanced | Hold a row to lift it. It leans as you move, the rest step aside, and it settles where you let go. |
+| [Focus dial](productivity/focus-dial.md) | `FocusDial` | ◆ | Advanced | Wind it up like a kitchen timer. It clicks into the nearest minute, runs down, and shivers when time is up. |
+| [Streak flame](productivity/streak-flame.md) | `StreakFlame` | ◆ | Advanced | Three tongues of flame flicker out of step, leap when the streak grows and go out in a curl of smoke. |
+
+## [Games](gaming/README.md)
+
+| Animation | Component | | Complexity | What it does |
+| --- | --- | --- | --- | --- |
+| [Prize wheel](gaming/prize-wheel.md) | `PrizeWheel` | ◆ | Advanced | The wheel loses speed like something heavy while the pointer clacks over every peg. The winner stays lit. |
+| [Treasure chest](gaming/treasure-chest.md) | `TreasureChest` | ◆ | Advanced | It rattles, strains, and the lid flies back. Light fans out, coins scatter and the prize floats up. |
+| [Level bar](gaming/level-bar.md) | `LevelBar` | ◆ | Advanced | Earn enough and the bar fills, bursts, and carries what is left into the next level without stopping. |
+| [Leaderboard](gaming/leaderboard.md) | `Leaderboard` | ◆ | Advanced | A climbing player lifts off the board and passes over the others, who drop down one after another. |
+
+## [Security](security/README.md)
+
+| Animation | Component | | Complexity | What it does |
+| --- | --- | --- | --- | --- |
+| [Fingerprint scan](security/fingerprint-scan.md) | `FingerprintScan` | ◆ | Advanced | Ridges fill outwards while the sensor reads. They draw together into a tick, or shake and stay put. |
+| [Face scan ring](security/face-scan-ring.md) | `FaceScanRing` | ◆ | Advanced | Marks around a face light up in each direction you look. When the scan is confirmed they join into one ring. |
+| [Padlock](security/padlock-morph.md) | `PadlockMorph` | ◆ | Intermediate | The key turns, the shackle jumps free and swings aside. Locking snaps it back with a knock. |
+| [Spoiler veil](security/spoiler-veil.md) | `SpoilerVeil` | ◆ | Advanced | Private text hides under drifting dust. Touch it and the dust is blown away from your finger. |
+
+## [AI assistants](assistant/README.md)
+
+| Animation | Component | | Complexity | What it does |
+| --- | --- | --- | --- | --- |
+| [Voice orb](assistant/voice-orb.md) | `VoiceOrb` | ◆ | Advanced | One soft body, four moods. It draws in while listening, turns over while thinking and pushes out while speaking. |
+| [Streaming text](assistant/streaming-text.md) | `StreamingText` | ◆ | Advanced | Chunks land in bursts, yet words come into view one by one at an even pace. |
+| [Agent steps](assistant/agent-steps.md) | `AgentSteps` | ◆ | Intermediate | A plan works itself off. Each spinner closes into a tick, a line runs down, and the next step opens up. |
+
+## [Smart home](home/README.md)
+
+| Animation | Component | | Complexity | What it does |
+| --- | --- | --- | --- | --- |
+| [Thermostat dial](home/thermostat-dial.md) | `ThermostatDial` | ◇ | Advanced | Turn the ring and marks rise under your finger. The face glows warm when heating and blue when cooling. |
+| [Pull-cord lamp](home/pull-lamp.md) | `PullLamp` | ◆ | Advanced | Pull the cord until it clicks. The light warms up, the cord springs back and the whole lamp sways, light and all. |
+| [Window blinds](home/window-blinds.md) | `WindowBlinds` | ◇ | Advanced | Slats turn one after another to let the view in. Drag, and the rail gathers them up from the bottom. |

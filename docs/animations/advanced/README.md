@@ -30,4 +30,4 @@ Physics, particles, liquid and depth. 13 components.
   </tr>
 </table>
 
-[Authentication](../authentication/README.md) · [Profile](../profile/README.md) · [Navigation](../navigation/README.md) · [Settings and UI](../settings/README.md) · [Loading](../loading/README.md) · [Microinteractions](../microinteractions/README.md) · **Creative**
+[Authentication](../authentication/README.md) · [Profile](../profile/README.md) · [Navigation](../navigation/README.md) · [Settings and UI](../settings/README.md) · [Loading](../loading/README.md) · [Microinteractions](../microinteractions/README.md) · **Creative** · [Shopping](../commerce/README.md) · [Finance](../finance/README.md) · [Maps and travel](../travel/README.md) · [Messaging](../messaging/README.md) · [Audio and media](../media/README.md) · [Charts](../charts/README.md) · [Learning](../learning/README.md) · [Wellness](../wellness/README.md) · [Weather](../weather/README.md) · [Productivity](../productivity/README.md) · [Games](../gaming/README.md) · [Security](../security/README.md) · [AI assistants](../assistant/README.md) · [Smart home](../home/README.md)

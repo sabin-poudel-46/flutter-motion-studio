@@ -31,4 +31,4 @@ Toggles, inputs, dialogs and states. 14 components.
   </tr>
 </table>
 
-[Authentication](../authentication/README.md) · [Profile](../profile/README.md) · [Navigation](../navigation/README.md) · **Settings and UI** · [Loading](../loading/README.md) · [Microinteractions](../microinteractions/README.md) · [Creative](../advanced/README.md)
+[Authentication](../authentication/README.md) · [Profile](../profile/README.md) · [Navigation](../navigation/README.md) · **Settings and UI** · [Loading](../loading/README.md) · [Microinteractions](../microinteractions/README.md) · [Creative](../advanced/README.md) · [Shopping](../commerce/README.md) · [Finance](../finance/README.md) · [Maps and travel](../travel/README.md) · [Messaging](../messaging/README.md) · [Audio and media](../media/README.md) · [Charts](../charts/README.md) · [Learning](../learning/README.md) · [Wellness](../wellness/README.md) · [Weather](../weather/README.md) · [Productivity](../productivity/README.md) · [Games](../gaming/README.md) · [Security](../security/README.md) · [AI assistants](../assistant/README.md) · [Smart home](../home/README.md)

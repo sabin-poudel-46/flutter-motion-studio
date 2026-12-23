@@ -1,3 +1,14 @@
+## 0.2.0
+
+- 57 new components in 14 new categories: shopping, finance, travel, messaging,
+  media, charts, learning, wellness, weather, productivity, gaming, security,
+  assistants and smart home. The total is now 134.
+- `ValuesBuilder`, an implicit animation for lists of numbers.
+- Showcase: a scrolling category strip and a category browser with counts.
+- Fixed: `Motion.drive` no longer reports arrival when nothing had to move.
+- Fixed: components that check the length of a list, such as `LiquidNavBar`, can
+  be created with `const`.
+
 ## 0.1.0
 
 First release.

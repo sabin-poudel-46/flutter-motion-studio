@@ -56,6 +56,17 @@ SpringBuilder(
 `t` can pass 1 while a spring overshoots. Clamp it before using it for opacity
 or colour.
 
+For a list of numbers, such as the heights in a chart, use `ValuesBuilder`. New
+values start from wherever the old ones are:
+
+```dart
+ValuesBuilder(
+  values: _heights,
+  stagger: 0.3,
+  builder: (context, heights) => CustomPaint(painter: BarsPainter(heights)),
+)
+```
+
 ## Testing screens that use them
 
 Looping components (loaders, backgrounds, an online presence dot) never settle,

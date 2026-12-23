@@ -13,19 +13,25 @@ const _root = '..';
 /// Shown in the README, two per category.
 const _featured = [
   'signup-transition',
-  'otp-input',
-  'achievement-unlock',
-  'statistics-counter',
-  'floating-dock',
-  'arc-hero',
   'day-night-toggle',
-  'balloon-slider',
+  'treasure-chest',
+  'morph-chart',
+  'cart-flight',
+  'wallet-stack',
+  'split-flap',
+  'padlock-morph',
+  'reaction-picker',
+  'vinyl-player',
+  'folding-calendar',
+  'stroke-guide',
+  'water-fill',
+  'thermostat-dial',
+  'achievement-unlock',
+  'floating-dock',
   'liquid-pull-to-refresh',
-  'wave-progress',
   'like-button',
   'loading-to-success',
   'flip-card',
-  'shape-morph',
 ];
 
 MotionEntry _entry(String id) => catalog.firstWhere((e) => e.id == id);

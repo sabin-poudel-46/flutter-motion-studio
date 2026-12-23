@@ -1,7 +1,8 @@
 # Flutter Motion Studio
 
-77 configurable Flutter animations with no third-party dependencies, and a
-showcase app to play them, slow them down, tune them and copy the code.
+134 configurable Flutter animations in 21 categories, from sign-in to charts,
+wallets, maps, chat, games and voice assistants. No third-party dependencies, and
+a showcase app to play them, slow them down, tune them and copy the code.
 
 ![The showcase library](docs/assets/screenshots/home-light.png)
 
@@ -19,12 +20,29 @@ reduce-motion setting, and works in light and dark themes.
 | [Loading](docs/animations/loading/README.md) | 5 | 0 | 5 |
 | [Microinteractions](docs/animations/microinteractions/README.md) | 10 | 5 | 5 |
 | [Creative](docs/animations/advanced/README.md) | 13 | 4 | 9 |
-| **Total** | **77** | **24** | **53** |
+| [Shopping](docs/animations/commerce/README.md) | 5 | 2 | 3 |
+| [Finance](docs/animations/finance/README.md) | 5 | 2 | 3 |
+| [Maps and travel](docs/animations/travel/README.md) | 5 | 3 | 2 |
+| [Messaging](docs/animations/messaging/README.md) | 5 | 0 | 5 |
+| [Audio and media](docs/animations/media/README.md) | 4 | 2 | 2 |
+| [Charts](docs/animations/charts/README.md) | 5 | 3 | 2 |
+| [Learning](docs/animations/learning/README.md) | 4 | 2 | 2 |
+| [Wellness](docs/animations/wellness/README.md) | 3 | 0 | 3 |
+| [Weather](docs/animations/weather/README.md) | 3 | 1 | 2 |
+| [Productivity](docs/animations/productivity/README.md) | 4 | 0 | 4 |
+| [Games](docs/animations/gaming/README.md) | 4 | 0 | 4 |
+| [Security](docs/animations/security/README.md) | 4 | 0 | 4 |
+| [AI assistants](docs/animations/assistant/README.md) | 3 | 0 | 3 |
+| [Smart home](docs/animations/home/README.md) | 3 | 2 | 1 |
+| **Total** | **134** | **41** | **93** |
 <!-- counts:end -->
 
 **Implicit** components are value-driven: change a property and they animate.
 **Explicit** components own a controller, ticker, route or scroll position and
 manage its lifecycle for you.
+
+Components in **Security** are visual feedback only. They authenticate nothing, and
+they show success only when your code reports it.
 
 ## Gallery
 
@@ -35,31 +53,43 @@ A selection. Every component has its own GIF and page in the
 <table>
   <tr>
     <td width="50%" valign="top"><a href="docs/animations/authentication/signup-transition.md"><img src="docs/assets/animations/authentication/signup-transition.gif" alt="Login to sign-up morph"></a><br><b>Login to sign-up morph</b> · Authentication<br><code>AuthModeMorph</code></td>
-    <td width="50%" valign="top"><a href="docs/animations/authentication/otp-input.md"><img src="docs/assets/animations/authentication/otp-input.gif" alt="One-time code input"></a><br><b>One-time code input</b> · Authentication<br><code>OtpInput</code></td>
+    <td width="50%" valign="top"><a href="docs/animations/settings/day-night-toggle.md"><img src="docs/assets/animations/settings/day-night-toggle.gif" alt="Day and night toggle"></a><br><b>Day and night toggle</b> · Settings and UI<br><code>DayNightToggle</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/animations/gaming/treasure-chest.md"><img src="docs/assets/animations/gaming/treasure-chest.gif" alt="Treasure chest"></a><br><b>Treasure chest</b> · Games<br><code>TreasureChest</code></td>
+    <td width="50%" valign="top"><a href="docs/animations/charts/morph-chart.md"><img src="docs/assets/animations/charts/morph-chart.gif" alt="Bars to line"></a><br><b>Bars to line</b> · Charts<br><code>MorphChart</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/animations/commerce/cart-flight.md"><img src="docs/assets/animations/commerce/cart-flight.gif" alt="Cart flight"></a><br><b>Cart flight</b> · Shopping<br><code>CartFlight</code></td>
+    <td width="50%" valign="top"><a href="docs/animations/finance/wallet-stack.md"><img src="docs/assets/animations/finance/wallet-stack.gif" alt="Wallet stack"></a><br><b>Wallet stack</b> · Finance<br><code>WalletStack</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/animations/travel/split-flap.md"><img src="docs/assets/animations/travel/split-flap.gif" alt="Split-flap board"></a><br><b>Split-flap board</b> · Maps and travel<br><code>SplitFlap</code></td>
+    <td width="50%" valign="top"><a href="docs/animations/security/padlock-morph.md"><img src="docs/assets/animations/security/padlock-morph.gif" alt="Padlock"></a><br><b>Padlock</b> · Security<br><code>PadlockMorph</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/animations/messaging/reaction-picker.md"><img src="docs/assets/animations/messaging/reaction-picker.gif" alt="Reaction picker"></a><br><b>Reaction picker</b> · Messaging<br><code>ReactionPicker</code></td>
+    <td width="50%" valign="top"><a href="docs/animations/media/vinyl-player.md"><img src="docs/assets/animations/media/vinyl-player.gif" alt="Vinyl player"></a><br><b>Vinyl player</b> · Audio and media<br><code>VinylPlayer</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/animations/productivity/folding-calendar.md"><img src="docs/assets/animations/productivity/folding-calendar.gif" alt="Folding calendar"></a><br><b>Folding calendar</b> · Productivity<br><code>FoldingCalendar</code></td>
+    <td width="50%" valign="top"><a href="docs/animations/learning/stroke-guide.md"><img src="docs/assets/animations/learning/stroke-guide.gif" alt="Stroke guide"></a><br><b>Stroke guide</b> · Learning<br><code>StrokeGuide</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/animations/wellness/water-fill.md"><img src="docs/assets/animations/wellness/water-fill.gif" alt="Water fill"></a><br><b>Water fill</b> · Wellness<br><code>WaterFill</code></td>
+    <td width="50%" valign="top"><a href="docs/animations/home/thermostat-dial.md"><img src="docs/assets/animations/home/thermostat-dial.gif" alt="Thermostat dial"></a><br><b>Thermostat dial</b> · Smart home<br><code>ThermostatDial</code></td>
   </tr>
   <tr>
     <td width="50%" valign="top"><a href="docs/animations/profile/achievement-unlock.md"><img src="docs/assets/animations/profile/achievement-unlock.gif" alt="Achievement unlock"></a><br><b>Achievement unlock</b> · Profile<br><code>AchievementBadge</code></td>
-    <td width="50%" valign="top"><a href="docs/animations/profile/statistics-counter.md"><img src="docs/assets/animations/profile/statistics-counter.gif" alt="Rolling counter"></a><br><b>Rolling counter</b> · Profile<br><code>RollingCounter</code></td>
-  </tr>
-  <tr>
     <td width="50%" valign="top"><a href="docs/animations/navigation/floating-dock.md"><img src="docs/assets/animations/navigation/floating-dock.gif" alt="Floating dock"></a><br><b>Floating dock</b> · Navigation<br><code>FloatingDock</code></td>
-    <td width="50%" valign="top"><a href="docs/animations/navigation/arc-hero.md"><img src="docs/assets/animations/navigation/arc-hero.gif" alt="Arc hero"></a><br><b>Arc hero</b> · Navigation<br><code>ArcHero</code></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><a href="docs/animations/settings/day-night-toggle.md"><img src="docs/assets/animations/settings/day-night-toggle.gif" alt="Day and night toggle"></a><br><b>Day and night toggle</b> · Settings and UI<br><code>DayNightToggle</code></td>
-    <td width="50%" valign="top"><a href="docs/animations/settings/balloon-slider.md"><img src="docs/assets/animations/settings/balloon-slider.gif" alt="Balloon slider"></a><br><b>Balloon slider</b> · Settings and UI<br><code>BalloonSlider</code></td>
   </tr>
   <tr>
     <td width="50%" valign="top"><a href="docs/animations/loading/liquid-pull-to-refresh.md"><img src="docs/assets/animations/loading/liquid-pull-to-refresh.gif" alt="Liquid pull to refresh"></a><br><b>Liquid pull to refresh</b> · Loading<br><code>LiquidRefresh</code></td>
-    <td width="50%" valign="top"><a href="docs/animations/loading/wave-progress.md"><img src="docs/assets/animations/loading/wave-progress.gif" alt="Wave progress"></a><br><b>Wave progress</b> · Loading<br><code>WaveProgress</code></td>
-  </tr>
-  <tr>
     <td width="50%" valign="top"><a href="docs/animations/microinteractions/like-button.md"><img src="docs/assets/animations/microinteractions/like-button.gif" alt="Like button"></a><br><b>Like button</b> · Microinteractions<br><code>LikeButton</code></td>
-    <td width="50%" valign="top"><a href="docs/animations/microinteractions/loading-to-success.md"><img src="docs/assets/animations/microinteractions/loading-to-success.gif" alt="Status button"></a><br><b>Status button</b> · Microinteractions<br><code>StatusButton</code></td>
   </tr>
   <tr>
+    <td width="50%" valign="top"><a href="docs/animations/microinteractions/loading-to-success.md"><img src="docs/assets/animations/microinteractions/loading-to-success.gif" alt="Status button"></a><br><b>Status button</b> · Microinteractions<br><code>StatusButton</code></td>
     <td width="50%" valign="top"><a href="docs/animations/advanced/flip-card.md"><img src="docs/assets/animations/advanced/flip-card.gif" alt="3D flip card"></a><br><b>3D flip card</b> · Creative<br><code>FlipCard</code></td>
-    <td width="50%" valign="top"><a href="docs/animations/advanced/shape-morph.md"><img src="docs/assets/animations/advanced/shape-morph.gif" alt="Shape morph"></a><br><b>Shape morph</b> · Creative<br><code>ShapeMorph</code></td>
   </tr>
 </table>
 <!-- gallery:end -->
@@ -124,8 +154,8 @@ cd flutter-motion-studio/example
 flutter run
 ```
 
-Search by name, use or Flutter API. Filter by category, complexity and
-technique. Open a component to pause it, play it at a tenth of its speed, change
+Search by name, use or Flutter API, or open the category browser. Filter by
+complexity and technique. Open a component to pause it, play it at a tenth of its speed, change
 its properties and copy code that matches what you see.
 
 | | |
@@ -134,7 +164,7 @@ its properties and copy code that matches what you see.
 
 <p>
   <img src="docs/assets/screenshots/phone-home.png" width="24%" alt="Library on a phone">
-  <img src="docs/assets/screenshots/phone-library.png" width="24%" alt="Browsing on a phone">
+  <img src="docs/assets/screenshots/phone-categories.png" width="24%" alt="Choosing a category on a phone">
   <img src="docs/assets/screenshots/phone-detail.png" width="24%" alt="Preview on a phone">
   <img src="docs/assets/screenshots/phone-code.png" width="24%" alt="Code sample on a phone">
 </p>
