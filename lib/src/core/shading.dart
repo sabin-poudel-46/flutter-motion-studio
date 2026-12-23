@@ -286,3 +286,112 @@ class _RenderCaptured extends RenderProxyBox {
     return image;
   }
 }
+
+/// Runs a picture of [child] through a fragment shader.
+///
+/// The shader receives the size in logical pixels, then whatever [uniforms]
+/// sets, and the picture as its first sampler. The child keeps its layout,
+/// gestures and semantics.
+class ShaderEffect extends StatefulWidget {
+  /// Creates an effect over [child].
+  const ShaderEffect({
+    super.key,
+    required this.name,
+    required this.uniforms,
+    required this.fallback,
+    required this.child,
+    this.repaint,
+    this.active,
+    this.live = false,
+  });
+
+  /// File name of the shader without its extension.
+  final String name;
+
+  /// Sets the uniforms after the size.
+  final void Function(Uniforms u, Size size) uniforms;
+
+  /// Paints the picture where shaders are not available. The canvas is clipped.
+  final void Function(Canvas canvas, Size size, ui.Image image) fallback;
+
+  /// When to paint again.
+  final Listenable? repaint;
+
+  /// Whether the effect does anything right now. Always, when left out.
+  final bool Function()? active;
+
+  /// Whether the child moves and has to be captured for every frame.
+  final bool live;
+
+  /// The picture.
+  final Widget child;
+
+  @override
+  State<ShaderEffect> createState() => _ShaderEffectState();
+}
+
+class _ShaderEffectState extends State<ShaderEffect> {
+  Uniforms? _uniforms;
+
+  @override
+  void initState() {
+    super.initState();
+    MotionShaders.load(widget.name).then((program) {
+      if (!mounted || program == null || !MotionShaders.enabled) return;
+      setState(() => _uniforms = Uniforms(program.fragmentShader()));
+    });
+  }
+
+  @override
+  void dispose() {
+    _uniforms?.shader.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => CapturedChild(
+    painter: _EffectPainter(widget, _uniforms),
+    child: widget.child,
+  );
+}
+
+class _EffectPainter extends CapturePainter {
+  _EffectPainter(this.effect, this.uniforms) : super(repaint: effect.repaint);
+  final ShaderEffect effect;
+  final Uniforms? uniforms;
+
+  @override
+  bool get active => effect.active?.call() ?? true;
+
+  @override
+  bool get live => effect.live;
+
+  @override
+  void paint(Canvas canvas, Size size, ui.Image image, double pixelRatio) {
+    final box = Offset.zero & size;
+    final u = uniforms;
+    if (u == null) {
+      canvas
+        ..save()
+        ..clipRect(box);
+      effect.fallback(canvas, size, image);
+      canvas.restore();
+      return;
+    }
+    u
+      ..rewind()
+      ..pair(size.width, size.height);
+    effect.uniforms(u, size);
+    u.image(0, image);
+    canvas.drawRect(box, Paint()..shader = u.shader);
+  }
+}
+
+/// Draws all of [image] into [box].
+void paintWhole(Canvas canvas, ui.Image image, Rect box, [Paint? paint]) =>
+    canvas.drawImageRect(
+      image,
+      Offset.zero & Size(image.width.toDouble(), image.height.toDouble()),
+      box,
+      (paint ?? Paint())..filterQuality = FilterQuality.medium,
+    );

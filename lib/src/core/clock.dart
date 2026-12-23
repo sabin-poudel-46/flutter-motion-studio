@@ -75,3 +75,55 @@ mixin SceneClock<T extends StatefulWidget> on State<T>
     super.dispose();
   }
 }
+
+/// A [SceneClock] for pieces with a beginning, a middle and an end.
+///
+/// [time] counts from the first moment. After [length] seconds the piece has
+/// arrived: it calls [arrived] and stops, or lives on if it [lingers].
+mixin StoryClock<T extends StatefulWidget> on SceneClock<T> {
+  bool _over = false;
+
+  /// Seconds from the beginning to the end.
+  double get length;
+
+  /// Whether something keeps moving after the end.
+  bool get lingers => false;
+
+  /// Called once when the end is reached.
+  void arrived() {}
+
+  /// Whether the end has been reached.
+  bool get over => _over;
+
+  @override
+  bool get awake => !_over || lingers;
+
+  @override
+  void advance(double dt) => _check();
+
+  void _check() {
+    if (_over || time < length) return;
+    _over = true;
+    arrived();
+  }
+
+  @override
+  void settle() {
+    time = length;
+    if (_over) return;
+    _over = true;
+    // Reached in the middle of a build, so it is reported after it.
+    Motion.report(arrived);
+  }
+
+  /// Plays from the beginning.
+  void restart() {
+    time = 0;
+    _over = false;
+    wake();
+  }
+
+  /// Progress of the part from [from] to [to] seconds, from 0 to 1.
+  double part(double from, double to, [Curve curve = Curves.linear]) =>
+      curve.transform(((time - from) / (to - from)).clamp(0.0, 1.0));
+}

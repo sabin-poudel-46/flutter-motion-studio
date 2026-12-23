@@ -32,6 +32,16 @@ screenshots:
 
 flutter:
   shaders:
+    - shaders/burn_through.frag
+    - shaders/crt_screen.frag
+    - shaders/deep_field_planet.frag
+    - shaders/deep_field_sky.frag
+    - shaders/halftone_picture.frag
+    - shaders/holo_foil.frag
     - shaders/ink_water.frag
+    - shaders/kaleidoscope.frag
+    - shaders/light_shafts.frag
     - shaders/liquid_metal.frag
+    - shaders/northern_lights.frag
+    - shaders/tide_change.frag
     - shaders/water_ripple.frag
