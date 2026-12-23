@@ -1,0 +1,31 @@
+name: flutter_motion_studio
+description: >-
+  77 configurable Flutter animations for auth, profiles, navigation,
+  settings, loading and microinteractions. Interruptible, accessible and
+  dependency-free.
+version: 0.1.0
+homepage: https://github.com/sabin-poudel-46/flutter-motion-studio
+repository: https://github.com/sabin-poudel-46/flutter-motion-studio
+issue_tracker: https://github.com/sabin-poudel-46/flutter-motion-studio/issues
+topics:
+  - animation
+  - ui
+  - widget
+  - transitions
+
+environment:
+  sdk: ^3.12.0
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+screenshots:
+  - description: The showcase application
+    path: docs/assets/screenshots/home-light.png
