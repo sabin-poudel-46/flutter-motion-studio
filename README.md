@@ -1,7 +1,7 @@
 # Flutter Motion Studio
 
-134 configurable Flutter animations in 21 categories, from sign-in to charts,
-wallets, maps, chat, games and voice assistants. No third-party dependencies, and
+168 configurable Flutter animations in 30 categories, from sign-in to charts,
+wallets, maps, chat, games, reading and writing. No third-party dependencies, and
 a showcase app to play them, slow them down, tune them and copy the code.
 
 ![The showcase library](docs/assets/screenshots/home-light.png)
@@ -34,7 +34,16 @@ reduce-motion setting, and works in light and dark themes.
 | [Security](docs/animations/security/README.md) | 4 | 0 | 4 |
 | [AI assistants](docs/animations/assistant/README.md) | 3 | 0 | 3 |
 | [Smart home](docs/animations/home/README.md) | 3 | 2 | 1 |
-| **Total** | **134** | **41** | **93** |
+| [Reading](docs/animations/reading/README.md) | 6 | 1 | 5 |
+| [Discovery](docs/animations/discovery/README.md) | 2 | 1 | 1 |
+| [Writing](docs/animations/writing/README.md) | 5 | 2 | 3 |
+| [Collections](docs/animations/collections/README.md) | 4 | 2 | 2 |
+| [Community](docs/animations/community/README.md) | 4 | 4 | 0 |
+| [Goals and habits](docs/animations/achievements/README.md) | 2 | 0 | 2 |
+| [Publishing and access](docs/animations/publishing/README.md) | 4 | 3 | 1 |
+| [Notices](docs/animations/feedback/README.md) | 3 | 1 | 2 |
+| [Paper and ink](docs/animations/paper/README.md) | 4 | 3 | 1 |
+| **Total** | **168** | **58** | **110** |
 <!-- counts:end -->
 
 **Implicit** components are value-driven: change a property and they animate.
@@ -42,7 +51,8 @@ reduce-motion setting, and works in light and dark themes.
 manage its lifecycle for you.
 
 Components in **Security** are visual feedback only. They authenticate nothing, and
-they show success only when your code reports it.
+they show success only when your code reports it. The same goes for **Publishing
+and access**: nothing is unlocked, printed or activated before you say so.
 
 ## Gallery
 
@@ -51,6 +61,14 @@ A selection. Every component has its own GIF and page in the
 
 <!-- gallery:start -->
 <table>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/animations/reading/page-curl.md"><img src="docs/assets/animations/reading/page-curl.gif" alt="Page curl"></a><br><b>Page curl</b> · Reading<br><code>PageCurl</code></td>
+    <td width="50%" valign="top"><a href="docs/animations/collections/book-shelf.md"><img src="docs/assets/animations/collections/book-shelf.gif" alt="Book shelf"></a><br><b>Book shelf</b> · Collections<br><code>BookShelf</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/animations/discovery/topic-bubbles.md"><img src="docs/assets/animations/discovery/topic-bubbles.gif" alt="Topic bubbles"></a><br><b>Topic bubbles</b> · Discovery<br><code>TopicBubbles</code></td>
+    <td width="50%" valign="top"><a href="docs/animations/paper/wax-seal.md"><img src="docs/assets/animations/paper/wax-seal.gif" alt="Wax seal"></a><br><b>Wax seal</b> · Paper and ink<br><code>WaxSeal</code></td>
+  </tr>
   <tr>
     <td width="50%" valign="top"><a href="docs/animations/authentication/signup-transition.md"><img src="docs/assets/animations/authentication/signup-transition.gif" alt="Login to sign-up morph"></a><br><b>Login to sign-up morph</b> · Authentication<br><code>AuthModeMorph</code></td>
     <td width="50%" valign="top"><a href="docs/animations/settings/day-night-toggle.md"><img src="docs/assets/animations/settings/day-night-toggle.gif" alt="Day and night toggle"></a><br><b>Day and night toggle</b> · Settings and UI<br><code>DayNightToggle</code></td>
@@ -190,5 +208,5 @@ flutter test integration_test -d <device>
 
 ## License
 
-[MIT](LICENSE). The showcase bundles Schibsted Grotesk and JetBrains Mono under
-the SIL Open Font License; their licences are in `example/assets/fonts`.
+[MIT](LICENSE). The showcase bundles Schibsted Grotesk, Literata and JetBrains
+Mono under the SIL Open Font License; their licences are in `example/assets/fonts`.

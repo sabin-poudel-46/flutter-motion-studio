@@ -114,6 +114,12 @@ void main() {
     mode: ThemeMode.dark,
     before: (t) => open(t, 'confetti', 2150),
   );
+  shoot(
+    'tablet-detail',
+    _tablet,
+    mode: ThemeMode.dark,
+    before: (t) => open(t, 'read along', 2600),
+  );
   shoot('phone-home', _phone);
   shoot('phone-library', _phone, before: (t) => scroll(t, 620));
   Future<void> browse(WidgetTester tester) async {

@@ -1,3 +1,15 @@
+## 0.3.0
+
+- 34 new components in nine new categories: reading, discovery, writing,
+  collections, community, goals and habits, publishing and access, notices, and
+  paper and ink. The total is now 168.
+- `Motion.report`, which calls back safely while a frame is being built.
+- Fixed: with reduced motion, completion callbacks that call `setState` threw
+  because they ran while the parent was building. This affected every component
+  that reports when it has finished.
+- Fixed: with reduced motion, components that replay reported only their first
+  run.
+
 ## 0.2.0
 
 - 57 new components in 14 new categories: shopping, finance, travel, messaging,

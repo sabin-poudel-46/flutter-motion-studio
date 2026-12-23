@@ -2,7 +2,7 @@
 
 # All animations
 
-134 components: 41 implicit (◇) and 93 explicit (◆).
+168 components: 58 implicit (◇) and 110 explicit (◆).
 
 - **Implicit**: Value-driven. Change a property and it animates; there is no controller to manage.
 - **Explicit**: Timeline-driven. A controller, ticker, route or scroll position runs it, and the component manages its lifecycle.
@@ -245,3 +245,82 @@
 | [Thermostat dial](home/thermostat-dial.md) | `ThermostatDial` | ◇ | Advanced | Turn the ring and marks rise under your finger. The face glows warm when heating and blue when cooling. |
 | [Pull-cord lamp](home/pull-lamp.md) | `PullLamp` | ◆ | Advanced | Pull the cord until it clicks. The light warms up, the cord springs back and the whole lamp sways, light and all. |
 | [Window blinds](home/window-blinds.md) | `WindowBlinds` | ◇ | Advanced | Slats turn one after another to let the view in. Drag, and the rail gathers them up from the bottom. |
+
+## [Reading](reading/README.md)
+
+| Animation | Component | | Complexity | What it does |
+| --- | --- | --- | --- | --- |
+| [Page curl](reading/page-curl.md) | `PageCurl` | ◆ | Advanced | Pull a page by its corner and it folds where paper would. Let go early and it falls back. |
+| [Book open](reading/book-open.md) | `BookOpen` | ◆ | Advanced | The cover swings over on its spine with a few leaves chasing it, and the spread slides into the middle. |
+| [Highlighter](reading/highlight-text.md) | `HighlightText` | ◆ | Advanced | Hold and drag across a sentence to ink it. Marks added from elsewhere sweep in line by line; removed ones are wiped away. |
+| [Read along](reading/read-along.md) | `ReadAlongText` | ◆ | Advanced | A soft bar glides from word to word as a voice reads. The current sentence stays in full ink and the page keeps up. |
+| [Type reflow](reading/reflow-text.md) | `ReflowText` | ◆ | Advanced | Change the type size and every word walks to its new place, so you never lose the line you were on. |
+| [Chapter scrubber](reading/chapter-scrubber.md) | `ChapterScrubber` | ◇ | Intermediate | The whole book on one line, each chapter as long as it really is. Under your finger it swells and names the chapter. |
+
+## [Discovery](discovery/README.md)
+
+| Animation | Component | | Complexity | What it does |
+| --- | --- | --- | --- | --- |
+| [Topic bubbles](discovery/topic-bubbles.md) | `TopicBubbles` | ◆ | Advanced | Pick what you like to read. A chosen bubble swells and shoulders the others aside. |
+| [Filter grid](discovery/filter-grid.md) | `FilterGrid` | ◇ | Intermediate | Change the filter and covers that no longer fit shrink away while the rest slide together. |
+
+## [Writing](writing/README.md)
+
+| Animation | Component | | Complexity | What it does |
+| --- | --- | --- | --- | --- |
+| [Format bar](writing/format-bar.md) | `FormatBar` | ◇ | Intermediate | Switches that sit side by side melt into one shape when both are on. Aa turns the bar over to paragraph styles. |
+| [Save indicator](writing/save-indicator.md) | `SaveIndicator` | ◆ | Intermediate | A quiet line that says where your words are. One ring opens, closes, breaks into dashes or asks for attention. |
+| [Correction in place](writing/correctable-text.md) | `CorrectableText` | ◆ | Advanced | Accept a correction and only that word is swapped. The rest of the line makes room for it. |
+| [Character budget](writing/character-budget.md) | `CharacterBudget` | ◇ | Simple | A small ring that fills as you write. When room runs short it grows and counts; past the limit it shakes its head. |
+| [Focus mode](writing/focus-paragraphs.md) | `FocusParagraphs` | ◆ | Intermediate | Pick a paragraph and the others step back, further the further away they are. The page glides so your place stays put. |
+
+## [Collections](collections/README.md)
+
+| Animation | Component | | Complexity | What it does |
+| --- | --- | --- | --- | --- |
+| [Ribbon bookmark](collections/ribbon-bookmark.md) | `RibbonBookmark` | ◆ | Advanced | Tap the corner and a silk ribbon falls over the page, swings and comes to rest. Tap again and it slips back up. |
+| [Cover fan](collections/cover-fan.md) | `CoverFan` | ◇ | Simple | A slightly untidy pile of covers that opens like a hand of cards. |
+| [Folder drop](collections/folder-drop.md) | `FolderDrop` | ◆ | Advanced | Add something and the folder leans open, catches it and nods shut. Take it out and the same thing happens backwards. |
+| [Book shelf](collections/book-shelf.md) | `BookShelf` | ◇ | Intermediate | Books stand spine out. Touch one and it turns to face you while its neighbours shuffle along. |
+
+## [Community](community/README.md)
+
+| Animation | Component | | Complexity | What it does |
+| --- | --- | --- | --- | --- |
+| [Reply thread](community/reply-thread.md) | `ReplyThread` | ◇ | Intermediate | Open the replies and a line grows down from the comment, handing over each reply as it gets there. |
+| [Member circle](community/member-circle.md) | `MemberCircle` | ◇ | Intermediate | People around a table. When someone joins, everybody shuffles along to make a place. |
+| [Star rating](community/star-rating.md) | `StarRating` | ◇ | Intermediate | Wipe across the stars and the colour follows your finger, each star giving a hop as it is reached. |
+| [Poll results](community/poll-bars.md) | `PollBars` | ◇ | Simple | Vote and the answers become the result. Bars run out behind the text and the shares count up with them. |
+
+## [Goals and habits](achievements/README.md)
+
+| Animation | Component | | Complexity | What it does |
+| --- | --- | --- | --- | --- |
+| [Stamp card](achievements/stamp-card.md) | `StampCard` | ◆ | Advanced | One stamp for every day you read. It comes down with a thud, the card gives, and the ink dries. |
+| [Book tower](achievements/book-tower.md) | `BookTower` | ◆ | Advanced | Everything you finished, in one pile. A new book drops on top and the tower wobbles under it. |
+
+## [Publishing and access](publishing/README.md)
+
+| Animation | Component | | Complexity | What it does |
+| --- | --- | --- | --- | --- |
+| [Press reveal](publishing/press-reveal.md) | `PressReveal` | ◇ | Advanced | A roller turns the draft into the finished page. It is exactly as far down as the work is. |
+| [Unlock the rest](publishing/unlock-text.md) | `UnlockText` | ◇ | Advanced | A chapter covered word by word. When access is confirmed the covers draw back in reading order. |
+| [Receipt print](publishing/receipt-print.md) | `ReceiptPrint` | ◆ | Intermediate | The receipt feeds out of its slot line by line, pausing at each the way small printers do. |
+| [Membership card](publishing/membership-card.md) | `MembershipCard` | ◇ | Intermediate | Only an outline until the membership starts. Then colour pours in from the corner and light runs over it once. |
+
+## [Notices](feedback/README.md)
+
+| Animation | Component | | Complexity | What it does |
+| --- | --- | --- | --- | --- |
+| [Notice stack](feedback/notice-stack.md) | `NoticeStack` | ◇ | Intermediate | Updates that belong together sit in a short stack. Tap and they spread out into a list. |
+| [Connection strip](feedback/connection-strip.md) | `ConnectionStrip` | ◆ | Advanced | When the connection drops, a strip slides in and a cable comes apart. Back online it plugs in, sparks and leaves. |
+| [Paper plane](feedback/plane-send.md) | `PlaneSend` | ◆ | Advanced | Your note folds its corners, halves itself into a plane, backs up a touch and flies off. |
+
+## [Paper and ink](paper/README.md)
+
+| Animation | Component | | Complexity | What it does |
+| --- | --- | --- | --- | --- |
+| [Ink reveal](paper/ink-reveal.md) | `InkReveal` | ◇ | Advanced | A picture soaks into the paper from a few drops with uneven edges, until they meet. |
+| [Wax seal](paper/wax-seal.md) | `WaxSeal` | ◆ | Advanced | Wax pours and spreads, a brass seal comes down and leaves its print. Tap the finished seal and it cracks in two. |
+| [Letter unfold](paper/letter-unfold.md) | `LetterUnfold` | ◇ | Intermediate | A letter folded in three opens at the top, then at the bottom, and lies flat. |
+| [Chapter flourish](paper/flourish.md) | `Flourish` | ◇ | Intermediate | An ornament for the end of a chapter, drawn from the middle outwards with a broad pen. Three designs. |

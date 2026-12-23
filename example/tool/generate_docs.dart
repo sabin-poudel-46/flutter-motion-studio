@@ -12,6 +12,10 @@ const _root = '..';
 
 /// Shown in the README, two per category.
 const _featured = [
+  'page-curl',
+  'book-shelf',
+  'topic-bubbles',
+  'wax-seal',
   'signup-transition',
   'day-night-toggle',
   'treasure-chest',

@@ -21,6 +21,60 @@ LikeButton(
 This works the same with `setState`, Provider, Riverpod or Bloc. The exact
 parameters of each component are on its [page](../animations/README.md).
 
+## Waiting for a result
+
+Components that show an outcome never assume one. Give them the state your
+backend reported, not the tap that asked for it:
+
+```dart
+Future<void> _publish() async {
+  await for (final sent in repository.publish(draft)) {
+    if (!mounted) return;
+    setState(() => _progress = sent); // 0 to 1
+  }
+}
+
+PressReveal(
+  progress: _progress,
+  draft: DraftPage(draft),
+  finished: CoverPage(draft),
+  onDone: () => setState(() => _live = true),
+)
+```
+
+The same holds for `UnlockText.unlocked`, `ReceiptPrint.printed`,
+`MembershipCard.active`, `PlaneSend.sent` and `SaveIndicator.state`.
+
+## A reading screen
+
+`PageCurl` needs pages that already fit, so divide your text first, for example
+with `TextPainter`. The rest are independent and can be combined:
+
+```dart
+Column(
+  children: [
+    Expanded(
+      child: RibbonBookmark(
+        marked: _saved.contains(_page),
+        onChanged: (_) => _toggleBookmark(_page),
+        child: PageCurl(
+          itemCount: _pages.length,
+          index: _page,
+          onChanged: (i) => setState(() => _page = i),
+          itemBuilder: (context, i) => PageText(_pages[i]),
+        ),
+      ),
+    ),
+    ChapterScrubber(
+      chapters: _chapters,
+      position: _page / (_pages.length - 1),
+      onChanged: (p) =>
+          setState(() => _page = (p * (_pages.length - 1)).round()),
+    ),
+  ],
+)
+```
+
 ## Interruption
 
 Values can change mid-animation. Springs continue from the current position and
@@ -55,6 +109,10 @@ SpringBuilder(
 
 `t` can pass 1 while a spring overshoots. Clamp it before using it for opacity
 or colour.
+
+Call `Motion.report(widget.onDone)` from a status listener instead of calling
+back directly. With reduced motion your animation can finish while the parent is
+still building, and `report` waits until it is safe.
 
 For a list of numbers, such as the heights in a chart, use `ValuesBuilder`. New
 values start from wherever the old ones are:
