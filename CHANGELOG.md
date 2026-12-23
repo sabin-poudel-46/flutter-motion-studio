@@ -9,6 +9,8 @@
   that reports when it has finished.
 - Fixed: with reduced motion, components that replay reported only their first
   run.
+- Fixed: the simulator test dropped the demos' own touches, so it only proved
+  that each demo loaded. It now delivers them and checks that they land.
 
 ## 0.2.0
 
