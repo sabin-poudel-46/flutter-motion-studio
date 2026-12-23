@@ -6,6 +6,8 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter_motion_studio/flutter_motion_studio.dart'
+    show MotionShaders;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:motion_studio_showcase/catalog/catalog.dart';
 import 'package:motion_studio_showcase/catalog/properties.g.dart';
@@ -35,6 +37,22 @@ Future<int> fingerprint(WidgetTester tester, GlobalKey key) async {
     final bytes = await image.toByteData(format: ui.ImageByteFormat.rawRgba);
     image.dispose();
     return Object.hashAll(bytes!.buffer.asUint8List());
+  }))!;
+}
+
+/// Number of clearly different colours on the stage.
+Future<int> tones(WidgetTester tester, GlobalKey key) async {
+  final boundary =
+      key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+  return (await tester.runAsync(() async {
+    final image = await boundary.toImage(pixelRatio: 0.5);
+    final bytes = await image.toByteData(format: ui.ImageByteFormat.rawRgba);
+    image.dispose();
+    final list = bytes!.buffer.asUint8List();
+    return {
+      for (var i = 0; i < list.length; i += 4)
+        (list[i] >> 4, list[i + 1] >> 4, list[i + 2] >> 4),
+    }.length;
   }))!;
 }
 
@@ -100,7 +118,8 @@ void main() {
     final timeline = RegExp(
       r'AnimationController[ (.]|createTicker|extends \w*Route\b|'
       r'extends PageRouteBuilder|RawDialogRoute|PageController|ScrollController|'
-      r'ScrollPosition|SliverPersistentHeaderDelegate|with SceneClock|TabController|Hero\(',
+      r'ScrollPosition|SliverPersistentHeaderDelegate|SceneClock|StoryClock|'
+      r'extends ChangeoverState|TabController|Hero\(',
     );
     for (final e in catalog) {
       final source = File('../${e.sourcePath}').readAsStringSync();
@@ -173,6 +192,22 @@ void main() {
         });
       }
 
+      if (componentFiles[entry.component]!.any((f) => f.endsWith('.frag'))) {
+        testWidgets('without shader support', (tester) async {
+          MotionShaders.enabled = false;
+          addTearDown(() => MotionShaders.enabled = true);
+          await stage(tester, entry, (script, boundary) async {
+            await entry.script(script);
+            await tester.pump();
+            expect(
+              await tones(tester, boundary),
+              greaterThan(12),
+              reason: 'the fallback should still be a picture',
+            );
+          });
+        });
+      }
+
       testWidgets('dark theme', (tester) async {
         await stage(
           tester,
@@ -200,6 +235,30 @@ void main() {
       // was never used shows it.
       testWidgets('disposal without ever being used', (tester) async {
         await stage(tester, entry, (_, _) => tester.pump());
+      });
+
+      // Events of a finger that is still down go to where it landed, even once
+      // that has been removed.
+      testWidgets('disposal under a finger', (tester) async {
+        for (final at in const [
+          Alignment.center,
+          Alignment(0, 0.5),
+          Alignment(-0.5, -0.4),
+        ]) {
+          await stage(tester, entry, (script, _) async {
+            await tester.pump(const Duration(milliseconds: 900));
+            final box = tester.getRect(find.byKey(script.canvasKey));
+            final finger = await tester.startGesture(at.withinRect(box));
+            await finger.moveBy(const Offset(14, 9));
+            await tester.pump(const Duration(milliseconds: 40));
+            await tester.pumpWidget(const SizedBox());
+            for (var i = 0; i < 5; i++) {
+              await finger.moveBy(const Offset(12, -8));
+            }
+            await finger.up();
+            await tester.pump();
+          });
+        }
       });
 
       testWidgets('disposal at any moment', (tester) async {

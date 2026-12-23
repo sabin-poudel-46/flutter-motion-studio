@@ -469,6 +469,71 @@ void main() {
     (tester) => mount(tester, const _LetterUnfold()),
   );
   testWidgets('flourish', (tester) => mount(tester, const _Flourish()));
+  testWidgets('flow-lines', (tester) => mount(tester, const _FlowLines()));
+  testWidgets(
+    'living-contours',
+    (tester) => mount(tester, const _LivingContours()),
+  );
+  testWidgets(
+    'turning-tiles',
+    (tester) => mount(tester, const _TurningTiles()),
+  );
+  testWidgets('water-ripple', (tester) => mount(tester, const _WaterRipple()));
+  testWidgets('ink-water', (tester) => mount(tester, const _InkWater()));
+  testWidgets('liquid-metal', (tester) => mount(tester, const _LiquidMetal()));
+  testWidgets(
+    'particle-figure',
+    (tester) => mount(tester, const _ParticleFigure()),
+  );
+  testWidgets('disintegrate', (tester) => mount(tester, const _Disintegrate()));
+  testWidgets('murmuration', (tester) => mount(tester, const _Murmuration()));
+  testWidgets('fireflies', (tester) => mount(tester, const _Fireflies()));
+  testWidgets(
+    'northern-lights',
+    (tester) => mount(tester, const _NorthernLights()),
+  );
+  testWidgets(
+    'silk-gradient',
+    (tester) => mount(tester, const _SilkGradient()),
+  );
+  testWidgets('light-shafts', (tester) => mount(tester, const _LightShafts()));
+  testWidgets('dot-globe', (tester) => mount(tester, const _DotGlobe()));
+  testWidgets('knot-ribbon', (tester) => mount(tester, const _KnotRibbon()));
+  testWidgets('block-field', (tester) => mount(tester, const _BlockField()));
+  testWidgets('weight-wave', (tester) => mount(tester, const _WeightWave()));
+  testWidgets('sliced-text', (tester) => mount(tester, const _SlicedText()));
+  testWidgets('text-ring', (tester) => mount(tester, const _TextRing()));
+  testWidgets('border-beam', (tester) => mount(tester, const _BorderBeam()));
+  testWidgets('plasma-globe', (tester) => mount(tester, const _PlasmaGlobe()));
+  testWidgets('holo-foil', (tester) => mount(tester, const _HoloFoil()));
+  testWidgets(
+    'light-painting',
+    (tester) => mount(tester, const _LightPainting()),
+  );
+  testWidgets(
+    'elastic-picture',
+    (tester) => mount(tester, const _ElasticPicture()),
+  );
+  testWidgets('string-harp', (tester) => mount(tester, const _StringHarp()));
+  testWidgets('iris-shutter', (tester) => mount(tester, const _IrisShutter()));
+  testWidgets('tile-turn', (tester) => mount(tester, const _TileTurn()));
+  testWidgets('burn-through', (tester) => mount(tester, const _BurnThrough()));
+  testWidgets('crt-screen', (tester) => mount(tester, const _CrtScreen()));
+  testWidgets(
+    'halftone-picture',
+    (tester) => mount(tester, const _HalftonePicture()),
+  );
+  testWidgets('kaleidoscope', (tester) => mount(tester, const _Kaleidoscope()));
+  testWidgets('glitch-burst', (tester) => mount(tester, const _GlitchBurst()));
+  testWidgets('daybreak', (tester) => mount(tester, const _Daybreak()));
+  testWidgets('genesis', (tester) => mount(tester, const _Genesis()));
+  testWidgets(
+    'title-sequence',
+    (tester) => mount(tester, const _TitleSequence()),
+  );
+  testWidgets('planet-dance', (tester) => mount(tester, const _PlanetDance()));
+  testWidgets('deep-field', (tester) => mount(tester, const _DeepField()));
+  testWidgets('tide-change', (tester) => mount(tester, const _TideChange()));
 }
 
 class _LoginEntrance extends StatefulWidget {
@@ -4290,6 +4355,876 @@ class _FlourishState extends State<_Flourish> with TickerProviderStateMixin {
       style: FlourishStyle.scroll,
       nib: 4.5,
       duration: const Duration(milliseconds: 1400),
+    ),
+  );
+}
+
+class _FlowLines extends StatefulWidget {
+  const _FlowLines();
+  @override
+  State<_FlowLines> createState() => _FlowLinesState();
+}
+
+class _FlowLinesState extends State<_FlowLines> with TickerProviderStateMixin {
+  int _seed = 3;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onTap: () => setState(() => _seed++),
+    child: FlowLines(
+      seed: _seed,
+      spacing: 7.0,
+      turbulence: 0.60,
+      lineColor: const Color(0xFF1D2B4F),
+      duration: const Duration(milliseconds: 2600),
+    ),
+  );
+}
+
+class _LivingContours extends StatefulWidget {
+  const _LivingContours();
+  @override
+  State<_LivingContours> createState() => _LivingContoursState();
+}
+
+class _LivingContoursState extends State<_LivingContours>
+    with TickerProviderStateMixin {
+  @override
+  Widget build(BuildContext context) => LivingContours(
+    levels: 15,
+    speed: 1.0,
+    lift: 0.55,
+    lineColor: const Color(0xFFB4713C),
+  );
+}
+
+class _TurningTiles extends StatefulWidget {
+  const _TurningTiles();
+  @override
+  State<_TurningTiles> createState() => _TurningTilesState();
+}
+
+class _TurningTilesState extends State<_TurningTiles>
+    with TickerProviderStateMixin {
+  TilePattern _pattern = TilePattern.circles;
+
+  @override
+  Widget build(BuildContext context) => TurningTiles(
+    pattern: _pattern,
+    onTap: () => setState(() {
+      _pattern = TilePattern.values[(_pattern.index + 1) % 3];
+    }),
+    columns: 5,
+    turnDuration: const Duration(milliseconds: 620),
+    stagger: const Duration(milliseconds: 110),
+    colors: const [Color(0xFF17305C), Color(0xFFE5502B), Color(0xFFF6EBD3)],
+    backgroundColor: const Color(0xFFF2B53C),
+  );
+}
+
+class _WaterRipple extends StatefulWidget {
+  const _WaterRipple();
+  @override
+  State<_WaterRipple> createState() => _WaterRippleState();
+}
+
+class _WaterRippleState extends State<_WaterRipple>
+    with TickerProviderStateMixin {
+  @override
+  Widget build(BuildContext context) => WaterRipple(
+    strength: 16,
+    speed: 150,
+    waveLength: 30,
+    gloss: 0.70,
+    child: const SizedBox.expand(
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [Color(0xFF2E8C86), Color(0xFF0B3A41)],
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+class _InkWater extends StatefulWidget {
+  const _InkWater();
+  @override
+  State<_InkWater> createState() => _InkWaterState();
+}
+
+class _InkWaterState extends State<_InkWater> with TickerProviderStateMixin {
+  @override
+  Widget build(BuildContext context) => InkWater(
+    inks: const [Color(0xFFD13A6B), Color(0xFFF7A48B), Color(0xFF3A1838)],
+    spread: 0.42,
+    swirl: 1.00,
+    speed: 1.0,
+  );
+}
+
+class _LiquidMetal extends StatefulWidget {
+  const _LiquidMetal();
+  @override
+  State<_LiquidMetal> createState() => _LiquidMetalState();
+}
+
+class _LiquidMetalState extends State<_LiquidMetal>
+    with TickerProviderStateMixin {
+  @override
+  Widget build(BuildContext context) => LiquidMetal(
+    tint: const Color(0xFFFFFFFF),
+    skyColor: const Color(0xFFE9EBEE),
+    floorColor: const Color(0xFFC9B8A6),
+    count: 6,
+    size: 0.13,
+    speed: 1.0,
+  );
+}
+
+class _ParticleFigure extends StatefulWidget {
+  const _ParticleFigure();
+  @override
+  State<_ParticleFigure> createState() => _ParticleFigureState();
+}
+
+class _ParticleFigureState extends State<_ParticleFigure>
+    with TickerProviderStateMixin {
+  bool _heart = false;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onDoubleTap: () => setState(() => _heart = !_heart),
+    child: ParticleFigure(
+      figure: Figure.text(_heart ? 'Bye' : 'Hello'),
+      count: 2200,
+      particleSize: 2.6,
+      reach: 62,
+      shape: ParticleShape.dot,
+    ),
+  );
+}
+
+class _Disintegrate extends StatefulWidget {
+  const _Disintegrate();
+  @override
+  State<_Disintegrate> createState() => _DisintegrateState();
+}
+
+class _DisintegrateState extends State<_Disintegrate>
+    with TickerProviderStateMixin {
+  bool _gone = false;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onTap: () => setState(() => _gone = true),
+    child: Disintegrate(
+      gone: _gone,
+      grain: 2.5,
+      distance: 130,
+      turbulence: 1.0,
+      duration: const Duration(milliseconds: 1700),
+      // Remove the item from your list here.
+      onGone: () {},
+      child: const Card(
+        child: Padding(
+          padding: EdgeInsets.all(32),
+          child: Text('Tap to delete'),
+        ),
+      ),
+    ),
+  );
+}
+
+class _Murmuration extends StatefulWidget {
+  const _Murmuration();
+  @override
+  State<_Murmuration> createState() => _MurmurationState();
+}
+
+class _MurmurationState extends State<_Murmuration>
+    with TickerProviderStateMixin {
+  @override
+  Widget build(BuildContext context) => Murmuration(
+    count: 900,
+    speed: 1.0,
+    birdSize: 3.6,
+    togetherness: 1.0,
+    child: const ColoredBox(color: Color(0xFFF0B99A)),
+  );
+}
+
+class _Fireflies extends StatefulWidget {
+  const _Fireflies();
+  @override
+  State<_Fireflies> createState() => _FirefliesState();
+}
+
+class _FirefliesState extends State<_Fireflies> with TickerProviderStateMixin {
+  @override
+  Widget build(BuildContext context) => Fireflies(
+    count: 90,
+    harmony: 1.0,
+    glow: 46,
+    color: const Color(0xFFE6F26B),
+    child: const ColoredBox(color: Color(0xFF10292F)),
+  );
+}
+
+class _NorthernLights extends StatefulWidget {
+  const _NorthernLights();
+  @override
+  State<_NorthernLights> createState() => _NorthernLightsState();
+}
+
+class _NorthernLightsState extends State<_NorthernLights>
+    with TickerProviderStateMixin {
+  @override
+  Widget build(BuildContext context) => NorthernLights(
+    intensity: 1.00,
+    activity: 1.0,
+    lowColor: const Color(0xFF4BE3A0),
+    highColor: const Color(0xFF7A5BD6),
+    child: const Center(child: Text('Good night')),
+  );
+}
+
+class _SilkGradient extends StatefulWidget {
+  const _SilkGradient();
+  @override
+  State<_SilkGradient> createState() => _SilkGradientState();
+}
+
+class _SilkGradientState extends State<_SilkGradient>
+    with TickerProviderStateMixin {
+  static const _day = [
+    Color(0xFFF6EFDD),
+    Color(0xFFF4C4A8),
+    Color(0xFFE88D8D),
+    Color(0xFF9FBF8F),
+    Color(0xFFDCE2B6),
+    Color(0xFFF6D9A8),
+  ];
+  static const _dusk = [
+    Color(0xFF20314F),
+    Color(0xFF3E5C76),
+    Color(0xFFF2A65A),
+    Color(0xFF2A1A3E),
+    Color(0xFF9C2F4F),
+    Color(0xFFF08A4B),
+  ];
+  bool _night = false;
+
+  @override
+  Widget build(BuildContext context) => SilkGradient(
+    colors: _night ? _dusk : _day,
+    drift: 0.60,
+    speed: 1.0,
+    sheen: 0.50,
+    child: Center(
+      child: Switch(
+        value: _night,
+        onChanged: (v) => setState(() => _night = v),
+      ),
+    ),
+  );
+}
+
+class _LightShafts extends StatefulWidget {
+  const _LightShafts();
+  @override
+  State<_LightShafts> createState() => _LightShaftsState();
+}
+
+class _LightShaftsState extends State<_LightShafts>
+    with TickerProviderStateMixin {
+  @override
+  Widget build(BuildContext context) => LightShafts(
+    intensity: 0.90,
+    beams: 5.0,
+    dust: 70,
+    color: const Color(0xFFFFE2A3),
+    child: const ColoredBox(color: Color(0xFF1D3F38)),
+  );
+}
+
+class _DotGlobe extends StatefulWidget {
+  const _DotGlobe();
+  @override
+  State<_DotGlobe> createState() => _DotGlobeState();
+}
+
+class _DotGlobeState extends State<_DotGlobe> with TickerProviderStateMixin {
+  @override
+  Widget build(BuildContext context) => DotGlobe(
+    routes: const [
+      GlobeRoute(
+        fromLatitude: 51.5,
+        fromLongitude: -0.1,
+        toLatitude: 27.7,
+        toLongitude: 85.3,
+      ),
+    ],
+    dots: 2600,
+    idleSpin: 0.22,
+    landColor: const Color(0xFF2B50E0),
+    routeColor: const Color(0xFFE8552D),
+  );
+}
+
+class _KnotRibbon extends StatefulWidget {
+  const _KnotRibbon();
+  @override
+  State<_KnotRibbon> createState() => _KnotRibbonState();
+}
+
+class _KnotRibbonState extends State<_KnotRibbon>
+    with TickerProviderStateMixin {
+  bool _tight = false;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onDoubleTap: () => setState(() => _tight = !_tight),
+    child: KnotRibbon(
+      windings: 2,
+      loops: _tight ? 5 : 3,
+      thickness: 0.30,
+      gloss: 0.80,
+      idleSpin: 0.5,
+      colors: const [Color(0xFF17305C), Color(0xFFE5502B), Color(0xFFF2B53C)],
+    ),
+  );
+}
+
+class _BlockField extends StatefulWidget {
+  const _BlockField();
+  @override
+  State<_BlockField> createState() => _BlockFieldState();
+}
+
+class _BlockFieldState extends State<_BlockField>
+    with TickerProviderStateMixin {
+  @override
+  Widget build(BuildContext context) =>
+      BlockField(blocks: 18, height: 0.9, speed: 1.0, gap: 0.10, zoom: 1.75);
+}
+
+class _WeightWave extends StatefulWidget {
+  const _WeightWave();
+  @override
+  State<_WeightWave> createState() => _WeightWaveState();
+}
+
+class _WeightWaveState extends State<_WeightWave>
+    with TickerProviderStateMixin {
+  @override
+  Widget build(BuildContext context) => WeightWave(
+    'soft\nand\nloud',
+    // Any variable font with a weight axis.
+    style: const TextStyle(
+      fontFamily: 'Schibsted Grotesk',
+      color: Color(0xFFC8202F),
+    ),
+    minWeight: 400,
+    maxWeight: 900,
+    speed: 1.0,
+    waves: 1.0,
+  );
+}
+
+class _SlicedText extends StatefulWidget {
+  const _SlicedText();
+  @override
+  State<_SlicedText> createState() => _SlicedTextState();
+}
+
+class _SlicedTextState extends State<_SlicedText>
+    with TickerProviderStateMixin {
+  static const _words = ['LOUDER', 'FASTER', 'NOW'];
+  int _word = 0;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onTap: () => setState(() => _word = (_word + 1) % _words.length),
+    child: SlicedText(
+      _words[_word],
+      slices: 7,
+      lean: 0.35,
+      stagger: 0.35,
+      duration: const Duration(milliseconds: 900),
+      style: const TextStyle(fontSize: 86, fontWeight: FontWeight.w900),
+    ),
+  );
+}
+
+class _TextRing extends StatefulWidget {
+  const _TextRing();
+  @override
+  State<_TextRing> createState() => _TextRingState();
+}
+
+class _TextRingState extends State<_TextRing> with TickerProviderStateMixin {
+  @override
+  Widget build(BuildContext context) => TextRing(
+    'thrown by hand',
+    radius: 0.36,
+    tilt: 0.32,
+    spin: 0.7,
+    rings: 1,
+    style: const TextStyle(
+      fontSize: 40,
+      fontWeight: FontWeight.w900,
+      color: Color(0xFFC8202F),
+    ),
+    child: const Icon(Icons.local_florist, size: 120),
+  );
+}
+
+class _BorderBeam extends StatefulWidget {
+  const _BorderBeam();
+  @override
+  State<_BorderBeam> createState() => _BorderBeamState();
+}
+
+class _BorderBeamState extends State<_BorderBeam>
+    with TickerProviderStateMixin {
+  bool _working = true;
+
+  @override
+  Widget build(BuildContext context) => BorderBeam(
+    active: _working,
+    lap: const Duration(milliseconds: 3200),
+    length: 0.34,
+    beams: 1,
+    width: 2.0,
+    glow: 14,
+    child: Material(
+      borderRadius: BorderRadius.circular(24),
+      child: ListTile(
+        title: Text(_working ? 'Drawing' : 'Done'),
+        onTap: () => setState(() => _working = !_working),
+      ),
+    ),
+  );
+}
+
+class _PlasmaGlobe extends StatefulWidget {
+  const _PlasmaGlobe();
+  @override
+  State<_PlasmaGlobe> createState() => _PlasmaGlobeState();
+}
+
+class _PlasmaGlobeState extends State<_PlasmaGlobe>
+    with TickerProviderStateMixin {
+  @override
+  Widget build(BuildContext context) => PlasmaGlobe(
+    threads: 11,
+    intensity: 1.00,
+    speed: 1.0,
+    threadColor: const Color(0xFFFF7DB0),
+    hazeColor: const Color(0xFF6A4DFF),
+  );
+}
+
+class _HoloFoil extends StatefulWidget {
+  const _HoloFoil();
+  @override
+  State<_HoloFoil> createState() => _HoloFoilState();
+}
+
+class _HoloFoilState extends State<_HoloFoil> with TickerProviderStateMixin {
+  @override
+  Widget build(BuildContext context) => HoloFoil(
+    pattern: FoilPattern.scales,
+    intensity: 0.80,
+    grain: 9,
+    lean: 0.30,
+    sway: 1.0,
+    radius: 18,
+    child: Container(
+      width: 220,
+      height: 310,
+      decoration: BoxDecoration(
+        color: const Color(0xFF1E1B52),
+        borderRadius: BorderRadius.circular(18),
+      ),
+    ),
+  );
+}
+
+class _LightPainting extends StatefulWidget {
+  const _LightPainting();
+  @override
+  State<_LightPainting> createState() => _LightPaintingState();
+}
+
+class _LightPaintingState extends State<_LightPainting>
+    with TickerProviderStateMixin {
+  @override
+  Widget build(BuildContext context) => LightPainting(
+    colors: const [
+      Color(0xFFFF5D73),
+      Color(0xFFFFB347),
+      Color(0xFF4FD6C2),
+      Color(0xFF7B8CFF),
+    ],
+    width: 15,
+    life: const Duration(milliseconds: 3600),
+    sparks: true,
+  );
+}
+
+class _ElasticPicture extends StatefulWidget {
+  const _ElasticPicture();
+  @override
+  State<_ElasticPicture> createState() => _ElasticPictureState();
+}
+
+class _ElasticPictureState extends State<_ElasticPicture>
+    with TickerProviderStateMixin {
+  @override
+  Widget build(BuildContext context) => ElasticPicture(
+    stiffness: 1.0,
+    wobble: 0.70,
+    reach: 0.26,
+    shading: 0.60,
+    child: const ColoredBox(
+      color: Color(0xFF2E8C9E),
+      child: Center(child: Icon(Icons.pets, size: 160)),
+    ),
+  );
+}
+
+class _StringHarp extends StatefulWidget {
+  const _StringHarp();
+  @override
+  State<_StringHarp> createState() => _StringHarpState();
+}
+
+class _StringHarpState extends State<_StringHarp>
+    with TickerProviderStateMixin {
+  int _plucks = 0;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      Expanded(
+        child: StringHarp(
+          strings: 12,
+          sustain: const Duration(milliseconds: 1900),
+          give: 26,
+          // Play a note here.
+          onPluck: (string, force) => setState(() => _plucks++),
+        ),
+      ),
+      Text('$_plucks notes'),
+    ],
+  );
+}
+
+class _IrisShutter extends StatefulWidget {
+  const _IrisShutter();
+  @override
+  State<_IrisShutter> createState() => _IrisShutterState();
+}
+
+class _IrisShutterState extends State<_IrisShutter>
+    with TickerProviderStateMixin {
+  static const _places = [
+    Color(0xFFE0633C),
+    Color(0xFF2A7468),
+    Color(0xFF43398A),
+  ];
+  int _place = 0;
+
+  @override
+  Widget build(BuildContext context) => IrisShutter(
+    focus: const Alignment(-0.3, -0.28),
+    blades: 8,
+    twist: 1.1,
+    duration: const Duration(milliseconds: 1500),
+    edgeColor: const Color(0xFFE9B872),
+    child: GestureDetector(
+      key: ValueKey(_place),
+      onTap: () => setState(() => _place = (_place + 1) % _places.length),
+      child: ColoredBox(color: _places[_place]),
+    ),
+  );
+}
+
+class _TileTurn extends StatefulWidget {
+  const _TileTurn();
+  @override
+  State<_TileTurn> createState() => _TileTurnState();
+}
+
+class _TileTurnState extends State<_TileTurn> with TickerProviderStateMixin {
+  static const _places = [
+    Color(0xFFE0633C),
+    Color(0xFF2A7468),
+    Color(0xFF43398A),
+  ];
+  int _place = 0;
+
+  @override
+  Widget build(BuildContext context) => TileTurn(
+    origin: Alignment.bottomLeft,
+    tile: 60,
+    spread: 0.60,
+    duration: const Duration(milliseconds: 1500),
+    child: GestureDetector(
+      key: ValueKey(_place),
+      onTap: () => setState(() => _place = (_place + 1) % _places.length),
+      child: ColoredBox(color: _places[_place]),
+    ),
+  );
+}
+
+class _BurnThrough extends StatefulWidget {
+  const _BurnThrough();
+  @override
+  State<_BurnThrough> createState() => _BurnThroughState();
+}
+
+class _BurnThroughState extends State<_BurnThrough>
+    with TickerProviderStateMixin {
+  static const _places = [
+    Color(0xFFE0633C),
+    Color(0xFF2A7468),
+    Color(0xFF43398A),
+  ];
+  int _place = 0;
+
+  @override
+  Widget build(BuildContext context) => BurnThrough(
+    origin: const Alignment(0.3, -0.1),
+    duration: const Duration(milliseconds: 2600),
+    emberColor: const Color(0xFFFF7A2B),
+    child: GestureDetector(
+      key: ValueKey(_place),
+      onTap: () => setState(() => _place = (_place + 1) % _places.length),
+      child: ColoredBox(color: _places[_place]),
+    ),
+  );
+}
+
+class _CrtScreen extends StatefulWidget {
+  const _CrtScreen();
+  @override
+  State<_CrtScreen> createState() => _CrtScreenState();
+}
+
+class _CrtScreenState extends State<_CrtScreen> with TickerProviderStateMixin {
+  bool _on = true;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onTap: () => setState(() => _on = !_on),
+    child: CrtScreen(
+      on: _on,
+      curve: 1.0,
+      scanLines: 0.55,
+      linePitch: 3,
+      fringe: 1.0,
+      glow: 0.8,
+      child: const ColoredBox(
+        color: Color(0xFF241A4A),
+        child: Center(
+          child: Text('PRESS START', style: TextStyle(fontSize: 34)),
+        ),
+      ),
+    ),
+  );
+}
+
+class _HalftonePicture extends StatefulWidget {
+  const _HalftonePicture();
+  @override
+  State<_HalftonePicture> createState() => _HalftonePictureState();
+}
+
+class _HalftonePictureState extends State<_HalftonePicture>
+    with TickerProviderStateMixin {
+  bool _printed = true;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onDoubleTap: () => setState(() => _printed = !_printed),
+    child: HalftonePicture(
+      printed: _printed,
+      dot: 7,
+      slip: 0.8,
+      lens: 62,
+      paper: const Color(0xFFF7EFDC),
+      child: const ColoredBox(color: Color(0xFFE8432F)),
+    ),
+  );
+}
+
+class _Kaleidoscope extends StatefulWidget {
+  const _Kaleidoscope();
+  @override
+  State<_Kaleidoscope> createState() => _KaleidoscopeState();
+}
+
+class _KaleidoscopeState extends State<_Kaleidoscope>
+    with TickerProviderStateMixin {
+  @override
+  Widget build(BuildContext context) => Kaleidoscope(
+    sides: 6,
+    speed: 1.0,
+    zoom: 1.1,
+    facets: 0.60,
+    child: const DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: SweepGradient(
+          colors: [Color(0xFFE8432F), Color(0xFFF6B92F), Color(0xFF2E8C9E)],
+        ),
+      ),
+    ),
+  );
+}
+
+class _GlitchBurst extends StatefulWidget {
+  const _GlitchBurst();
+  @override
+  State<_GlitchBurst> createState() => _GlitchBurstState();
+}
+
+class _GlitchBurstState extends State<_GlitchBurst>
+    with TickerProviderStateMixin {
+  int _faults = 0;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onTap: () => setState(() => _faults++),
+    child: GlitchBurst(
+      trigger: _faults,
+      intensity: 1.0,
+      split: 10,
+      bands: 14,
+      duration: const Duration(milliseconds: 900),
+      child: const ColoredBox(
+        color: Color(0xFF17141F),
+        child: Center(child: Text('SIGNAL', style: TextStyle(fontSize: 60))),
+      ),
+    ),
+  );
+}
+
+class _Daybreak extends StatefulWidget {
+  const _Daybreak();
+  @override
+  State<_Daybreak> createState() => _DaybreakState();
+}
+
+class _DaybreakState extends State<_Daybreak> with TickerProviderStateMixin {
+  @override
+  Widget build(BuildContext context) => Daybreak(
+    night: const [Color(0xFF0A1030), Color(0xFF1C2654), Color(0xFF3C4274)],
+    dawn: const [Color(0xFF35457F), Color(0xFFD9758A), Color(0xFFFFB874)],
+    day: const [Color(0xFF5FA9DA), Color(0xFFAEDBE6), Color(0xFFFFF0CC)],
+    landColor: const Color(0xFF14384A),
+    mist: 1.0,
+    speed: 1.0,
+    child: const Center(child: Text('Good morning')),
+  );
+}
+
+class _Genesis extends StatefulWidget {
+  const _Genesis();
+  @override
+  State<_Genesis> createState() => _GenesisState();
+}
+
+class _GenesisState extends State<_Genesis> with TickerProviderStateMixin {
+  @override
+  Widget build(BuildContext context) => Genesis(
+    solid: GenesisSolid.icosahedron,
+    particles: 2600,
+    intensity: 1.0,
+    speed: 1.0,
+    loop: true,
+  );
+}
+
+class _TitleSequence extends StatefulWidget {
+  const _TitleSequence();
+  @override
+  State<_TitleSequence> createState() => _TitleSequenceState();
+}
+
+class _TitleSequenceState extends State<_TitleSequence>
+    with TickerProviderStateMixin {
+  @override
+  Widget build(BuildContext context) => TitleSequence(
+    words: const ['Leave', 'the', 'path'],
+    style: const TextStyle(fontWeight: FontWeight.w900, letterSpacing: -4),
+    fields: const [Color(0xFFE23D28), Color(0xFFF4B731), Color(0xFF1F4FD8)],
+    inks: const [Color(0xFFF6EFE0), Color(0xFF17161C), Color(0xFFF6EFE0)],
+    beat: const Duration(milliseconds: 1500),
+    speed: 1.0,
+  );
+}
+
+class _PlanetDance extends StatefulWidget {
+  const _PlanetDance();
+  @override
+  State<_PlanetDance> createState() => _PlanetDanceState();
+}
+
+class _PlanetDanceState extends State<_PlanetDance>
+    with TickerProviderStateMixin {
+  @override
+  Widget build(BuildContext context) => PlanetDance(
+    outerLaps: 8,
+    innerLaps: 13,
+    innerRadius: 0.62,
+    lines: 620,
+    speed: 1.0,
+    colors: const [Color(0xFF6C7BFF), Color(0xFFE879A6), Color(0xFFFFC470)],
+    groundColor: const Color(0xFF0D0B1E),
+  );
+}
+
+class _DeepField extends StatefulWidget {
+  const _DeepField();
+  @override
+  State<_DeepField> createState() => _DeepFieldState();
+}
+
+class _DeepFieldState extends State<_DeepField> with TickerProviderStateMixin {
+  @override
+  Widget build(BuildContext context) => DeepField(
+    stars: 420,
+    speed: 1.0,
+    gasColor: const Color(0xFFE0567A),
+    voidColor: const Color(0xFF3553C8),
+    airColor: const Color(0xFF6FB2FF),
+  );
+}
+
+class _TideChange extends StatefulWidget {
+  const _TideChange();
+  @override
+  State<_TideChange> createState() => _TideChangeState();
+}
+
+class _TideChangeState extends State<_TideChange>
+    with TickerProviderStateMixin {
+  static const _places = [Color(0xFFE88A6A), Color(0xFF12464F)];
+  int _place = 0;
+
+  @override
+  Widget build(BuildContext context) => TideChange(
+    swell: 1.0,
+    duration: const Duration(milliseconds: 3200),
+    waterColor: const Color(0xFF0E6E8C),
+    child: GestureDetector(
+      key: ValueKey(_place),
+      onTap: () => setState(() => _place = (_place + 1) % _places.length),
+      child: ColoredBox(color: _places[_place]),
     ),
   );
 }

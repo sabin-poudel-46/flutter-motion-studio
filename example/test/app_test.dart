@@ -10,13 +10,14 @@ import 'package:motion_studio_showcase/catalog/catalog.dart';
 import 'package:motion_studio_showcase/main.dart';
 import 'package:motion_studio_showcase/screens/detail_screen.dart';
 import 'package:motion_studio_showcase/screens/home_screen.dart';
+import 'package:motion_studio_showcase/screens/immersive_screen.dart';
 import 'package:motion_studio_showcase/widgets/code_view.dart';
 import 'package:motion_studio_showcase/widgets/theme_switch.dart';
 
 import '../tool/harness.dart';
 
 void main() {
-  setUpAll(loadFonts);
+  setUpAll(prepare);
 
   Future<void> run(WidgetTester tester, int ms) async {
     for (var t = 0; t < ms; t += 20) {
@@ -228,6 +229,93 @@ void main() {
       expect(copied, contains('FlipCard('));
       expect(copied, contains("import 'package:flutter_motion_studio/"));
     });
+
+    app('the Motion graphics filter shows art only', (tester) async {
+      await tester.tap(find.text('Motion graphics').first);
+      await run(tester, 600);
+      final ids = shown(tester);
+      expect(ids, isNotEmpty);
+      for (final id in ids) {
+        final entry = catalog.firstWhere((e) => e.id == id);
+        expect(entry.category.isArt, isTrue, reason: id);
+      }
+    });
+
+    for (final (name, size) in const [
+      ('phone', Size(393, 852)),
+      ('phone on its side', Size(852, 393)),
+      ('tablet', Size(834, 1112)),
+    ]) {
+      app(
+        'full screen on a $name: tune, pause, reset, leave',
+        size: size,
+        home: detail('light-painting'),
+        (tester) async {
+          await tester.ensureVisible(find.byTooltip('Full screen'));
+          await run(tester, 200);
+          await tester.tap(find.byTooltip('Full screen'));
+          await run(tester, 900);
+          expect(find.byType(ImmersiveScreen), findsOneWidget);
+          expect(tester.getSize(find.byType(LightPainting).last), size);
+
+          final bar = find.byTooltip('Leave full screen');
+          double shown() => tester
+              .widget<AnimatedOpacity>(
+                find
+                    .ancestor(of: bar, matching: find.byType(AnimatedOpacity))
+                    .first,
+              )
+              .opacity;
+          expect(shown(), 1);
+          await run(tester, 4000);
+          expect(shown(), 0, reason: 'controls step aside');
+          await tester.tapAt(size.center(Offset.zero));
+          await run(tester, 400);
+          expect(shown(), 1, reason: 'a tap brings them back');
+
+          final screen = find.byType(ImmersiveScreen);
+          Finder inside(String tip) =>
+              find.descendant(of: screen, matching: find.byTooltip(tip));
+          await tester.tap(inside('Replay demo'));
+          await run(tester, 600);
+          await tester.tap(inside('Pause'));
+          await run(tester, 100);
+          expect(inside('Play'), findsOneWidget);
+          await tester.tap(inside('Tune it'));
+          await run(tester, 300);
+          expect(
+            find.descendant(of: screen, matching: find.byType(Slider)),
+            findsWidgets,
+          );
+          await tester.tap(inside('Reset to defaults'));
+          await run(tester, 300);
+          await tester.tap(inside('Leave full screen'));
+          await run(tester, 900);
+          expect(screen, findsNothing);
+          expect(find.byType(DetailScreen), findsOneWidget);
+        },
+      );
+    }
+
+    app(
+      'every full-screen preview fits both ways up',
+      size: const Size(393, 852),
+      (tester) async {
+        for (final entry in catalog.where((e) => e.immersive)) {
+          for (final size in const [Size(393, 852), Size(852, 393)]) {
+            tester.view.physicalSize = size;
+            await tester.pumpWidget(
+              MaterialApp(
+                key: ValueKey((entry.id, size)),
+                home: ImmersiveScreen(entry: entry),
+              ),
+            );
+            await run(tester, 160);
+            expect(tester.takeException(), isNull, reason: entry.id);
+          }
+        }
+      },
+    );
 
     for (final (name, size) in const [
       ('phone', Size(360, 740)),

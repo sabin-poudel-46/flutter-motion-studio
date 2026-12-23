@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../app/theme.dart';
 import '../catalog/entry.dart';
+import '../catalog/motion_script.dart';
 import '../widgets/knob_panel.dart';
 import '../widgets/live_stage.dart';
 
@@ -102,7 +103,10 @@ class _ImmersiveScreenState extends State<ImmersiveScreen> {
               children: [
                 Positioned.fill(
                   child: Listener(
-                    onPointerUp: (_) => _show(),
+                    // The demo's own touches do not call for controls.
+                    onPointerUp: (e) {
+                      if (e.pointer < MotionScript.firstPointer) _show();
+                    },
                     child: LiveStage(
                       entry: widget.entry,
                       knobs: _knobs,
