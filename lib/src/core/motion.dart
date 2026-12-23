@@ -21,7 +21,9 @@ abstract final class Motion {
     double target, {
     Curve curve = Curves.linear,
   }) {
-    if (reduced(context)) {
+    // Already there counts as arrived: animating a distance of zero would report
+    // a completion that never happened.
+    if (reduced(context) || target == controller.value) {
       controller.value = target;
     } else if (target < controller.value) {
       // animateTo always reports forward, then completed. Going down has to
