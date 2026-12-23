@@ -118,4 +118,29 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.getSize(find.byType(MotionSize)), const Size(80, 80));
   });
+
+  testWidgets('ValuesBuilder turns round from where it is', (tester) async {
+    late List<double> now;
+    Widget app(List<double> values) => host(
+      ValuesBuilder(
+        values: values,
+        curve: Curves.linear,
+        duration: const Duration(milliseconds: 100),
+        builder: (_, v) {
+          now = v;
+          return const SizedBox();
+        },
+      ),
+    );
+    await tester.pumpWidget(app([0, 10]));
+    expect(now, [0, 10]);
+    await tester.pumpWidget(app([10, 0]));
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(now, [5, 5]);
+    // A longer list: known values continue, new ones grow from zero.
+    await tester.pumpWidget(app([5, 5, 8]));
+    expect(now, [5, 5, 0]);
+    await tester.pumpAndSettle();
+    expect(now, [5, 5, 8]);
+  });
 }

@@ -310,3 +310,110 @@ class MotionSize extends StatelessWidget {
     child: child,
   );
 }
+
+/// Implicitly animates a list of numbers, each keeping its own identity.
+///
+/// Useful for charts: when data changes, every value travels from what was on
+/// screen to its new amount. Added values grow from zero.
+class ValuesBuilder extends StatefulWidget {
+  /// Creates a builder that animates toward [values].
+  const ValuesBuilder({
+    super.key,
+    required this.values,
+    required this.builder,
+    this.duration = const Duration(milliseconds: 700),
+    this.curve = MotionCurves.move,
+    this.stagger = 0,
+    this.fromZero = false,
+  }) : assert(stagger >= 0 && stagger < 1, 'stagger must be from 0 up to 1');
+
+  /// Target values.
+  final List<double> values;
+
+  /// Builds the subtree for the current values.
+  final Widget Function(BuildContext context, List<double> values) builder;
+
+  /// Length of the whole change, including the stagger.
+  final Duration duration;
+
+  /// Easing of each value.
+  final Curve curve;
+
+  /// Share of [duration] spread between the first and the last value.
+  final double stagger;
+
+  /// Whether values grow from zero when first shown.
+  final bool fromZero;
+
+  @override
+  State<ValuesBuilder> createState() => _ValuesBuilderState();
+}
+
+class _ValuesBuilderState extends State<ValuesBuilder>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: widget.duration,
+    value: 1,
+  );
+  late List<double> _from = [
+    for (final v in widget.values) widget.fromZero ? 0 : v,
+  ];
+  bool _started = false;
+
+  late List<double> _to = [...widget.values];
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    if (widget.fromZero) Motion.play(context, _controller);
+  }
+
+  @override
+  void didUpdateWidget(ValuesBuilder oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _controller.duration = widget.duration;
+    final next = widget.values;
+    var same = next.length == _to.length;
+    for (var i = 0; same && i < next.length; i++) {
+      same = next[i] == _to[i];
+    }
+    if (same) return;
+    final n = next.length;
+    final shown = _now;
+    _from = [for (var i = 0; i < n; i++) i < shown.length ? shown[i] : 0.0];
+    _to = [...next];
+    Motion.play(context, _controller);
+  }
+
+  List<double> get _now {
+    final n = _to.length;
+    return [
+      for (var i = 0; i < n; i++)
+        _from[i] + (_to[i] - _from[i]) * _progress(i, n),
+    ];
+  }
+
+  double _progress(int i, int n) {
+    final start = n < 2 ? 0.0 : widget.stagger * i / (n - 1);
+    return Interval(
+      start,
+      start + 1 - widget.stagger,
+      curve: widget.curve,
+    ).transform(_controller.value);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _controller,
+    builder: (context, _) => widget.builder(context, _now),
+  );
+}
