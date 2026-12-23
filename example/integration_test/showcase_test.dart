@@ -1,0 +1,63 @@
+// Drives the real app on a device or simulator.
+//
+//   flutter test integration_test -d <device>
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:motion_studio_showcase/app/theme.dart';
+import 'package:motion_studio_showcase/catalog/catalog.dart';
+import 'package:motion_studio_showcase/main.dart';
+import 'package:motion_studio_showcase/screens/detail_screen.dart';
+import 'package:motion_studio_showcase/screens/home_screen.dart';
+
+void main() {
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
+
+  Future<void> wait(WidgetTester tester, int ms) =>
+      tester.pump(Duration(milliseconds: ms));
+
+  testWidgets('find a component, watch it and come back', (tester) async {
+    await tester.pumpWidget(const MotionStudioApp());
+    await wait(tester, 1200);
+    await tester.enterText(find.byType(TextField).first, 'like button');
+    await wait(tester, 600);
+    await tester.drag(
+      find.byType(CustomScrollView).first,
+      const Offset(0, -420),
+    );
+    await wait(tester, 900);
+    await tester.tap(find.byType(EntryCard).first);
+    await wait(tester, 1800);
+    expect(find.byType(DetailScreen), findsOneWidget);
+    expect(find.byTooltip('Pause'), findsOneWidget);
+    await tester.tap(find.byTooltip('Back to library'));
+    await wait(tester, 1200);
+    expect(find.byType(DetailScreen), findsNothing);
+  });
+
+  testWidgets(
+    'every component plays its demo to the end',
+    (tester) async {
+      for (final entry in catalog) {
+        debugPrint('playing ${entry.id}');
+        await tester.pumpWidget(
+          MaterialApp(
+            key: ValueKey(entry.id),
+            theme: showcaseTheme(Brightness.light),
+            home: DetailScreen(entry: entry),
+          ),
+        );
+        await wait(tester, 1300);
+        expect(find.byTooltip('Pause'), findsOneWidget, reason: entry.id);
+        for (var i = 0; i < 60; i++) {
+          if (find.byTooltip('Play demo').evaluate().isNotEmpty) break;
+          await wait(tester, 300);
+        }
+        expect(find.byTooltip('Play demo'), findsOneWidget, reason: entry.id);
+        expect(tester.takeException(), isNull, reason: entry.id);
+      }
+    },
+    timeout: const Timeout(Duration(minutes: 30)),
+  );
+}
