@@ -144,3 +144,8 @@ export 'src/weather/wind_field.dart';
 export 'src/wellness/breathing_bloom.dart';
 export 'src/wellness/pulse_trace.dart';
 export 'src/wellness/water_fill.dart';
+export 'src/writing/character_budget.dart';
+export 'src/writing/correctable_text.dart';
+export 'src/writing/focus_paragraphs.dart';
+export 'src/writing/format_bar.dart';
+export 'src/writing/save_indicator.dart';
