@@ -21,6 +21,7 @@ const _pixelRatio = 1.5;
 /// Full-canvas gradients and particles change every pixel of every frame.
 /// Half the frame rate keeps those files at a size a README can carry.
 const _halfRate = {
+  'page-curl',
   'pull-lamp',
   'spoiler-veil',
   'voice-orb',
