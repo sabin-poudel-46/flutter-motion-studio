@@ -129,6 +129,60 @@ enum MotionCategory {
     'Heat, light and shade',
     Color(0xFF8A5424),
     Color(0xFFF3E7D8),
+  ),
+  reading(
+    'Reading',
+    'Pages, highlights, chapters and type',
+    Color(0xFF8C3B2A),
+    Color(0xFFF3E3DA),
+  ),
+  discovery(
+    'Discovery',
+    'Topics, shelves and filtered grids',
+    Color(0xFF1F6F78),
+    Color(0xFFD6EBEA),
+  ),
+  writing(
+    'Writing',
+    'Formatting, saving and corrections',
+    Color(0xFF3F4FA3),
+    Color(0xFFE2E6F4),
+  ),
+  collections(
+    'Collections',
+    'Lists, folders and bookmarks',
+    Color(0xFF9A3B6B),
+    Color(0xFFF6E0EA),
+  ),
+  community(
+    'Community',
+    'Threads, groups, ratings and polls',
+    Color(0xFF2F6B4F),
+    Color(0xFFDCEDE2),
+  ),
+  achievements(
+    'Goals and habits',
+    'Stamps, milestones and piles of finished books',
+    Color(0xFF8A5A00),
+    Color(0xFFFBEBC4),
+  ),
+  publishing(
+    'Publishing and access',
+    'Going live, unlocking, receipts and memberships',
+    Color(0xFF5A3E9B),
+    Color(0xFFE9E1F6),
+  ),
+  feedback(
+    'Notices',
+    'Stacked updates, connection and sent reports',
+    Color(0xFF2A62A8),
+    Color(0xFFDCE8F6),
+  ),
+  paper(
+    'Paper and ink',
+    'Letters, seals, ink and ornament',
+    Color(0xFF7A2E2E),
+    Color(0xFFEFE6D6),
   );
 
   const MotionCategory(this.label, this.blurb, this.accent, this.stage);

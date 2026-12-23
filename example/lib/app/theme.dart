@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 abstract final class Fonts {
   static const text = 'Schibsted Grotesk';
   static const code = 'JetBrains Mono';
+
+  /// Set in demos that show a page of prose.
+  static const serif = 'Literata';
 }
 
 /// Vermilion pencil, used for playheads and anything that is "live".

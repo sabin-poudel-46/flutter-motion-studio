@@ -396,6 +396,79 @@ void main() {
     'window-blinds',
     (tester) => mount(tester, const _WindowBlinds()),
   );
+  testWidgets('page-curl', (tester) => mount(tester, const _PageCurl()));
+  testWidgets('book-open', (tester) => mount(tester, const _BookOpen()));
+  testWidgets(
+    'highlight-text',
+    (tester) => mount(tester, const _HighlightText()),
+  );
+  testWidgets('read-along', (tester) => mount(tester, const _ReadAlong()));
+  testWidgets('reflow-text', (tester) => mount(tester, const _ReflowText()));
+  testWidgets(
+    'chapter-scrubber',
+    (tester) => mount(tester, const _ChapterScrubber()),
+  );
+  testWidgets(
+    'topic-bubbles',
+    (tester) => mount(tester, const _TopicBubbles()),
+  );
+  testWidgets('filter-grid', (tester) => mount(tester, const _FilterGrid()));
+  testWidgets('format-bar', (tester) => mount(tester, const _FormatBar()));
+  testWidgets(
+    'save-indicator',
+    (tester) => mount(tester, const _SaveIndicator()),
+  );
+  testWidgets(
+    'correctable-text',
+    (tester) => mount(tester, const _CorrectableText()),
+  );
+  testWidgets(
+    'character-budget',
+    (tester) => mount(tester, const _CharacterBudget()),
+  );
+  testWidgets(
+    'focus-paragraphs',
+    (tester) => mount(tester, const _FocusParagraphs()),
+  );
+  testWidgets(
+    'ribbon-bookmark',
+    (tester) => mount(tester, const _RibbonBookmark()),
+  );
+  testWidgets('cover-fan', (tester) => mount(tester, const _CoverFan()));
+  testWidgets('folder-drop', (tester) => mount(tester, const _FolderDrop()));
+  testWidgets('book-shelf', (tester) => mount(tester, const _BookShelf()));
+  testWidgets('reply-thread', (tester) => mount(tester, const _ReplyThread()));
+  testWidgets(
+    'member-circle',
+    (tester) => mount(tester, const _MemberCircle()),
+  );
+  testWidgets('star-rating', (tester) => mount(tester, const _StarRating()));
+  testWidgets('poll-bars', (tester) => mount(tester, const _PollBars()));
+  testWidgets('stamp-card', (tester) => mount(tester, const _StampCard()));
+  testWidgets('book-tower', (tester) => mount(tester, const _BookTower()));
+  testWidgets('press-reveal', (tester) => mount(tester, const _PressReveal()));
+  testWidgets('unlock-text', (tester) => mount(tester, const _UnlockText()));
+  testWidgets(
+    'receipt-print',
+    (tester) => mount(tester, const _ReceiptPrint()),
+  );
+  testWidgets(
+    'membership-card',
+    (tester) => mount(tester, const _MembershipCard()),
+  );
+  testWidgets('notice-stack', (tester) => mount(tester, const _NoticeStack()));
+  testWidgets(
+    'connection-strip',
+    (tester) => mount(tester, const _ConnectionStrip()),
+  );
+  testWidgets('plane-send', (tester) => mount(tester, const _PlaneSend()));
+  testWidgets('ink-reveal', (tester) => mount(tester, const _InkReveal()));
+  testWidgets('wax-seal', (tester) => mount(tester, const _WaxSeal()));
+  testWidgets(
+    'letter-unfold',
+    (tester) => mount(tester, const _LetterUnfold()),
+  );
+  testWidgets('flourish', (tester) => mount(tester, const _Flourish()));
 }
 
 class _LoginEntrance extends StatefulWidget {
@@ -3412,6 +3485,811 @@ class _WindowBlindsState extends State<_WindowBlinds>
       stagger: 0.35,
       tiltDuration: const Duration(milliseconds: 900),
       child: const ColoredBox(color: Colors.lightBlue),
+    ),
+  );
+}
+
+class _PageCurl extends StatefulWidget {
+  const _PageCurl();
+  @override
+  State<_PageCurl> createState() => _PageCurlState();
+}
+
+class _PageCurlState extends State<_PageCurl> with TickerProviderStateMixin {
+  int _page = 0;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    height: 420,
+    child: PageCurl(
+      itemCount: 12,
+      index: _page,
+      onChanged: (i) => setState(() => _page = i),
+      duration: const Duration(milliseconds: 620),
+      threshold: 0.30,
+      itemBuilder: (context, i) => Center(child: Text('Page ${i + 1}')),
+    ),
+  );
+}
+
+class _BookOpen extends StatefulWidget {
+  const _BookOpen();
+  @override
+  State<_BookOpen> createState() => _BookOpenState();
+}
+
+class _BookOpenState extends State<_BookOpen> with TickerProviderStateMixin {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) => BookOpen(
+    open: _open,
+    onTap: () => setState(() => _open = !_open),
+    leaves: 3,
+    thickness: 7,
+    duration: const Duration(milliseconds: 1250),
+    cover: const ColoredBox(color: Color(0xFF21405B)),
+    page: const Center(child: Text('Chapter one')),
+  );
+}
+
+class _HighlightText extends StatefulWidget {
+  const _HighlightText();
+  @override
+  State<_HighlightText> createState() => _HighlightTextState();
+}
+
+class _HighlightTextState extends State<_HighlightText>
+    with TickerProviderStateMixin {
+  List<TextMark> _marks = [];
+
+  @override
+  Widget build(BuildContext context) => HighlightText(
+    text: 'Hold a word, then drag to mark a passage.',
+    marks: _marks,
+    onMark: (m) => setState(() => _marks = [..._marks, m]),
+    onMarkTap: (m) => setState(() => _marks = [..._marks]..remove(m)),
+    penColor: const Color(0xFFFFD84D),
+    opacity: 0.55,
+    speed: 900,
+  );
+}
+
+class _ReadAlong extends StatefulWidget {
+  const _ReadAlong();
+  @override
+  State<_ReadAlong> createState() => _ReadAlongState();
+}
+
+class _ReadAlongState extends State<_ReadAlong> with TickerProviderStateMixin {
+  int? _word;
+
+  @override
+  Widget build(BuildContext context) => ReadAlongText(
+    text: 'Tap a word. The bar glides to it from the last one.',
+    word: _word,
+    onWordTap: (i) => setState(() => _word = i),
+    height: 180,
+    dim: 0.42,
+    duration: const Duration(milliseconds: 190),
+  );
+}
+
+class _ReflowText extends StatefulWidget {
+  const _ReflowText();
+  @override
+  State<_ReflowText> createState() => _ReflowTextState();
+}
+
+class _ReflowTextState extends State<_ReflowText>
+    with TickerProviderStateMixin {
+  double _size = 17;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      ReflowText(
+        'Every word walks to its new place.',
+        style: TextStyle(fontSize: _size, height: 1.5),
+        duration: const Duration(milliseconds: 520),
+        stagger: 0.25,
+      ),
+      Slider(
+        value: _size,
+        min: 14,
+        max: 30,
+        divisions: 8,
+        onChanged: (v) => setState(() => _size = v),
+      ),
+    ],
+  );
+}
+
+class _ChapterScrubber extends StatefulWidget {
+  const _ChapterScrubber();
+  @override
+  State<_ChapterScrubber> createState() => _ChapterScrubberState();
+}
+
+class _ChapterScrubberState extends State<_ChapterScrubber>
+    with TickerProviderStateMixin {
+  double _position = 0.2;
+
+  @override
+  Widget build(BuildContext context) => ChapterScrubber(
+    chapters: const [
+      ChapterSpan('The gate', 14),
+      ChapterSpan('Lower rows', 22),
+      ChapterSpan('Frost', 12),
+    ],
+    position: _position,
+    onChanged: (p) => setState(() => _position = p),
+    swell: 22,
+    barHeight: 8,
+    gap: 3,
+  );
+}
+
+class _TopicBubbles extends StatefulWidget {
+  const _TopicBubbles();
+  @override
+  State<_TopicBubbles> createState() => _TopicBubblesState();
+}
+
+class _TopicBubblesState extends State<_TopicBubbles>
+    with TickerProviderStateMixin {
+  Set<int> _liked = {};
+
+  @override
+  Widget build(BuildContext context) => TopicBubbles(
+    topics: const [
+      Topic('Mystery', Color(0xFF3B3F7F), weight: 1.1),
+      Topic('Poetry', Color(0xFFC2456B)),
+      Topic('History', Color(0xFF8A5A00)),
+      Topic('Nature', Color(0xFF3E7A3A)),
+    ],
+    selected: _liked,
+    onToggle: (i) =>
+        setState(() => _liked.contains(i) ? _liked.remove(i) : _liked.add(i)),
+    growth: 1.28,
+    gap: 5,
+  );
+}
+
+class _FilterGrid extends StatefulWidget {
+  const _FilterGrid();
+  @override
+  State<_FilterGrid> createState() => _FilterGridState();
+}
+
+class _FilterGridState extends State<_FilterGrid>
+    with TickerProviderStateMixin {
+  bool _short = false;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onTap: () => setState(() => _short = !_short),
+    child: FilterGrid(
+      itemCount: 6,
+      shown: _short ? const [4, 0, 2] : const [0, 1, 2, 3, 4, 5],
+      columns: 3,
+      gap: 12,
+      itemBuilder: (context, i) => ColoredBox(color: Colors.primaries[i * 2]),
+    ),
+  );
+}
+
+class _FormatBar extends StatefulWidget {
+  const _FormatBar();
+  @override
+  State<_FormatBar> createState() => _FormatBarState();
+}
+
+class _FormatBarState extends State<_FormatBar> with TickerProviderStateMixin {
+  Set<int> _on = {0};
+  int _style = 0;
+  bool _styles = false;
+
+  @override
+  Widget build(BuildContext context) => FormatBar(
+    tools: const [
+      FormatTool(Icons.format_bold, 'Bold'),
+      FormatTool(Icons.format_italic, 'Italic'),
+    ],
+    active: _on,
+    onToggle: (i) =>
+        setState(() => _on.contains(i) ? _on.remove(i) : _on.add(i)),
+    styles: const ['Body', 'Title'],
+    style: _style,
+    onStyle: (i) => setState(() => _style = i),
+    stylesOpen: _styles,
+    onStylesOpen: (o) => setState(() => _styles = o),
+    activeColor: const Color(0xFF3F4FA3),
+    iconSize: 22,
+  );
+}
+
+class _SaveIndicator extends StatefulWidget {
+  const _SaveIndicator();
+  @override
+  State<_SaveIndicator> createState() => _SaveIndicatorState();
+}
+
+class _SaveIndicatorState extends State<_SaveIndicator>
+    with TickerProviderStateMixin {
+  SaveState _save = SaveState.idle;
+
+  @override
+  Widget build(BuildContext context) => SaveIndicator(
+    state: _save,
+    onRetry: () => setState(() => _save = SaveState.saving),
+    size: 22,
+    savedColor: const Color(0xFF23845B),
+  );
+}
+
+class _CorrectableText extends StatefulWidget {
+  const _CorrectableText();
+  @override
+  State<_CorrectableText> createState() => _CorrectableTextState();
+}
+
+class _CorrectableTextState extends State<_CorrectableText>
+    with TickerProviderStateMixin {
+  String _text = 'A seperate room';
+
+  @override
+  Widget build(BuildContext context) => CorrectableText(
+    text: _text,
+    issues: [if (_text.contains('seperate')) const TextIssue(2, 10)],
+    onIssueTap: (issue) => setState(
+      () => _text = _text.replaceRange(issue.start, issue.end, 'separate'),
+    ),
+    duration: const Duration(milliseconds: 620),
+    correctedColor: const Color(0xFF23845B),
+  );
+}
+
+class _CharacterBudget extends StatefulWidget {
+  const _CharacterBudget();
+  @override
+  State<_CharacterBudget> createState() => _CharacterBudgetState();
+}
+
+class _CharacterBudgetState extends State<_CharacterBudget>
+    with TickerProviderStateMixin {
+  int _used = 0;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      TextField(onChanged: (t) => setState(() => _used = t.characters.length)),
+      CharacterBudget(used: _used, limit: 140, warnAt: 12, size: 48),
+    ],
+  );
+}
+
+class _FocusParagraphs extends StatefulWidget {
+  const _FocusParagraphs();
+  @override
+  State<_FocusParagraphs> createState() => _FocusParagraphsState();
+}
+
+class _FocusParagraphsState extends State<_FocusParagraphs>
+    with TickerProviderStateMixin {
+  int? _paragraph;
+
+  @override
+  Widget build(BuildContext context) => FocusParagraphs(
+    paragraphs: const [
+      'The road ran along the salt pans.',
+      'Tomas counted the marker stones.',
+      'Somebody had moved the ninth.',
+    ],
+    current: _paragraph,
+    onFocus: (i) => setState(() => _paragraph = i),
+    dim: 0.50,
+    duration: const Duration(milliseconds: 460),
+  );
+}
+
+class _RibbonBookmark extends StatefulWidget {
+  const _RibbonBookmark();
+  @override
+  State<_RibbonBookmark> createState() => _RibbonBookmarkState();
+}
+
+class _RibbonBookmarkState extends State<_RibbonBookmark>
+    with TickerProviderStateMixin {
+  bool _marked = false;
+
+  @override
+  Widget build(BuildContext context) => RibbonBookmark(
+    marked: _marked,
+    onChanged: (v) => setState(() => _marked = v),
+    color: const Color(0xFFC2362F),
+    length: 96,
+    softness: 1.0,
+    child: const SizedBox(width: 260, height: 320),
+  );
+}
+
+class _CoverFan extends StatefulWidget {
+  const _CoverFan();
+  @override
+  State<_CoverFan> createState() => _CoverFanState();
+}
+
+class _CoverFanState extends State<_CoverFan> with TickerProviderStateMixin {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) => CoverFan(
+    open: _open,
+    onTap: () => setState(() => _open = !_open),
+    spread: 13,
+    mess: 3.5,
+    covers: const [
+      ColoredBox(color: Color(0xFFE9B44C)),
+      ColoredBox(color: Color(0xFF2F7F86)),
+      ColoredBox(color: Color(0xFFB23A2E)),
+    ],
+  );
+}
+
+class _FolderDrop extends StatefulWidget {
+  const _FolderDrop();
+  @override
+  State<_FolderDrop> createState() => _FolderDropState();
+}
+
+class _FolderDropState extends State<_FolderDrop>
+    with TickerProviderStateMixin {
+  final List<Color> _items = [];
+
+  @override
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      FolderDrop(
+        items: [for (final c in _items) ColoredBox(color: c)],
+        label: const Text('To read'),
+        color: const Color(0xFFE0A54A),
+        duration: const Duration(milliseconds: 1050),
+      ),
+      TextButton(
+        onPressed: () => setState(() => _items.add(Colors.teal)),
+        child: const Text('Add'),
+      ),
+    ],
+  );
+}
+
+class _BookShelf extends StatefulWidget {
+  const _BookShelf();
+  @override
+  State<_BookShelf> createState() => _BookShelfState();
+}
+
+class _BookShelfState extends State<_BookShelf> with TickerProviderStateMixin {
+  int? _book;
+
+  @override
+  Widget build(BuildContext context) => BookShelf(
+    selected: _book,
+    onSelected: (i) => setState(() => _book = i),
+    lift: 10,
+    coverRatio: 0.68,
+    books: const [
+      ShelfBook(
+        title: 'The Salt Road',
+        color: Color(0xFF21405B),
+        cover: ColoredBox(color: Color(0xFF21405B)),
+      ),
+      ShelfBook(
+        title: 'Nine Lanterns',
+        color: Color(0xFFB23A2E),
+        cover: ColoredBox(color: Color(0xFFB23A2E)),
+      ),
+    ],
+  );
+}
+
+class _ReplyThread extends StatefulWidget {
+  const _ReplyThread();
+  @override
+  State<_ReplyThread> createState() => _ReplyThreadState();
+}
+
+class _ReplyThreadState extends State<_ReplyThread>
+    with TickerProviderStateMixin {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) => ReplyThread(
+    open: _open,
+    onOpenChanged: (v) => setState(() => _open = v),
+    perReply: const Duration(milliseconds: 170),
+    indent: 34,
+    root: const Text('Did anyone else read it twice?'),
+    replies: const [
+      Padding(padding: EdgeInsets.all(16), child: Text('Three times.')),
+      Padding(padding: EdgeInsets.all(16), child: Text('No spoilers!')),
+    ],
+  );
+}
+
+class _MemberCircle extends StatefulWidget {
+  const _MemberCircle();
+  @override
+  State<_MemberCircle> createState() => _MemberCircleState();
+}
+
+class _MemberCircleState extends State<_MemberCircle>
+    with TickerProviderStateMixin {
+  int _people = 4;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onTap: () => setState(() => _people++),
+    child: MemberCircle(
+      size: 250,
+      avatarSize: 52,
+      center: Text('$_people'),
+      members: [
+        for (var i = 0; i < _people; i++)
+          CircleMember(
+            id: i,
+            name: 'Reader $i',
+            avatar: ColoredBox(color: Colors.primaries[i % 18]),
+          ),
+      ],
+    ),
+  );
+}
+
+class _StarRating extends StatefulWidget {
+  const _StarRating();
+  @override
+  State<_StarRating> createState() => _StarRatingState();
+}
+
+class _StarRatingState extends State<_StarRating>
+    with TickerProviderStateMixin {
+  double _stars = 0;
+
+  @override
+  Widget build(BuildContext context) => StarRating(
+    value: _stars,
+    onChanged: (v) => setState(() => _stars = v),
+    size: 46,
+    color: const Color(0xFFE8A317),
+  );
+}
+
+class _PollBars extends StatefulWidget {
+  const _PollBars();
+  @override
+  State<_PollBars> createState() => _PollBarsState();
+}
+
+class _PollBarsState extends State<_PollBars> with TickerProviderStateMixin {
+  int? _vote;
+
+  @override
+  Widget build(BuildContext context) => PollBars(
+    options: const ['Low Tide', 'Paper Boats'],
+    votes: [14 + (_vote == 0 ? 1 : 0), 9 + (_vote == 1 ? 1 : 0)],
+    chosen: _vote,
+    onVote: (i) => setState(() => _vote = i),
+    radius: 14,
+    duration: const Duration(milliseconds: 760),
+  );
+}
+
+class _StampCard extends StatefulWidget {
+  const _StampCard();
+  @override
+  State<_StampCard> createState() => _StampCardState();
+}
+
+class _StampCardState extends State<_StampCard> with TickerProviderStateMixin {
+  int _days = 3;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onTap: () => setState(() => _days++),
+    child: StampCard(
+      slots: 10,
+      stamped: _days,
+      inkColor: const Color(0xFFB03A2E),
+      duration: const Duration(milliseconds: 760),
+    ),
+  );
+}
+
+class _BookTower extends StatefulWidget {
+  const _BookTower();
+  @override
+  State<_BookTower> createState() => _BookTowerState();
+}
+
+class _BookTowerState extends State<_BookTower> with TickerProviderStateMixin {
+  int _finished = 2;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onTap: () => setState(() => _finished++),
+    child: BookTower(
+      duration: const Duration(milliseconds: 1150),
+      wobble: 1.0,
+      books: [
+        for (var i = 0; i < _finished; i++)
+          TowerBook('Volume ${i + 1}', Colors.primaries[i % 18]),
+      ],
+    ),
+  );
+}
+
+class _PressReveal extends StatefulWidget {
+  const _PressReveal();
+  @override
+  State<_PressReveal> createState() => _PressRevealState();
+}
+
+class _PressRevealState extends State<_PressReveal>
+    with TickerProviderStateMixin {
+  double _progress = 0;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onTap: () => setState(() => _progress = 1),
+    child: PressReveal(
+      progress: _progress,
+      rollerHeight: 26,
+      inkColor: const Color(0xFF8C6FE0),
+      draft: const SizedBox(
+        width: 170,
+        height: 240,
+        child: ColoredBox(color: Colors.white),
+      ),
+      finished: const ColoredBox(color: Color(0xFF21405B)),
+    ),
+  );
+}
+
+class _UnlockText extends StatefulWidget {
+  const _UnlockText();
+  @override
+  State<_UnlockText> createState() => _UnlockTextState();
+}
+
+class _UnlockTextState extends State<_UnlockText>
+    with TickerProviderStateMixin {
+  bool _access = false;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onTap: () => setState(() => _access = !_access),
+    child: UnlockText(
+      text: 'The first lines are free. The rest waits until you have access.',
+      unlocked: _access,
+      free: 62,
+      duration: const Duration(milliseconds: 1500),
+      gate: const Chip(label: Text('Unlock')),
+    ),
+  );
+}
+
+class _ReceiptPrint extends StatefulWidget {
+  const _ReceiptPrint();
+  @override
+  State<_ReceiptPrint> createState() => _ReceiptPrintState();
+}
+
+class _ReceiptPrintState extends State<_ReceiptPrint>
+    with TickerProviderStateMixin {
+  bool _paid = false;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onTap: () => setState(() => _paid = !_paid),
+    child: ReceiptPrint(
+      printed: _paid,
+      title: 'Thank you',
+      lines: const [
+        ReceiptLine('The Salt Road', '6.90'),
+        ReceiptLine('Total', '6.90', strong: true),
+      ],
+      perLine: const Duration(milliseconds: 190),
+      slotColor: const Color(0xFF2B2636),
+    ),
+  );
+}
+
+class _MembershipCard extends StatefulWidget {
+  const _MembershipCard();
+  @override
+  State<_MembershipCard> createState() => _MembershipCardState();
+}
+
+class _MembershipCardState extends State<_MembershipCard>
+    with TickerProviderStateMixin {
+  bool _member = false;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onTap: () => setState(() => _member = !_member),
+    child: MembershipCard(
+      active: _member,
+      title: 'Friend of the press',
+      holder: 'Mara Lind',
+      status: _member ? 'Renews 1 March' : 'Not started',
+      color: const Color(0xFF4B2F8F),
+      duration: const Duration(milliseconds: 1300),
+    ),
+  );
+}
+
+class _NoticeStack extends StatefulWidget {
+  const _NoticeStack();
+  @override
+  State<_NoticeStack> createState() => _NoticeStackState();
+}
+
+class _NoticeStackState extends State<_NoticeStack>
+    with TickerProviderStateMixin {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) => NoticeStack(
+    open: _open,
+    onOpenChanged: (v) => setState(() => _open = v),
+    peek: 9,
+    gap: 8,
+    notices: const [
+      ListTile(title: Text('Mara replied')),
+      ListTile(title: Text('Tobi started a book')),
+      ListTile(title: Text('Aron made a list')),
+    ],
+  );
+}
+
+class _ConnectionStrip extends StatefulWidget {
+  const _ConnectionStrip();
+  @override
+  State<_ConnectionStrip> createState() => _ConnectionStripState();
+}
+
+class _ConnectionStripState extends State<_ConnectionStrip>
+    with TickerProviderStateMixin {
+  bool _online = true;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      ConnectionStrip(
+        online: _online,
+        linger: const Duration(milliseconds: 1500),
+        height: 48,
+      ),
+      TextButton(
+        onPressed: () => setState(() => _online = !_online),
+        child: const Text('Toggle'),
+      ),
+    ],
+  );
+}
+
+class _PlaneSend extends StatefulWidget {
+  const _PlaneSend();
+  @override
+  State<_PlaneSend> createState() => _PlaneSendState();
+}
+
+class _PlaneSendState extends State<_PlaneSend> with TickerProviderStateMixin {
+  bool _sent = false;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onTap: () => setState(() => _sent = !_sent),
+    child: PlaneSend(
+      sent: _sent,
+      duration: const Duration(milliseconds: 1700),
+      after: const Text('On its way'),
+      child: const Center(child: Text('Page 40 is missing a line.')),
+    ),
+  );
+}
+
+class _InkReveal extends StatefulWidget {
+  const _InkReveal();
+  @override
+  State<_InkReveal> createState() => _InkRevealState();
+}
+
+class _InkRevealState extends State<_InkReveal> with TickerProviderStateMixin {
+  bool _visible = false;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onTap: () => setState(() => _visible = !_visible),
+    child: ColoredBox(
+      color: const Color(0xFFFBF5E6),
+      child: InkReveal(
+        visible: _visible,
+        duration: const Duration(milliseconds: 1600),
+        drops: 7,
+        roughness: 0.14,
+        child: const SizedBox(
+          width: 240,
+          height: 300,
+          child: ColoredBox(color: Color(0xFF2A7468)),
+        ),
+      ),
+    ),
+  );
+}
+
+class _WaxSeal extends StatefulWidget {
+  const _WaxSeal();
+  @override
+  State<_WaxSeal> createState() => _WaxSealState();
+}
+
+class _WaxSealState extends State<_WaxSeal> with TickerProviderStateMixin {
+  bool _sealed = false;
+
+  @override
+  Widget build(BuildContext context) => WaxSeal(
+    sealed: _sealed,
+    onChanged: (v) => setState(() => _sealed = v),
+    color: const Color(0xFFA32330),
+    size: 104,
+    sealDuration: const Duration(milliseconds: 1350),
+  );
+}
+
+class _LetterUnfold extends StatefulWidget {
+  const _LetterUnfold();
+  @override
+  State<_LetterUnfold> createState() => _LetterUnfoldState();
+}
+
+class _LetterUnfoldState extends State<_LetterUnfold>
+    with TickerProviderStateMixin {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) => LetterUnfold(
+    open: _open,
+    onTap: () => setState(() => _open = !_open),
+    duration: const Duration(milliseconds: 1300),
+    perspective: 0.0012,
+    child: const Center(child: Text('Come before the frost does.')),
+  );
+}
+
+class _Flourish extends StatefulWidget {
+  const _Flourish();
+  @override
+  State<_Flourish> createState() => _FlourishState();
+}
+
+class _FlourishState extends State<_Flourish> with TickerProviderStateMixin {
+  bool _done = true;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onTap: () => setState(() => _done = !_done),
+    child: Flourish(
+      visible: _done,
+      style: FlourishStyle.scroll,
+      nib: 4.5,
+      duration: const Duration(milliseconds: 1400),
     ),
   );
 }

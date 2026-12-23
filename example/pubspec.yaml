@@ -32,3 +32,6 @@ flutter:
     - family: JetBrains Mono
       fonts:
         - asset: assets/fonts/JetBrainsMono.ttf
+    - family: Literata
+      fonts:
+        - asset: assets/fonts/Literata.ttf
