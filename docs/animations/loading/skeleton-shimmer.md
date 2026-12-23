@@ -73,9 +73,10 @@ Adjustable live in the showcase: sweep, slant.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/loading/skeleton_shimmer.dart`](../../../lib/src/loading/skeleton_shimmer.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/loading/skeleton_shimmer.dart`](../../../lib/src/loading/skeleton_shimmer.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

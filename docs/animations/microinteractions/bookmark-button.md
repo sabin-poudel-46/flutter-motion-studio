@@ -66,9 +66,10 @@ Adjustable live in the showcase: size, duration, colour.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/microinteractions/bookmark_button.dart`](../../../lib/src/microinteractions/bookmark_button.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/microinteractions/bookmark_button.dart`](../../../lib/src/microinteractions/bookmark_button.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

@@ -73,9 +73,10 @@ Adjustable live in the showcase: pull needed, stub width, fall.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/commerce/coupon_tear.dart`](../../../lib/src/commerce/coupon_tear.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/commerce/coupon_tear.dart`](../../../lib/src/commerce/coupon_tear.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

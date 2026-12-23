@@ -75,9 +75,10 @@ Adjustable live in the showcase: angle, scale, slide.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/navigation/perspective_drawer.dart`](../../../lib/src/navigation/perspective_drawer.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/navigation/perspective_drawer.dart`](../../../lib/src/navigation/perspective_drawer.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

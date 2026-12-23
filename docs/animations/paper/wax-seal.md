@@ -67,9 +67,10 @@ Adjustable live in the showcase: wax, size, sealing.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/paper/wax_seal.dart`](../../../lib/src/paper/wax_seal.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/paper/wax_seal.dart`](../../../lib/src/paper/wax_seal.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

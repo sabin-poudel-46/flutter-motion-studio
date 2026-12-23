@@ -75,9 +75,10 @@ Adjustable live in the showcase: sequence, flood.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/settings/success_takeover.dart`](../../../lib/src/settings/success_takeover.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/settings/success_takeover.dart`](../../../lib/src/settings/success_takeover.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

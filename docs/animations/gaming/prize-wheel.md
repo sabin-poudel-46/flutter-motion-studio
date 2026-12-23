@@ -76,9 +76,10 @@ Adjustable live in the showcase: spin, turns.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/gaming/prize_wheel.dart`](../../../lib/src/gaming/prize_wheel.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/gaming/prize_wheel.dart`](../../../lib/src/gaming/prize_wheel.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

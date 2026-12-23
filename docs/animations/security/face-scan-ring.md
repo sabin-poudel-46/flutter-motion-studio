@@ -73,9 +73,10 @@ Adjustable live in the showcase: marks, closing, captured.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/security/face_scan_ring.dart`](../../../lib/src/security/face_scan_ring.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/security/face_scan_ring.dart`](../../../lib/src/security/face_scan_ring.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

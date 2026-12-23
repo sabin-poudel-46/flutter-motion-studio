@@ -61,9 +61,10 @@ Adjustable live in the showcase: blur, corner radius, rim.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/advanced/glass_panel.dart`](../../../lib/src/advanced/glass_panel.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/advanced/glass_panel.dart`](../../../lib/src/advanced/glass_panel.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

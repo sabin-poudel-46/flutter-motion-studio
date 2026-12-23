@@ -66,9 +66,10 @@ Adjustable live in the showcase: corner radius, bounce.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/settings/elastic_sheet.dart`](../../../lib/src/settings/elastic_sheet.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/settings/elastic_sheet.dart`](../../../lib/src/settings/elastic_sheet.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

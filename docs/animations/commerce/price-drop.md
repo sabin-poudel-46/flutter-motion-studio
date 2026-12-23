@@ -67,9 +67,10 @@ Adjustable live in the showcase: offer price, duration, offer colour.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/commerce/price_drop.dart`](../../../lib/src/commerce/price_drop.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/commerce/price_drop.dart`](../../../lib/src/commerce/price_drop.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

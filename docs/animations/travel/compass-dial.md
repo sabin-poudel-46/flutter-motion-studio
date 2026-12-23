@@ -72,9 +72,10 @@ Adjustable live in the showcase: swing, settle, size.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/travel/compass_dial.dart`](../../../lib/src/travel/compass_dial.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/travel/compass_dial.dart`](../../../lib/src/travel/compass_dial.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

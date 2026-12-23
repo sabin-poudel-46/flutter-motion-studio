@@ -11,6 +11,18 @@ import 'package:motion_studio_showcase/catalog/properties.g.dart';
 const _root = '..';
 
 /// Shown in the README, two per category.
+/// Motion graphics shown first in the README.
+const _featuredArt = [
+  'daybreak',
+  'tide-change',
+  'burn-through',
+  'title-sequence',
+  'knot-ribbon',
+  'northern-lights',
+  'plasma-globe',
+  'sliced-text',
+];
+
 const _featured = [
   'page-curl',
   'book-shelf',
@@ -233,10 +245,10 @@ String _readmeCounts() {
   return '$out';
 }
 
-String _readmeGallery() {
+String _readmeGallery(List<String> ids) {
   final out = StringBuffer('<table>\n');
-  for (var i = 0; i < _featured.length; i += 2) {
-    final pair = [_entry(_featured[i]), _entry(_featured[i + 1])];
+  for (var i = 0; i < ids.length; i += 2) {
+    final pair = [_entry(ids[i]), _entry(ids[i + 1])];
     out.writeln('  <tr>');
     for (final e in pair) {
       out.writeln(
@@ -267,7 +279,8 @@ void main() {
     var readme = File('$_root/README.md').readAsStringSync();
     for (final (name, text) in [
       ('counts', _readmeCounts()),
-      ('gallery', _readmeGallery()),
+      ('art', _readmeGallery(_featuredArt)),
+      ('gallery', _readmeGallery(_featured)),
     ]) {
       final start = '<!-- $name:start -->';
       final end = '<!-- $name:end -->';

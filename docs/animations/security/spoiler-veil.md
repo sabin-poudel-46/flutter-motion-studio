@@ -69,9 +69,10 @@ Adjustable live in the showcase: density, speck, clearing.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/security/spoiler_veil.dart`](../../../lib/src/security/spoiler_veil.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/security/spoiler_veil.dart`](../../../lib/src/security/spoiler_veil.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

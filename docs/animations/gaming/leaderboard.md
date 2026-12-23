@@ -78,9 +78,10 @@ Adjustable live in the showcase: overtaking, row height, corners.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/gaming/leaderboard.dart`](../../../lib/src/gaming/leaderboard.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/gaming/leaderboard.dart`](../../../lib/src/gaming/leaderboard.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

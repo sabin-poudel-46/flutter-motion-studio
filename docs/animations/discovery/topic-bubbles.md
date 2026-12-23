@@ -74,9 +74,10 @@ Adjustable live in the showcase: swelling, gap.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/discovery/topic_bubbles.dart`](../../../lib/src/discovery/topic_bubbles.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/discovery/topic_bubbles.dart`](../../../lib/src/discovery/topic_bubbles.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

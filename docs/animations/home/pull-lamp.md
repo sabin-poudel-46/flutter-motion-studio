@@ -72,9 +72,10 @@ Adjustable live in the showcase: brightness, swing, shade.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/home/pull_lamp.dart`](../../../lib/src/home/pull_lamp.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/home/pull_lamp.dart`](../../../lib/src/home/pull_lamp.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

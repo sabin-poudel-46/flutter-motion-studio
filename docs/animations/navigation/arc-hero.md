@@ -58,9 +58,10 @@ Adjustable live in the showcase: lift, thumb radius.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/navigation/arc_hero.dart`](../../../lib/src/navigation/arc_hero.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/navigation/arc_hero.dart`](../../../lib/src/navigation/arc_hero.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

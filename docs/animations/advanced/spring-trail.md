@@ -66,9 +66,10 @@ Adjustable live in the showcase: stiffness, damping, size.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/advanced/spring_trail.dart`](../../../lib/src/advanced/spring_trail.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/advanced/spring_trail.dart`](../../../lib/src/advanced/spring_trail.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

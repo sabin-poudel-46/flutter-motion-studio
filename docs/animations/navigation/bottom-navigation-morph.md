@@ -75,9 +75,10 @@ Adjustable live in the showcase: pill, corner radius, selected width.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/navigation/morphing_bottom_bar.dart`](../../../lib/src/navigation/morphing_bottom_bar.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/navigation/morphing_bottom_bar.dart`](../../../lib/src/navigation/morphing_bottom_bar.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

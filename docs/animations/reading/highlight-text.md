@@ -69,9 +69,10 @@ Adjustable live in the showcase: ink, strength, pen speed.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/reading/highlight_text.dart`](../../../lib/src/reading/highlight_text.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/reading/highlight_text.dart`](../../../lib/src/reading/highlight_text.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

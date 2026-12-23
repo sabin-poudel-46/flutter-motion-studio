@@ -78,9 +78,10 @@ Adjustable live in the showcase: duration, accent.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/authentication/auth_mode_morph.dart`](../../../lib/src/authentication/auth_mode_morph.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/authentication/auth_mode_morph.dart`](../../../lib/src/authentication/auth_mode_morph.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

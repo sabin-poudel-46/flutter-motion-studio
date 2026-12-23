@@ -74,9 +74,10 @@ Adjustable live in the showcase: flap, letters passed, stagger.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/travel/split_flap.dart`](../../../lib/src/travel/split_flap.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/travel/split_flap.dart`](../../../lib/src/travel/split_flap.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

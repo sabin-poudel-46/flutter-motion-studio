@@ -69,9 +69,10 @@ Adjustable live in the showcase: size, liveliness.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/productivity/streak_flame.dart`](../../../lib/src/productivity/streak_flame.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/productivity/streak_flame.dart`](../../../lib/src/productivity/streak_flame.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

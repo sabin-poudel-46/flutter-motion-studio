@@ -64,9 +64,10 @@ Adjustable live in the showcase: duration, stagger, tilt.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/advanced/reveal_on_scroll.dart`](../../../lib/src/advanced/reveal_on_scroll.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/advanced/reveal_on_scroll.dart`](../../../lib/src/advanced/reveal_on_scroll.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

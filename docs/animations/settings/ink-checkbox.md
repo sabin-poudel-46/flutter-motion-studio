@@ -69,9 +69,10 @@ Adjustable live in the showcase: size, duration, strike label.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/settings/ink_checkbox.dart`](../../../lib/src/settings/ink_checkbox.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/settings/ink_checkbox.dart`](../../../lib/src/settings/ink_checkbox.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

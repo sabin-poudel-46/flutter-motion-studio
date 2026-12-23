@@ -71,9 +71,10 @@ Adjustable live in the showcase: release, cap gravity, gap.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/media/spectrum_bars.dart`](../../../lib/src/media/spectrum_bars.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/media/spectrum_bars.dart`](../../../lib/src/media/spectrum_bars.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

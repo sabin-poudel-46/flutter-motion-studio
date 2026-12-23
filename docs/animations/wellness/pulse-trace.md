@@ -70,9 +70,10 @@ Adjustable live in the showcase: line, sweep, line colour.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/wellness/pulse_trace.dart`](../../../lib/src/wellness/pulse_trace.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/wellness/pulse_trace.dart`](../../../lib/src/wellness/pulse_trace.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

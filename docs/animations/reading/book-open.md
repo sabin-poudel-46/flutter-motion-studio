@@ -75,9 +75,10 @@ Adjustable live in the showcase: opening, loose leaves, thickness.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/reading/book_open.dart`](../../../lib/src/reading/book_open.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/reading/book_open.dart`](../../../lib/src/reading/book_open.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

@@ -70,9 +70,10 @@ Adjustable live in the showcase: cable, width.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/settings/connection_error_state.dart`](../../../lib/src/settings/connection_error_state.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/settings/connection_error_state.dart`](../../../lib/src/settings/connection_error_state.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

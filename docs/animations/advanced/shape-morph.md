@@ -68,9 +68,10 @@ Adjustable live in the showcase: start shape, duration, spin.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/advanced/shape_morph.dart`](../../../lib/src/advanced/shape_morph.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/advanced/shape_morph.dart`](../../../lib/src/advanced/shape_morph.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

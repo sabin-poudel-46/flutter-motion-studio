@@ -1,8 +1,9 @@
 # Flutter Motion Studio
 
-168 configurable Flutter animations in 30 categories, from sign-in to charts,
-wallets, maps, chat, games, reading and writing. No third-party dependencies, and
-a showcase app to play them, slow them down, tune them and copy the code.
+206 configurable Flutter animations in 41 categories: interface motion from
+sign-in to charts, chat and reading, and motion graphics from liquid metal to
+complete scenes. No third-party dependencies, and a showcase app to play them,
+slow them down, tune them and copy the code.
 
 ![The showcase library](docs/assets/screenshots/home-light.png)
 
@@ -43,7 +44,18 @@ reduce-motion setting, and works in light and dark themes.
 | [Publishing and access](docs/animations/publishing/README.md) | 4 | 3 | 1 |
 | [Notices](docs/animations/feedback/README.md) | 3 | 1 | 2 |
 | [Paper and ink](docs/animations/paper/README.md) | 4 | 3 | 1 |
-| **Total** | **168** | **58** | **110** |
+| [Generative art](docs/animations/generative/README.md) | 3 | 0 | 3 |
+| [Fluid and ripples](docs/animations/fluid/README.md) | 3 | 0 | 3 |
+| [Particles](docs/animations/particles/README.md) | 4 | 0 | 4 |
+| [Cinematic backdrops](docs/animations/backdrops/README.md) | 3 | 0 | 3 |
+| [Depth and 3D](docs/animations/dimension/README.md) | 3 | 0 | 3 |
+| [Kinetic type](docs/animations/kinetic/README.md) | 3 | 0 | 3 |
+| [Light and energy](docs/animations/light/README.md) | 3 | 0 | 3 |
+| [Touch art](docs/animations/touch/README.md) | 3 | 0 | 3 |
+| [Scene changes](docs/animations/scenes/README.md) | 3 | 0 | 3 |
+| [Screen and optics](docs/animations/digital/README.md) | 4 | 0 | 4 |
+| [Compositions](docs/animations/compositions/README.md) | 6 | 0 | 6 |
+| **Total** | **206** | **58** | **148** |
 <!-- counts:end -->
 
 **Implicit** components are value-driven: change a property and they animate.
@@ -53,6 +65,39 @@ manage its lifecycle for you.
 Components in **Security** are visual feedback only. They authenticate nothing, and
 they show success only when your code reports it. The same goes for **Publishing
 and access**: nothing is unlocked, printed or activated before you say so.
+
+## Motion graphics
+
+38 pieces to look at and play with: generative art, fluids, particles, backdrops,
+real 3D geometry, moving type, light, touch, scene changes and optical effects.
+Six of them are complete [compositions](docs/animations/compositions/README.md)
+with a beginning, a middle and an end.
+
+<!-- art:start -->
+<table>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/animations/compositions/daybreak.md"><img src="docs/assets/animations/compositions/daybreak.gif" alt="Daybreak"></a><br><b>Daybreak</b> · Compositions<br><code>Daybreak</code></td>
+    <td width="50%" valign="top"><a href="docs/animations/compositions/tide-change.md"><img src="docs/assets/animations/compositions/tide-change.gif" alt="Sea change"></a><br><b>Sea change</b> · Compositions<br><code>TideChange</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/animations/scenes/burn-through.md"><img src="docs/assets/animations/scenes/burn-through.gif" alt="Burn through"></a><br><b>Burn through</b> · Scene changes<br><code>BurnThrough</code></td>
+    <td width="50%" valign="top"><a href="docs/animations/compositions/title-sequence.md"><img src="docs/assets/animations/compositions/title-sequence.gif" alt="Title sequence"></a><br><b>Title sequence</b> · Compositions<br><code>TitleSequence</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/animations/dimension/knot-ribbon.md"><img src="docs/assets/animations/dimension/knot-ribbon.gif" alt="Knot"></a><br><b>Knot</b> · Depth and 3D<br><code>KnotRibbon</code></td>
+    <td width="50%" valign="top"><a href="docs/animations/backdrops/northern-lights.md"><img src="docs/assets/animations/backdrops/northern-lights.gif" alt="Northern lights"></a><br><b>Northern lights</b> · Cinematic backdrops<br><code>NorthernLights</code></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/animations/light/plasma-globe.md"><img src="docs/assets/animations/light/plasma-globe.gif" alt="Plasma globe"></a><br><b>Plasma globe</b> · Light and energy<br><code>PlasmaGlobe</code></td>
+    <td width="50%" valign="top"><a href="docs/animations/kinetic/sliced-text.md"><img src="docs/assets/animations/kinetic/sliced-text.gif" alt="Sliced headline"></a><br><b>Sliced headline</b> · Kinetic type<br><code>SlicedText</code></td>
+  </tr>
+</table>
+<!-- art:end -->
+
+They draw with `CustomPainter`, meshes and 13 small fragment shaders. Where
+shaders cannot run, each shows a simpler picture instead. Colours, speed and
+strength are parameters. [Measured frame times](docs/PERFORMANCE.md) are listed
+for 31 of them.
 
 ## Gallery
 
@@ -126,9 +171,9 @@ dependencies:
 
 Requires Flutter 3.44 or later.
 
-To take a single component instead, copy its file and
-[`lib/src/core/motion.dart`](lib/src/core/motion.dart). No component imports
-another.
+To take a single component instead, copy the files listed on its page: its own,
+the parts of [`lib/src/core`](lib/src/core) it uses, and its shader if it has one.
+Only compositions import other components.
 
 ## Use
 
@@ -174,13 +219,17 @@ flutter run
 
 Search by name, use or Flutter API, or open the category browser. Filter by
 complexity and technique. Open a component to pause it, play it at a tenth of its speed, change
-its properties and copy code that matches what you see.
+its properties and copy code that matches what you see. Motion graphics also open
+full screen, with controls that step aside.
 
 | | |
 | --- | --- |
 | ![Preview screen, light](docs/assets/screenshots/detail-light.png) | ![Preview screen, dark](docs/assets/screenshots/detail-dark.png) |
 
 <p>
+  <img src="docs/assets/screenshots/phone-art.png" width="24%" alt="Motion graphics on a phone">
+  <img src="docs/assets/screenshots/phone-full-screen.png" width="24%" alt="Full-screen preview on a phone">
+  <img src="docs/assets/screenshots/phone-full-screen-tuning.png" width="24%" alt="Tuning a full-screen preview">
   <img src="docs/assets/screenshots/phone-home.png" width="24%" alt="Library on a phone">
   <img src="docs/assets/screenshots/phone-categories.png" width="24%" alt="Choosing a category on a phone">
   <img src="docs/assets/screenshots/phone-detail.png" width="24%" alt="Preview on a phone">
@@ -193,6 +242,7 @@ its properties and copy code that matches what you see.
 - [Integration](docs/guides/integration.md)
 - [Architecture](docs/guides/architecture.md)
 - [Recording the GIFs](docs/guides/recording.md)
+- [Performance](docs/PERFORMANCE.md), with measured frame times
 - [Status and known limitations](docs/STATUS.md)
 
 ## Develop
@@ -204,6 +254,7 @@ flutter test               # component behaviour
 cd example
 flutter test               # every component through the full matrix
 flutter test integration_test -d <device>
+flutter run --profile -d <device> -t tool/profile.dart   # frame times
 ```
 
 ## License

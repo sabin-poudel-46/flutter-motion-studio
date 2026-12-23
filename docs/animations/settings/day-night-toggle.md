@@ -65,9 +65,10 @@ Adjustable live in the showcase: width, duration.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/settings/day_night_toggle.dart`](../../../lib/src/settings/day_night_toggle.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/settings/day_night_toggle.dart`](../../../lib/src/settings/day_night_toggle.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

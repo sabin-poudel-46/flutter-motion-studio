@@ -82,9 +82,10 @@ Adjustable live in the showcase: lift, text, sung.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/media/lyric_line.dart`](../../../lib/src/media/lyric_line.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/media/lyric_line.dart`](../../../lib/src/media/lyric_line.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

@@ -61,9 +61,10 @@ Adjustable live in the showcase: axis, perspective, lift.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/advanced/flip_card.dart`](../../../lib/src/advanced/flip_card.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/advanced/flip_card.dart`](../../../lib/src/advanced/flip_card.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

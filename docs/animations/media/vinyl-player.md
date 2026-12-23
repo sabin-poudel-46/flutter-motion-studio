@@ -72,9 +72,10 @@ Adjustable live in the showcase: turns per minute, slide, tone arm.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/media/vinyl_player.dart`](../../../lib/src/media/vinyl_player.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/media/vinyl_player.dart`](../../../lib/src/media/vinyl_player.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

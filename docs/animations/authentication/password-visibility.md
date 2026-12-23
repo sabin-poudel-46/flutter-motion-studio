@@ -62,9 +62,10 @@ Adjustable live in the showcase: decode, accent.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/authentication/password_reveal_field.dart`](../../../lib/src/authentication/password_reveal_field.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/authentication/password_reveal_field.dart`](../../../lib/src/authentication/password_reveal_field.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

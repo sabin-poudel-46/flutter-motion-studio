@@ -73,9 +73,10 @@ Adjustable live in the showcase: change, mark, spacing.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/assistant/agent_steps.dart`](../../../lib/src/assistant/agent_steps.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/assistant/agent_steps.dart`](../../../lib/src/assistant/agent_steps.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

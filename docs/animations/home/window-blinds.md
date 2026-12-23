@@ -74,9 +74,10 @@ Adjustable live in the showcase: slats, stagger, tilt.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/home/window_blinds.dart`](../../../lib/src/home/window_blinds.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/home/window_blinds.dart`](../../../lib/src/home/window_blinds.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

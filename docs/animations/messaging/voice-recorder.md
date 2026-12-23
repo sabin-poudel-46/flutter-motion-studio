@@ -79,9 +79,10 @@ Adjustable live in the showcase: cancel distance, lock distance, height.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/messaging/voice_recorder.dart`](../../../lib/src/messaging/voice_recorder.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/messaging/voice_recorder.dart`](../../../lib/src/messaging/voice_recorder.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

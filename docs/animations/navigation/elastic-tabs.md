@@ -78,9 +78,10 @@ Adjustable live in the showcase: tension, indicator.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/navigation/elastic_tab_bar.dart`](../../../lib/src/navigation/elastic_tab_bar.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/navigation/elastic_tab_bar.dart`](../../../lib/src/navigation/elastic_tab_bar.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

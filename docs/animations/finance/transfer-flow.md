@@ -75,9 +75,10 @@ Adjustable live in the showcase: coins, arc, crossing.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/finance/transfer_flow.dart`](../../../lib/src/finance/transfer_flow.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/finance/transfer_flow.dart`](../../../lib/src/finance/transfer_flow.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

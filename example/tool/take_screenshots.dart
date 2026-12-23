@@ -20,7 +20,7 @@ const _phone = Size(393, 852);
 void main() {
   final out = Directory(env('OUT', '../docs/assets/screenshots'));
   final only = env('ONLY');
-  setUpAll(loadFonts);
+  setUpAll(prepare);
 
   void shoot(
     String name,
@@ -51,6 +51,12 @@ void main() {
           await tester.pump(const Duration(milliseconds: 20));
         }
         await before?.call(tester);
+        // Pictures read back from the engine arrive outside the test's clock.
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 200)),
+        );
+        await tester.pump(const Duration(milliseconds: 20));
+        await tester.pump(const Duration(milliseconds: 20));
         final render =
             boundary.currentContext!.findRenderObject()!
                 as RenderRepaintBoundary;
@@ -149,5 +155,43 @@ void main() {
       await scroll(t, 420);
       await run(t, 1200);
     },
+  );
+
+  Future<void> art(WidgetTester tester) async {
+    await tester.tap(find.text('Motion graphics').first);
+    await run(tester, 500);
+    await scroll(tester, 470);
+  }
+
+  Future<void> immerse(WidgetTester tester, String query, int playFor) async {
+    await open(tester, query, 900);
+    await tester.ensureVisible(find.byTooltip('Full screen'));
+    await run(tester, 200);
+    await tester.tap(find.byTooltip('Full screen'));
+    await run(tester, playFor);
+  }
+
+  shoot('art-library', _desktop, mode: ThemeMode.dark, before: art);
+  shoot('phone-art', _phone, before: art);
+  shoot(
+    'phone-full-screen',
+    _phone,
+    before: (t) => immerse(t, 'deep field', 8600),
+  );
+  shoot(
+    'phone-full-screen-tuning',
+    _phone,
+    before: (t) async {
+      await immerse(t, 'daybreak', 5200);
+      await t.tapAt(const Offset(200, 300));
+      await run(t, 300);
+      await t.tap(find.byTooltip('Tune it').last);
+      await run(t, 400);
+    },
+  );
+  shoot(
+    'tablet-full-screen',
+    _tablet,
+    before: (t) => immerse(t, 'planet dance', 9500),
   );
 }

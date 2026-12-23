@@ -66,9 +66,10 @@ Adjustable live in the showcase: row duration, stagger, rise.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/authentication/staggered_entrance.dart`](../../../lib/src/authentication/staggered_entrance.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/authentication/staggered_entrance.dart`](../../../lib/src/authentication/staggered_entrance.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

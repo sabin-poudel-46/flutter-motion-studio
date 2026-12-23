@@ -65,9 +65,10 @@ Adjustable live in the showcase: threshold, corner radius.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/microinteractions/swipe_action_tile.dart`](../../../lib/src/microinteractions/swipe_action_tile.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/microinteractions/swipe_action_tile.dart`](../../../lib/src/microinteractions/swipe_action_tile.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

@@ -62,9 +62,10 @@ Adjustable live in the showcase: duration, card radius.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/navigation/container_morph.dart`](../../../lib/src/navigation/container_morph.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/navigation/container_morph.dart`](../../../lib/src/navigation/container_morph.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

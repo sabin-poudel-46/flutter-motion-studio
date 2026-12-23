@@ -79,9 +79,10 @@ Adjustable live in the showcase: duration, corner radius.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/authentication/social_login_row.dart`](../../../lib/src/authentication/social_login_row.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/authentication/social_login_row.dart`](../../../lib/src/authentication/social_login_row.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

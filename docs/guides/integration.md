@@ -94,6 +94,52 @@ MediaQuery(
 )
 ```
 
+## Motion graphics
+
+They fill the box they are given, so put them in a sized box or behind your
+content. Many take a `child`:
+
+```dart
+SilkGradient(
+  colors: brandColors, // nine colours, row by row
+  child: const SafeArea(child: SignInForm()),
+)
+```
+
+Load shaders before the first screen that uses them, or its first frames show the
+simpler picture:
+
+```dart
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await MotionShaders.precache(['northern_lights', 'burn_through']);
+  runApp(const App());
+}
+```
+
+Scene changes work like `AnimatedSwitcher`: give the child another key.
+
+```dart
+BurnThrough(
+  child: KeyedSubtree(key: ValueKey(_chapter), child: ChapterCover(_chapter)),
+)
+```
+
+Compositions play once when they appear. Change `replay` to start again, and use
+`onArrived` to move on:
+
+```dart
+TitleSequence(
+  words: const ['Leave', 'the', 'path'],
+  replay: _run,
+  onArrived: _showMenu,
+)
+```
+
+Effects on a child (`WaterRipple`, `CrtScreen`, `TideChange`) draw a picture of it.
+The picture is taken once; set `live` or `moving` if the child animates. Platform
+views, such as maps and web views, cannot be captured.
+
 ## Building your own
 
 The helpers the components use are public:
@@ -135,5 +181,7 @@ on. Everything else stops asking for frames when it comes to rest.
 
 - Loops and particles paint inside their own `RepaintBoundary`.
 - Avoid stacking several `GlassPanel`s: each one blurs what is behind it.
+- Show one full-screen motion graphic at a time. [Performance](../PERFORMANCE.md)
+  lists measured frame times.
 - Measure in profile mode on a real device. Debug builds and simulators do not
   represent release performance.

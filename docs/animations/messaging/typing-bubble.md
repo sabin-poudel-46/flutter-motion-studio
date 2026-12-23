@@ -72,9 +72,10 @@ Adjustable live in the showcase: wave, dot size, growth.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/messaging/typing_bubble.dart`](../../../lib/src/messaging/typing_bubble.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/messaging/typing_bubble.dart`](../../../lib/src/messaging/typing_bubble.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

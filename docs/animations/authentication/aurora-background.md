@@ -62,9 +62,10 @@ Adjustable live in the showcase: loop, intensity.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/authentication/aurora_background.dart`](../../../lib/src/authentication/aurora_background.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/authentication/aurora_background.dart`](../../../lib/src/authentication/aurora_background.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

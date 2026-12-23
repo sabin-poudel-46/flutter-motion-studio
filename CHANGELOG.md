@@ -1,3 +1,19 @@
+## 0.4.0
+
+- 38 motion graphics in eleven new categories: generative, fluid, particles,
+  backdrops, dimension, kinetic type, light, touch, scenes, digital and
+  compositions. The total is now 206.
+- Six compositions with a beginning, a middle and an end: `Daybreak`, `Genesis`,
+  `TitleSequence`, `PlanetDance`, `DeepField` and `TideChange`.
+- Thirteen fragment shaders, each with a simpler picture where they cannot run.
+- New building blocks: `SceneClock`, `StoryClock`, `ShaderCanvas`,
+  `ShaderEffect`, `CapturedChild`, `ChangeoverState`, `ParticlePool`,
+  `SmoothNoise`, `Camera3` and `Spin`.
+- Showcase: a filter for motion graphics and a full-screen preview.
+- Frame times measured in profile mode, with the tool to repeat it.
+- Fixed: `DotField`, `GlassPanel`, `MagneticButton`, `HoldToConfirm` and
+  `FoldingCalendar` threw when they were removed while a finger was on them.
+
 ## 0.3.0
 
 - 34 new components in nine new categories: reading, discovery, writing,

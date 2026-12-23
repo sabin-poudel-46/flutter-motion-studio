@@ -68,9 +68,10 @@ Adjustable live in the showcase: size, sensitivity, core.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/assistant/voice_orb.dart`](../../../lib/src/assistant/voice_orb.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/assistant/voice_orb.dart`](../../../lib/src/assistant/voice_orb.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

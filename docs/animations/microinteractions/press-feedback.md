@@ -61,9 +61,10 @@ Adjustable live in the showcase: pressed scale, tilt.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/microinteractions/spring_pressable.dart`](../../../lib/src/microinteractions/spring_pressable.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/microinteractions/spring_pressable.dart`](../../../lib/src/microinteractions/spring_pressable.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

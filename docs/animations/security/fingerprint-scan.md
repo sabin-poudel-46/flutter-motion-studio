@@ -76,9 +76,10 @@ Adjustable live in the showcase: ridges, pass, ending.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/security/fingerprint_scan.dart`](../../../lib/src/security/fingerprint_scan.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/security/fingerprint_scan.dart`](../../../lib/src/security/fingerprint_scan.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

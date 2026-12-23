@@ -74,9 +74,10 @@ Adjustable live in the showcase: inset, corner length, lock-on.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/finance/scan_frame.dart`](../../../lib/src/finance/scan_frame.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/finance/scan_frame.dart`](../../../lib/src/finance/scan_frame.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

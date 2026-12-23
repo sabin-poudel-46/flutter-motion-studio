@@ -68,9 +68,10 @@ Adjustable live in the showcase: correction, corrected.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/writing/correctable_text.dart`](../../../lib/src/writing/correctable_text.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/writing/correctable_text.dart`](../../../lib/src/writing/correctable_text.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

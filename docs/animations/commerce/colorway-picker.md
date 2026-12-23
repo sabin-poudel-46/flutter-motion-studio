@@ -71,9 +71,10 @@ Adjustable live in the showcase: duration, backdrop tint.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/commerce/colorway_picker.dart`](../../../lib/src/commerce/colorway_picker.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/commerce/colorway_picker.dart`](../../../lib/src/commerce/colorway_picker.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

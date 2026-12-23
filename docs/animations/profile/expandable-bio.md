@@ -60,9 +60,10 @@ Adjustable live in the showcase: collapsed lines, duration.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/profile/read_more_text.dart`](../../../lib/src/profile/read_more_text.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/profile/read_more_text.dart`](../../../lib/src/profile/read_more_text.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

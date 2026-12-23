@@ -78,9 +78,10 @@ Adjustable live in the showcase: trip, smoothness, line.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/travel/route_trace.dart`](../../../lib/src/travel/route_trace.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/travel/route_trace.dart`](../../../lib/src/travel/route_trace.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

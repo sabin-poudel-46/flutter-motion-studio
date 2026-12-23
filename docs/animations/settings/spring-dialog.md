@@ -71,9 +71,10 @@ Adjustable live in the showcase: duration, damping, blur.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/settings/spring_dialog.dart`](../../../lib/src/settings/spring_dialog.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/settings/spring_dialog.dart`](../../../lib/src/settings/spring_dialog.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

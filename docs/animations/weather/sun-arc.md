@@ -69,9 +69,10 @@ Adjustable live in the showcase: sun size, travel, height.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/weather/sun_arc.dart`](../../../lib/src/weather/sun_arc.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/weather/sun_arc.dart`](../../../lib/src/weather/sun_arc.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

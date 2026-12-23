@@ -65,9 +65,10 @@ Adjustable live in the showcase: tilt, stack offset.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/profile/swipe_deck.dart`](../../../lib/src/profile/swipe_deck.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/profile/swipe_deck.dart`](../../../lib/src/profile/swipe_deck.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

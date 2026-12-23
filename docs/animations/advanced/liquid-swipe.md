@@ -68,9 +68,10 @@ Adjustable live in the showcase: commit at, edge peek.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/advanced/liquid_swipe.dart`](../../../lib/src/advanced/liquid_swipe.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/advanced/liquid_swipe.dart`](../../../lib/src/advanced/liquid_swipe.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

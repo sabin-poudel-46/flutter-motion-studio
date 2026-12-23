@@ -74,9 +74,10 @@ Adjustable live in the showcase: peek, gap.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/feedback/notice_stack.dart`](../../../lib/src/feedback/notice_stack.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/feedback/notice_stack.dart`](../../../lib/src/feedback/notice_stack.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

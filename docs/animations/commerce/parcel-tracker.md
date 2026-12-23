@@ -68,9 +68,10 @@ Adjustable live in the showcase: hop height, parcel, duration.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/commerce/parcel_tracker.dart`](../../../lib/src/commerce/parcel_tracker.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/commerce/parcel_tracker.dart`](../../../lib/src/commerce/parcel_tracker.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

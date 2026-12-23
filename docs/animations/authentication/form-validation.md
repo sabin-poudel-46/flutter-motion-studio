@@ -72,9 +72,10 @@ Adjustable live in the showcase: shake, shake length.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/authentication/validation_feedback.dart`](../../../lib/src/authentication/validation_feedback.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/authentication/validation_feedback.dart`](../../../lib/src/authentication/validation_feedback.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

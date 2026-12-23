@@ -2,7 +2,7 @@
 
 # All animations
 
-168 components: 58 implicit (◇) and 110 explicit (◆).
+206 components: 58 implicit (◇) and 148 explicit (◆).
 
 - **Implicit**: Value-driven. Change a property and it animates; there is no controller to manage.
 - **Explicit**: Timeline-driven. A controller, ticker, route or scroll position runs it, and the component manages its lifecycle.
@@ -324,3 +324,96 @@
 | [Wax seal](paper/wax-seal.md) | `WaxSeal` | ◆ | Advanced | Wax pours and spreads, a brass seal comes down and leaves its print. Tap the finished seal and it cracks in two. |
 | [Letter unfold](paper/letter-unfold.md) | `LetterUnfold` | ◇ | Intermediate | A letter folded in three opens at the top, then at the bottom, and lies flat. |
 | [Chapter flourish](paper/flourish.md) | `Flourish` | ◇ | Intermediate | An ornament for the end of a chapter, drawn from the middle outwards with a broad pen. Three designs. |
+
+## [Generative art](generative/README.md)
+
+| Animation | Component | | Complexity | What it does |
+| --- | --- | --- | --- | --- |
+| [Flow lines](generative/flow-lines.md) | `FlowLines` | ◆ | Advanced | A pen draws a current parting around two stones. Each tap draws it again with different bends. |
+| [Living contours](generative/living-contours.md) | `LivingContours` | ◆ | Advanced | A survey map of land that never quite settles. Press anywhere to push up a mountain. |
+| [Turning tiles](generative/turning-tiles.md) | `TurningTiles` | ◆ | Intermediate | Tiles turn a quarter at a time and their ribbons join up differently: circles, then waves, then a maze. |
+
+## [Fluid and ripples](fluid/README.md)
+
+| Animation | Component | | Complexity | What it does |
+| --- | --- | --- | --- | --- |
+| [Water ripple](fluid/water-ripple.md) | `WaterRipple` | ◆ | Advanced | Lays water over any widget. Each touch sends out rings that bend what is underneath. |
+| [Ink in water](fluid/ink-water.md) | `InkWater` | ◆ | Advanced | Drops of ink fall into still water, open into curls and fold through one another. |
+| [Liquid metal](fluid/liquid-metal.md) | `LiquidMetal` | ◆ | Advanced | Beads of mercury circle, merge and pull apart. Hold a finger down and they pour together under it. |
+
+## [Particles](particles/README.md)
+
+| Animation | Component | | Complexity | What it does |
+| --- | --- | --- | --- | --- |
+| [Particle figures](particles/particle-figure.md) | `ParticleFigure` | ◆ | Advanced | Two thousand points stream into a word, then a heart, then the moon. Brush through them and they find their way back. |
+| [Disintegrate](particles/disintegrate.md) | `Disintegrate` | ◆ | Advanced | Any widget crumbles into dust of its own colours and blows away. Undo gathers it up again. |
+| [Murmuration](particles/murmuration.md) | `Murmuration` | ◆ | Advanced | A flock of starlings folds, stretches and pours across an evening sky. Your finger is the hawk. |
+| [Fireflies](particles/fireflies.md) | `Fireflies` | ◆ | Advanced | Fireflies start out twinkling at random and slowly fall into step, until the meadow pulses as one. |
+
+## [Cinematic backdrops](backdrops/README.md)
+
+| Animation | Component | | Complexity | What it does |
+| --- | --- | --- | --- | --- |
+| [Northern lights](backdrops/northern-lights.md) | `NorthernLights` | ◆ | Advanced | Curtains of green and violet light fold across the stars and shimmer in a still lake. |
+| [Silk gradient](backdrops/silk-gradient.md) | `SilkGradient` | ◆ | Advanced | Nine colours pinned to a loose cloth that folds in slow water. New colours dye it gradually, and a finger pulls at it. |
+| [Light shafts](backdrops/light-shafts.md) | `LightShafts` | ◆ | Advanced | Sun falls through a canopy in slowly shifting shafts, and dust lights up as it drifts across. |
+
+## [Depth and 3D](dimension/README.md)
+
+| Animation | Component | | Complexity | What it does |
+| --- | --- | --- | --- | --- |
+| [Dot globe](dimension/dot-globe.md) | `DotGlobe` | ◆ | Advanced | A globe of evenly spaced dots with journeys arcing over it. Flick it and it keeps spinning. |
+| [Knot](dimension/knot-ribbon.md) | `KnotRibbon` | ◆ | Advanced | A glossy tube tied into a mathematical knot. Ask for a different knot and it retraces itself. |
+| [Block field](dimension/block-field.md) | `BlockField` | ◆ | Advanced | Blocks seen from a corner heave like the sea. Tap to drop something in and watch the ring run out. |
+
+## [Kinetic type](kinetic/README.md)
+
+| Animation | Component | | Complexity | What it does |
+| --- | --- | --- | --- | --- |
+| [Weight wave](kinetic/weight-wave.md) | `WeightWave` | ◆ | Advanced | Heavy type breathes: weight rolls through the letters while each line keeps its exact width. Your finger makes letters bold. |
+| [Sliced headline](kinetic/sliced-text.md) | `SlicedText` | ◆ | Advanced | A headline is cut into strips that shoot apart, and the next one slides together in their place. |
+| [Text ring](kinetic/text-ring.md) | `TextRing` | ◆ | Advanced | A band of words orbits an object, passing behind it and in front again. Flick to send it round. |
+
+## [Light and energy](light/README.md)
+
+| Animation | Component | | Complexity | What it does |
+| --- | --- | --- | --- | --- |
+| [Border beam](light/border-beam.md) | `BorderBeam` | ◆ | Intermediate | A spark runs round the edge of a card while something is working, and lights the surface as it goes. |
+| [Plasma globe](light/plasma-globe.md) | `PlasmaGlobe` | ◆ | Advanced | Threads of lightning wander inside a glass ball, and gather into a bolt wherever you touch it. |
+| [Holographic foil](light/holo-foil.md) | `HoloFoil` | ◆ | Advanced | Turns any card into a holographic one: colours sweep as it leans and single grains flash. |
+
+## [Touch art](touch/README.md)
+
+| Animation | Component | | Complexity | What it does |
+| --- | --- | --- | --- | --- |
+| [Light painting](touch/light-painting.md) | `LightPainting` | ◆ | Advanced | Draw in the dark with light. Ribbons glow, shed sparks and slowly cool, and every finger has its own. |
+| [Elastic picture](touch/elastic-picture.md) | `ElasticPicture` | ◆ | Advanced | Anything you put in it turns to rubber: pull, and it stretches and wobbles back. |
+| [String harp](touch/string-harp.md) | `StringHarp` | ◆ | Advanced | Strum across the strings: each bends, slips off the finger, and rings with light until it is still. |
+
+## [Scene changes](scenes/README.md)
+
+| Animation | Component | | Complexity | What it does |
+| --- | --- | --- | --- | --- |
+| [Iris shutter](scenes/iris-shutter.md) | `IrisShutter` | ◆ | Advanced | Blades of a camera iris swing shut on one scene and open on the next. |
+| [Turning wall](scenes/tile-turn.md) | `TileTurn` | ◆ | Advanced | A picture turns over tile by tile, in a wave from where you touched, with the next picture on the back. |
+| [Burn through](scenes/burn-through.md) | `BurnThrough` | ◆ | Advanced | The old scene burns away like paper: it browns, chars and glows along a ragged edge, and the new one lies behind. |
+
+## [Screen and optics](digital/README.md)
+
+| Animation | Component | | Complexity | What it does |
+| --- | --- | --- | --- | --- |
+| [Old television](digital/crt-screen.md) | `CrtScreen` | ◆ | Advanced | Puts any screen on curved glass with scan lines and stray colour. Switched off, the picture collapses to a dot. |
+| [Halftone print](digital/halftone-picture.md) | `HalftonePicture` | ◆ | Advanced | A picture breaks up into dots of four inks, like an old comic. Hold a glass over it to see the original. |
+| [Kaleidoscope](digital/kaleidoscope.md) | `Kaleidoscope` | ◆ | Advanced | Any picture becomes a turning rosette of mirrored pieces. Drag to turn the tube. |
+| [Glitch burst](digital/glitch-burst.md) | `GlitchBurst` | ◆ | Advanced | The signal slips: bands tear, colours split and blocks go astray, then everything locks back into place. |
+
+## [Compositions](compositions/README.md)
+
+| Animation | Component | | Complexity | What it does |
+| --- | --- | --- | --- | --- |
+| [Daybreak](compositions/daybreak.md) | `Daybreak` | ◆ | Advanced | A valley from the last stars to full morning: the sun clears the ridge, light falls through the mist and a flock goes by. |
+| [Genesis](compositions/genesis.md) | `Genesis` | ◆ | Advanced | A spark draws matter in, bursts, and its fragments gather into a glowing solid that later goes up as dust. |
+| [Title sequence](compositions/title-sequence.md) | `TitleSequence` | ◆ | Advanced | An opening title: every word gets a scene of its own, fields of colour cut between them, and all of them end up in one block. |
+| [Planet dance](compositions/planet-dance.md) | `PlanetDance` | ◆ | Advanced | Two planets circle a sun and leave a thread between them at every step, until a flower of light closes. |
+| [Deep field](compositions/deep-field.md) | `DeepField` | ◆ | Advanced | A flight through stretching stars that slows down in front of a ringed planet as its sun comes round. |
+| [Sea change](compositions/tide-change.md) | `TideChange` | ◆ | Advanced | Water rises over one moving scene and turns it into another, which sways into focus as the flood settles. |

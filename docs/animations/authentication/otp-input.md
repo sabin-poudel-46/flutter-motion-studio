@@ -77,9 +77,10 @@ Adjustable live in the showcase: corner radius, gap, accent.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/authentication/otp_input.dart`](../../../lib/src/authentication/otp_input.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/authentication/otp_input.dart`](../../../lib/src/authentication/otp_input.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

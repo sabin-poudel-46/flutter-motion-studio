@@ -75,9 +75,10 @@ Adjustable live in the showcase: avatars, circle.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/community/member_circle.dart`](../../../lib/src/community/member_circle.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/community/member_circle.dart`](../../../lib/src/community/member_circle.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

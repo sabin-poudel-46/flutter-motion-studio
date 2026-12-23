@@ -66,9 +66,10 @@ Adjustable live in the showcase: tilt, depth, glare.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/advanced/tilt_parallax_card.dart`](../../../lib/src/advanced/tilt_parallax_card.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/advanced/tilt_parallax_card.dart`](../../../lib/src/advanced/tilt_parallax_card.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

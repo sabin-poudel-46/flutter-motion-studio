@@ -71,9 +71,10 @@ Adjustable live in the showcase: sequence, envelope.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/authentication/envelope_send.dart`](../../../lib/src/authentication/envelope_send.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/authentication/envelope_send.dart`](../../../lib/src/authentication/envelope_send.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

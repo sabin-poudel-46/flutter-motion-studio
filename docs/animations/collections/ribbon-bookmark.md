@@ -69,9 +69,10 @@ Adjustable live in the showcase: silk, length, swing.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/collections/ribbon_bookmark.dart`](../../../lib/src/collections/ribbon_bookmark.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/collections/ribbon_bookmark.dart`](../../../lib/src/collections/ribbon_bookmark.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

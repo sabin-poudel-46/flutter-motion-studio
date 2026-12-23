@@ -67,9 +67,10 @@ Adjustable live in the showcase: duration, digit delay.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/profile/rolling_counter.dart`](../../../lib/src/profile/rolling_counter.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/profile/rolling_counter.dart`](../../../lib/src/profile/rolling_counter.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

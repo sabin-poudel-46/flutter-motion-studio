@@ -62,9 +62,10 @@ Adjustable live in the showcase: particles, speed, link distance.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/advanced/particle_field.dart`](../../../lib/src/advanced/particle_field.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/advanced/particle_field.dart`](../../../lib/src/advanced/particle_field.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

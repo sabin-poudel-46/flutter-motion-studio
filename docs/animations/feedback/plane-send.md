@@ -69,9 +69,10 @@ Adjustable live in the showcase: fold and fly.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/feedback/plane_send.dart`](../../../lib/src/feedback/plane_send.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/feedback/plane_send.dart`](../../../lib/src/feedback/plane_send.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

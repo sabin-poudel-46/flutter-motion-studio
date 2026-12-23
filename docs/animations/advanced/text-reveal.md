@@ -62,9 +62,10 @@ Adjustable live in the showcase: style, letter, stagger.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/advanced/text_reveal.dart`](../../../lib/src/advanced/text_reveal.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/advanced/text_reveal.dart`](../../../lib/src/advanced/text_reveal.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

@@ -61,9 +61,10 @@ Adjustable live in the showcase: trigger, liquid.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/loading/liquid_refresh.dart`](../../../lib/src/loading/liquid_refresh.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/loading/liquid_refresh.dart`](../../../lib/src/loading/liquid_refresh.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

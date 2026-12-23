@@ -78,9 +78,10 @@ Adjustable live in the showcase: lift, cover width.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/collections/book_shelf.dart`](../../../lib/src/collections/book_shelf.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/collections/book_shelf.dart`](../../../lib/src/collections/book_shelf.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

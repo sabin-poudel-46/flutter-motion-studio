@@ -62,9 +62,10 @@ Adjustable live in the showcase: threshold, smallest scale.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/navigation/drag_dismiss_route.dart`](../../../lib/src/navigation/drag_dismiss_route.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/navigation/drag_dismiss_route.dart`](../../../lib/src/navigation/drag_dismiss_route.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

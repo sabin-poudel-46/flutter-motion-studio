@@ -75,9 +75,10 @@ Adjustable live in the showcase: bar height, row height, duration.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/finance/budget_split.dart`](../../../lib/src/finance/budget_split.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/finance/budget_split.dart`](../../../lib/src/finance/budget_split.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

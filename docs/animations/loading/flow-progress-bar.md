@@ -67,9 +67,10 @@ Adjustable live in the showcase: height, fill time, show label.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/loading/flow_progress_bar.dart`](../../../lib/src/loading/flow_progress_bar.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/loading/flow_progress_bar.dart`](../../../lib/src/loading/flow_progress_bar.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

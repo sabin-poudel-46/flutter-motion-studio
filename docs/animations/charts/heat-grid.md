@@ -74,9 +74,10 @@ Adjustable live in the showcase: wave, gap, corners.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/charts/heat_grid.dart`](../../../lib/src/charts/heat_grid.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/charts/heat_grid.dart`](../../../lib/src/charts/heat_grid.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

@@ -71,9 +71,10 @@ Adjustable live in the showcase: sway, lesson size, duration.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/learning/lesson_path.dart`](../../../lib/src/learning/lesson_path.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/learning/lesson_path.dart`](../../../lib/src/learning/lesson_path.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

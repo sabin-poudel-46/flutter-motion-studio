@@ -73,9 +73,10 @@ Adjustable live in the showcase: duration, bar width, series.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/charts/morph_chart.dart`](../../../lib/src/charts/morph_chart.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/charts/morph_chart.dart`](../../../lib/src/charts/morph_chart.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

@@ -75,9 +75,10 @@ Adjustable live in the showcase: pieces, power, spread.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/advanced/confetti_burst.dart`](../../../lib/src/advanced/confetti_burst.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/advanced/confetti_burst.dart`](../../../lib/src/advanced/confetti_burst.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

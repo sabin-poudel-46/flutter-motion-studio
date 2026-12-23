@@ -67,9 +67,10 @@ Adjustable live in the showcase: size, swing, ring time.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/settings/notification_bell.dart`](../../../lib/src/settings/notification_bell.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/settings/notification_bell.dart`](../../../lib/src/settings/notification_bell.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

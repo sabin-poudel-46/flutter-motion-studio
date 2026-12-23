@@ -69,9 +69,10 @@ Adjustable live in the showcase: glide, other sentences.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/reading/read_along_text.dart`](../../../lib/src/reading/read_along_text.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/reading/read_along_text.dart`](../../../lib/src/reading/read_along_text.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

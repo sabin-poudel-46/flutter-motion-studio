@@ -62,9 +62,10 @@ Adjustable live in the showcase: hold time, colour.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/microinteractions/hold_to_confirm.dart`](../../../lib/src/microinteractions/hold_to_confirm.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/microinteractions/hold_to_confirm.dart`](../../../lib/src/microinteractions/hold_to_confirm.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

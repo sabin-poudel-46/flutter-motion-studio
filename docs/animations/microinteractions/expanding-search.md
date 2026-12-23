@@ -63,9 +63,10 @@ Adjustable live in the showcase: open width, duration.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/microinteractions/expanding_search.dart`](../../../lib/src/microinteractions/expanding_search.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/microinteractions/expanding_search.dart`](../../../lib/src/microinteractions/expanding_search.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

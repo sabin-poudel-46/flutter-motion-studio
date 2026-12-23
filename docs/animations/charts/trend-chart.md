@@ -73,9 +73,10 @@ Adjustable live in the showcase: drawing, line, series.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/charts/trend_chart.dart`](../../../lib/src/charts/trend_chart.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/charts/trend_chart.dart`](../../../lib/src/charts/trend_chart.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

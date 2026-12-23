@@ -63,9 +63,10 @@ Adjustable live in the showcase: gravity, bounce.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/finance/coin_jar.dart`](../../../lib/src/finance/coin_jar.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/finance/coin_jar.dart`](../../../lib/src/finance/coin_jar.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

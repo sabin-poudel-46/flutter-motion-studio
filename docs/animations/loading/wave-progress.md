@@ -67,9 +67,10 @@ Adjustable live in the showcase: liquid, wave period, fill time.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/loading/wave_progress.dart`](../../../lib/src/loading/wave_progress.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/loading/wave_progress.dart`](../../../lib/src/loading/wave_progress.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

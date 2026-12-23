@@ -73,9 +73,10 @@ Adjustable live in the showcase: duration, stagger, series.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/charts/radar_morph.dart`](../../../lib/src/charts/radar_morph.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/charts/radar_morph.dart`](../../../lib/src/charts/radar_morph.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

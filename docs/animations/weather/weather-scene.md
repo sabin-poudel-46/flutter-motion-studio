@@ -68,9 +68,10 @@ Adjustable live in the showcase: wind, intensity, night.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/weather/weather_scene.dart`](../../../lib/src/weather/weather_scene.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/weather/weather_scene.dart`](../../../lib/src/weather/weather_scene.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

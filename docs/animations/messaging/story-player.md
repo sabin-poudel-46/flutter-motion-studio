@@ -70,9 +70,10 @@ Adjustable live in the showcase: story length, bar.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/messaging/story_player.dart`](../../../lib/src/messaging/story_player.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/messaging/story_player.dart`](../../../lib/src/messaging/story_player.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

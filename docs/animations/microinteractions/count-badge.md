@@ -67,9 +67,10 @@ Adjustable live in the showcase: height, colour.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/microinteractions/count_badge.dart`](../../../lib/src/microinteractions/count_badge.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/microinteractions/count_badge.dart`](../../../lib/src/microinteractions/count_badge.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

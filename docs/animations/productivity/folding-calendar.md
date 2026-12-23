@@ -74,9 +74,10 @@ Adjustable live in the showcase: row height, bounce.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/productivity/folding_calendar.dart`](../../../lib/src/productivity/folding_calendar.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/productivity/folding_calendar.dart`](../../../lib/src/productivity/folding_calendar.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

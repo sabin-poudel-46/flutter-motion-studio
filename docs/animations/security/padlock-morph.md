@@ -68,9 +68,10 @@ Adjustable live in the showcase: size, duration, unlocked.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/security/padlock_morph.dart`](../../../lib/src/security/padlock_morph.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/security/padlock_morph.dart`](../../../lib/src/security/padlock_morph.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

@@ -62,9 +62,10 @@ Adjustable live in the showcase: strength, label pull, reach.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/advanced/magnetic_button.dart`](../../../lib/src/advanced/magnetic_button.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/advanced/magnetic_button.dart`](../../../lib/src/advanced/magnetic_button.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

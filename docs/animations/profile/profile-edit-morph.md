@@ -69,9 +69,10 @@ Adjustable live in the showcase: duration, stagger.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/profile/inline_edit_morph.dart`](../../../lib/src/profile/inline_edit_morph.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/profile/inline_edit_morph.dart`](../../../lib/src/profile/inline_edit_morph.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

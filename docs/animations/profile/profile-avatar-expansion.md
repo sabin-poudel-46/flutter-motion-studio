@@ -62,9 +62,10 @@ Adjustable live in the showcase: duration, expanded radius.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/profile/expandable_avatar.dart`](../../../lib/src/profile/expandable_avatar.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/profile/expandable_avatar.dart`](../../../lib/src/profile/expandable_avatar.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

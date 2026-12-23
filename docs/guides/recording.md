@@ -24,9 +24,15 @@ nothing is dropped.
   effects use 25 to keep their size reasonable.
 - One palette per clip, so colours do not flicker
 
+Motion graphics change every pixel of every frame, which GIF stores badly. They
+use 450 × 500 pixels and 25 frames per second. Changes too small to see are
+dropped, and an endless scene is cross-faded from its end into its beginning, so
+the loop has no visible cut. That blend is in the recording only.
+
 The headless renderer is Skia, while phones use Impeller. Differences are rare
 but real, so also run the integration test on a device before trusting a new
-effect.
+effect. One found that way: an image drawn with both a colour filter and
+`BlendMode.plus` adds in Skia and overwrites in Impeller. Use a layer per colour.
 
 ## Check the result
 

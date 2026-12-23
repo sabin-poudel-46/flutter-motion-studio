@@ -76,9 +76,10 @@ Adjustable live in the showcase: roller, ink.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/publishing/press_reveal.dart`](../../../lib/src/publishing/press_reveal.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/publishing/press_reveal.dart`](../../../lib/src/publishing/press_reveal.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

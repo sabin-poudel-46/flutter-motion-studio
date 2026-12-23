@@ -71,9 +71,10 @@ Adjustable live in the showcase: growth, corners.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/community/poll_bars.dart`](../../../lib/src/community/poll_bars.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/community/poll_bars.dart`](../../../lib/src/community/poll_bars.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

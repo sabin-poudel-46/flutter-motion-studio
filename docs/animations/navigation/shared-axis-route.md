@@ -61,9 +61,10 @@ Adjustable live in the showcase: axis, travel, duration.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/navigation/shared_axis_route.dart`](../../../lib/src/navigation/shared_axis_route.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/navigation/shared_axis_route.dart`](../../../lib/src/navigation/shared_axis_route.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

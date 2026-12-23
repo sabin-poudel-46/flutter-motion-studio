@@ -69,9 +69,10 @@ Adjustable live in the showcase: size, step, read colour.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/messaging/delivery_ticks.dart`](../../../lib/src/messaging/delivery_ticks.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/messaging/delivery_ticks.dart`](../../../lib/src/messaging/delivery_ticks.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

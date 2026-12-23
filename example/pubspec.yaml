@@ -1,7 +1,7 @@
 name: motion_studio_showcase
 description: The interactive showcase for flutter_motion_studio.
 publish_to: none
-version: 0.3.0+3
+version: 0.4.0+4
 
 environment:
   sdk: ^3.12.0

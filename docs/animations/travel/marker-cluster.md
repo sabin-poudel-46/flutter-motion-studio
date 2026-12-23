@@ -86,9 +86,10 @@ Adjustable live in the showcase: bounce, spring, links.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/travel/marker_cluster.dart`](../../../lib/src/travel/marker_cluster.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/travel/marker_cluster.dart`](../../../lib/src/travel/marker_cluster.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

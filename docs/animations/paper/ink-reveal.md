@@ -76,9 +76,10 @@ Adjustable live in the showcase: soaking, drops, rough edges.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/paper/ink_reveal.dart`](../../../lib/src/paper/ink_reveal.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/paper/ink_reveal.dart`](../../../lib/src/paper/ink_reveal.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

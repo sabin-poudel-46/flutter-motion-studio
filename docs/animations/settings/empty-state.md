@@ -60,9 +60,10 @@ Adjustable live in the showcase: box, size.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/settings/empty_state.dart`](../../../lib/src/settings/empty_state.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/settings/empty_state.dart`](../../../lib/src/settings/empty_state.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

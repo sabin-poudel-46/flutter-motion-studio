@@ -68,9 +68,10 @@ Adjustable live in the showcase: drawing, pen.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/paper/flourish.dart`](../../../lib/src/paper/flourish.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/paper/flourish.dart`](../../../lib/src/paper/flourish.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

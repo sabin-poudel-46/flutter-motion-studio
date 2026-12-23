@@ -69,9 +69,10 @@ Adjustable live in the showcase: gap, columns.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/discovery/filter_grid.dart`](../../../lib/src/discovery/filter_grid.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/discovery/filter_grid.dart`](../../../lib/src/discovery/filter_grid.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

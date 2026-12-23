@@ -74,9 +74,10 @@ Adjustable live in the showcase: page duration, depth.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/authentication/onboarding_pager.dart`](../../../lib/src/authentication/onboarding_pager.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/authentication/onboarding_pager.dart`](../../../lib/src/authentication/onboarding_pager.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

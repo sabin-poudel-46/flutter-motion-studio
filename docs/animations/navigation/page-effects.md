@@ -62,9 +62,10 @@ Adjustable live in the showcase: effect, perspective.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/navigation/page_effects.dart`](../../../lib/src/navigation/page_effects.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/navigation/page_effects.dart`](../../../lib/src/navigation/page_effects.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

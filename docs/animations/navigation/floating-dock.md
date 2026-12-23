@@ -78,9 +78,10 @@ Adjustable live in the showcase: magnification, reach.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/navigation/floating_dock.dart`](../../../lib/src/navigation/floating_dock.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/navigation/floating_dock.dart`](../../../lib/src/navigation/floating_dock.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

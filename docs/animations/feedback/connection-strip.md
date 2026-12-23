@@ -75,9 +75,10 @@ Adjustable live in the showcase: stays for, height.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/feedback/connection_strip.dart`](../../../lib/src/feedback/connection_strip.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/feedback/connection_strip.dart`](../../../lib/src/feedback/connection_strip.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

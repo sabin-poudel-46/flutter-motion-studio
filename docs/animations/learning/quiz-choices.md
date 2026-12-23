@@ -71,9 +71,10 @@ Adjustable live in the showcase: shake, reaction, corners.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/learning/quiz_choice.dart`](../../../lib/src/learning/quiz_choice.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/learning/quiz_choice.dart`](../../../lib/src/learning/quiz_choice.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

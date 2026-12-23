@@ -72,9 +72,10 @@ Adjustable live in the showcase: bar, badge, per level.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/gaming/level_bar.dart`](../../../lib/src/gaming/level_bar.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/gaming/level_bar.dart`](../../../lib/src/gaming/level_bar.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

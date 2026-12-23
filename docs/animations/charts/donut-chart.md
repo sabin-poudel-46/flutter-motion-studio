@@ -75,9 +75,10 @@ Adjustable live in the showcase: thickness, lift, duration.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/charts/donut_chart.dart`](../../../lib/src/charts/donut_chart.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/charts/donut_chart.dart`](../../../lib/src/charts/donut_chart.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

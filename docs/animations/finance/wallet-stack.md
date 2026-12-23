@@ -75,9 +75,10 @@ Adjustable live in the showcase: peek, tucked peek, corners.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/finance/wallet_stack.dart`](../../../lib/src/finance/wallet_stack.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/finance/wallet_stack.dart`](../../../lib/src/finance/wallet_stack.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 

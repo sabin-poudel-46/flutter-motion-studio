@@ -73,9 +73,10 @@ Adjustable live in the showcase: row height, radio size, colour.
 
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`lib/src/settings/travel_radio_group.dart`](../../../lib/src/settings/travel_radio_group.dart) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
+
+- [`lib/src/settings/travel_radio_group.dart`](../../../lib/src/settings/travel_radio_group.dart)
+- [`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart)
 
 ## Performance
 
