@@ -29,3 +29,9 @@ dev_dependencies:
 screenshots:
   - description: The showcase application
     path: docs/assets/screenshots/home-light.png
+
+flutter:
+  shaders:
+    - shaders/ink_water.frag
+    - shaders/liquid_metal.frag
+    - shaders/water_ripple.frag
