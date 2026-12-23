@@ -21,6 +21,7 @@ class _HomeScreenState extends State<HomeScreen> {
   MotionCategory? _category;
   Complexity? _complexity;
   Technique? _technique;
+  bool _art = false;
 
   @override
   void initState() {
@@ -37,11 +38,14 @@ class _HomeScreenState extends State<HomeScreen> {
   bool get _filtered =>
       _search.text.trim().isNotEmpty ||
       _category != null ||
+      _art ||
       _complexity != null ||
       _technique != null;
 
   bool _matches(MotionEntry e, {bool anyCategory = false}) =>
-      (anyCategory || _category == null || e.category == _category) &&
+      (anyCategory ||
+          (_category == null || e.category == _category) &&
+              (!_art || e.category.isArt)) &&
       (_complexity == null || e.complexity == _complexity) &&
       (_technique == null || e.technique == _technique) &&
       e.matches(_search.text);
@@ -49,6 +53,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void _clear() => setState(() {
     _search.clear();
     _category = null;
+    _art = false;
     _complexity = null;
     _technique = null;
   });
@@ -131,7 +136,21 @@ class _HomeScreenState extends State<HomeScreen> {
                             (c == null || e.category == c),
                       )
                       .length,
-                  onCategory: (c) => setState(() => _category = c),
+                  onCategory: (c) => setState(() {
+                    _category = c;
+                    _art = false;
+                  }),
+                  art: _art,
+                  artCount: catalog
+                      .where(
+                        (e) =>
+                            e.category.isArt && _matches(e, anyCategory: true),
+                      )
+                      .length,
+                  onArt: () => setState(() {
+                    _art = !_art;
+                    _category = null;
+                  }),
                 ),
               ),
               SliverToBoxAdapter(
@@ -315,6 +334,9 @@ class _FilterBar extends StatelessWidget {
     required this.category,
     required this.count,
     required this.onCategory,
+    required this.art,
+    required this.artCount,
+    required this.onArt,
   });
 
   final double gutter;
@@ -323,6 +345,9 @@ class _FilterBar extends StatelessWidget {
   final MotionCategory? category;
   final int Function(MotionCategory? c) count;
   final ValueChanged<MotionCategory?> onCategory;
+  final bool art;
+  final int artCount;
+  final VoidCallback onArt;
 
   @override
   Widget build(BuildContext context) {
@@ -378,6 +403,9 @@ class _FilterBar extends StatelessWidget {
               selected: category,
               count: count,
               onSelected: onCategory,
+              art: art,
+              artCount: artCount,
+              onArt: onArt,
             ),
           ],
         ),
@@ -393,12 +421,20 @@ class _CategoryStrip extends StatefulWidget {
     required this.selected,
     required this.count,
     required this.onSelected,
+    required this.art,
+    required this.artCount,
+    required this.onArt,
   });
 
   final double gutter;
   final MotionCategory? selected;
   final int Function(MotionCategory? c) count;
   final ValueChanged<MotionCategory?> onSelected;
+
+  /// Whether only motion graphics are shown.
+  final bool art;
+  final int artCount;
+  final VoidCallback onArt;
 
   @override
   State<_CategoryStrip> createState() => _CategoryStripState();
@@ -507,13 +543,15 @@ class _CategoryStripState extends State<_CategoryStrip> {
                     padding: EdgeInsets.only(right: widget.gutter),
                     child: Row(
                       children: [
-                        for (final c in [null, ...categories])
+                        for (final c in [null, ...categories]) ...[
                           Padding(
                             key: _keys[c],
                             padding: const EdgeInsets.only(right: 6),
                             child: FilterPill(
                               label: c?.label ?? 'All',
-                              selected: c == widget.selected,
+                              selected:
+                                  c == widget.selected &&
+                                  !(c == null && widget.art),
                               color: c?.accent,
                               count: widget.count(c),
                               onTap: () => widget.onSelected(
@@ -521,6 +559,17 @@ class _CategoryStripState extends State<_CategoryStrip> {
                               ),
                             ),
                           ),
+                          if (c == null)
+                            Padding(
+                              padding: const EdgeInsets.only(right: 6),
+                              child: FilterPill(
+                                label: 'Motion graphics',
+                                selected: widget.art,
+                                count: widget.artCount,
+                                onTap: widget.onArt,
+                              ),
+                            ),
+                        ],
                       ],
                     ),
                   ),
@@ -554,7 +603,23 @@ class _CategorySheet extends StatelessWidget {
           child: Wrap(
             spacing: 12,
             children: [
-              for (final c in categories)
+              for (final c in categories) ...[
+                if (c == categories.first || c == MotionCategory.generative)
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(
+                      12,
+                      c == categories.first ? 0 : 24,
+                      12,
+                      6,
+                    ),
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: Text(
+                        c.isArt ? 'Motion graphics' : 'Interface',
+                        style: theme.textTheme.headlineMedium,
+                      ),
+                    ),
+                  ),
                 SizedBox(
                   width: width,
                   child: ListTile(
@@ -583,6 +648,7 @@ class _CategorySheet extends StatelessWidget {
                     onTap: () => Navigator.pop(context, (c,)),
                   ),
                 ),
+              ],
             ],
           ),
         );
@@ -700,10 +766,17 @@ class EntryCard extends StatelessWidget {
             IgnorePointer(
               child: ExcludeFocus(
                 child: RepaintBoundary(
-                  child: MotionStage(
-                    entry: entry,
-                    knobs: KnobValues(entry.knobs),
-                    radius: 20,
+                  // Art is shown as a still, so that a screenful of moving
+                  // pictures does not compete for the eye or the battery.
+                  child: MediaQuery(
+                    data: MediaQuery.of(context).copyWith(
+                      disableAnimations: entry.category.isArt ? true : null,
+                    ),
+                    child: MotionStage(
+                      entry: entry,
+                      knobs: KnobValues(entry.knobs),
+                      radius: 20,
+                    ),
                   ),
                 ),
               ),

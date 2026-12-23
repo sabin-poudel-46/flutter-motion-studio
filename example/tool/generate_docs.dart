@@ -145,10 +145,10 @@ ${[for (final p in properties) '| `${p.name}` | `${_cell(p.type)}` | ${p.isRequi
 ${e.knobs.isEmpty ? '' : '\nAdjustable live in the showcase: ${e.knobs.map((k) => k.label.toLowerCase()).join(', ')}.\n'}
 ## Dependencies
 
-Flutter only. To take just this component, copy
-[`${e.sourcePath}`](../../../${e.sourcePath}) and
-[`lib/src/core/motion.dart`](../../../lib/src/core/motion.dart).
+Flutter only. To take just this component, copy:
 
+${[for (final f in componentFiles[e.component]!) '- [`$f`](../../../$f)'].join('\n')}
+${componentFiles[e.component]!.any((f) => f.endsWith('.frag')) ? '\nList the shader under `flutter: shaders:` in your `pubspec.yaml`.\n' : ''}
 ## Performance
 
 ${e.performance}

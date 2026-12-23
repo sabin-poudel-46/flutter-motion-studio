@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_motion_studio/flutter_motion_studio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:motion_studio_showcase/app/theme.dart';
 import 'package:motion_studio_showcase/catalog/entry.dart';
@@ -21,6 +22,15 @@ Future<void> loadFonts() async {
     }
     await loader.load();
   }
+}
+
+/// Fonts, and shaders, which cannot finish loading on the test clock.
+Future<void> prepare() async {
+  await loadFonts();
+  await MotionShaders.precache([
+    for (final file in Directory('../shaders').listSync())
+      file.uri.pathSegments.last.split('.').first,
+  ]);
 }
 
 /// A [MotionScript] on the test clock. Every 20 ms of animation time is one

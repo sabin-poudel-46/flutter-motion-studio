@@ -857,3 +857,932 @@ abstract final class Prose {
     color: Theme.of(context).colorScheme.onSurface,
   );
 }
+
+/// Colour schemes for the motion graphics. The last colour is the ground.
+enum Tone {
+  sunset([
+    Color(0xFFE5502B),
+    Color(0xFFF2B53C),
+    Color(0xFFF6EBD3),
+    Color(0xFF17305C),
+  ]),
+  garden([
+    Color(0xFF2F7D5B),
+    Color(0xFFF4C95D),
+    Color(0xFFF7F0DC),
+    Color(0xFF16302B),
+  ]),
+  berry([
+    Color(0xFFD13A6B),
+    Color(0xFFF7A48B),
+    Color(0xFFFBEDE4),
+    Color(0xFF3A1838),
+  ]),
+  sea([
+    Color(0xFF1E7FA6),
+    Color(0xFF8AD1C2),
+    Color(0xFFF1F3E4),
+    Color(0xFF0E2A3F),
+  ]);
+
+  const Tone(this.colors);
+  final List<Color> colors;
+
+  Color get main => colors[0];
+  Color get second => colors[1];
+  Color get pale => colors[2];
+  Color get ground => colors[3];
+}
+
+/// Dart source of a colour.
+String hex(Color c) =>
+    'Color(0x${c.toARGB32().toRadixString(16).padLeft(8, '0').toUpperCase()})';
+
+/// A pond seen from above, with carp circling under the lily pads.
+class KoiPond extends StatelessWidget {
+  const KoiPond({super.key});
+
+  @override
+  Widget build(BuildContext context) => ClipRect(
+    child: Clocked(
+      running: !MediaQuery.disableAnimationsOf(context),
+      builder: (context, t) =>
+          CustomPaint(size: Size.infinite, painter: _PondPainter(t)),
+    ),
+  );
+}
+
+class _PondPainter extends CustomPainter {
+  const _PondPainter(this.t);
+  final double t;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final box = Offset.zero & size;
+    final u = size.shortestSide / 360;
+    canvas.drawRect(
+      box,
+      Paint()
+        ..shader = const RadialGradient(
+          center: Alignment(-0.3, -0.4),
+          radius: 1.25,
+          colors: [Color(0xFF2E8C86), Color(0xFF17605F), Color(0xFF0B3A41)],
+        ).createShader(box),
+    );
+    final random = math.Random(11);
+    for (var i = 0; i < 46; i++) {
+      final at = Offset(
+        random.nextDouble() * size.width,
+        random.nextDouble() * size.height,
+      );
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: at,
+          width: (10 + random.nextDouble() * 26) * u,
+          height: (8 + random.nextDouble() * 18) * u,
+        ),
+        Paint()
+          ..color = Color.lerp(
+            const Color(0xFF9CC7AE),
+            const Color(0xFF0B3A41),
+            random.nextDouble(),
+          )!.withValues(alpha: 0.22),
+      );
+    }
+    final c = size.center(Offset.zero);
+    _koi(canvas, c + Offset(-10, 6) * u, 104 * u, 0.3, -t * 0.34, u, 0);
+    _koi(canvas, c + Offset(24, 14) * u, 92 * u, 2.7, -t * 0.34, u * 0.86, 1);
+    _koi(canvas, c + Offset(-6, -20) * u, 138 * u, 4.4, -t * 0.25, u * 1.05, 2);
+    _pad(canvas, Offset(size.width * 0.14, size.height * 0.16), 50 * u, 0.6);
+    _pad(canvas, Offset(size.width * 0.3, size.height * 0.06), 32 * u, 2.4);
+    _pad(canvas, Offset(size.width * 0.89, size.height * 0.84), 58 * u, 3.6);
+    _pad(canvas, Offset(size.width * 0.7, size.height * 0.95), 34 * u, 5.2);
+    _flower(canvas, Offset(size.width * 0.86, size.height * 0.8), 19 * u);
+  }
+
+  void _pad(Canvas canvas, Offset c, double r, double turn) {
+    final leaf = Path()
+      ..moveTo(0, 0)
+      ..arcTo(
+        Rect.fromCircle(center: Offset.zero, radius: r),
+        0.22,
+        math.pi * 2 - 0.44,
+        false,
+      )
+      ..close();
+    canvas
+      ..save()
+      ..translate(c.dx, c.dy)
+      ..rotate(turn + math.sin(t * 0.5 + turn) * 0.03);
+    canvas.drawPath(
+      leaf.shift(Offset(r * 0.06, r * 0.12)),
+      Paint()..color = const Color(0x40052024),
+    );
+    canvas.drawPath(leaf, Paint()..color = const Color(0xFF6FAE5B));
+    canvas.clipPath(leaf);
+    final vein = Paint()
+      ..color = const Color(0xFF8CC673)
+      ..strokeWidth = r * 0.035;
+    for (var i = 1; i < 9; i++) {
+      canvas.drawLine(
+        Offset.zero,
+        Offset.fromDirection(0.22 + i * (math.pi * 2 - 0.44) / 9, r * 0.86),
+        vein,
+      );
+    }
+    canvas.restore();
+  }
+
+  void _flower(Canvas canvas, Offset c, double r) {
+    for (final (ring, color, reach) in const [
+      (8, Color(0xFFF3A9BE), 1.0),
+      (7, Color(0xFFF9CBD7), 0.76),
+      (5, Color(0xFFFDE9EC), 0.5),
+    ]) {
+      for (var i = 0; i < ring; i++) {
+        canvas
+          ..save()
+          ..translate(c.dx, c.dy)
+          ..rotate(i * math.pi * 2 / ring + ring)
+          ..drawOval(
+            Rect.fromLTWH(0, -r * 0.24 * reach, r * reach, r * 0.48 * reach),
+            Paint()..color = color,
+          )
+          ..restore();
+      }
+    }
+    canvas.drawCircle(c, r * 0.16, Paint()..color = const Color(0xFFF4C542));
+  }
+
+  void _koi(
+    Canvas canvas,
+    Offset c,
+    double r,
+    double phase,
+    double turn,
+    double u,
+    int coat,
+  ) {
+    const n = 18;
+    final length = 92 * u;
+    Offset spine(double s) {
+      // A wave runs down the body and grows towards the tail.
+      final sway = math.sin(t * 5 + phase - s * 4.6) * s * s * 6.5 * u;
+      final a = phase + turn + s * length / r;
+      return c + Offset.fromDirection(a, r + sway);
+    }
+
+    double half(double s) =>
+        12.5 *
+        u *
+        math.pow(math.sin(math.pi * math.pow(s * 0.86 + 0.07, 0.62)), 0.8);
+    final left = <Offset>[], right = <Offset>[];
+    for (var i = 0; i <= n; i++) {
+      final s = i / n;
+      final p = spine(s);
+      final d = spine(s + 0.02) - p;
+      final normal = Offset(-d.dy, d.dx) / d.distance * half(s);
+      left.add(p + normal);
+      right.add(p - normal);
+    }
+    final body = Path()..addPolygon([...left, ...right.reversed], true);
+    final head = spine(0), tail = spine(1);
+    final back = spine(1.22), away = (spine(1.02) - spine(0.94));
+    final side = Offset(-away.dy, away.dx) / away.distance;
+    final fan = Path()
+      ..moveTo(tail.dx, tail.dy)
+      ..quadraticBezierTo(
+        tail.dx + side.dx * 6 * u,
+        tail.dy + side.dy * 6 * u,
+        back.dx + side.dx * 15 * u,
+        back.dy + side.dy * 15 * u,
+      )
+      ..quadraticBezierTo(
+        tail.dx + (back.dx - tail.dx) * 0.6,
+        tail.dy + (back.dy - tail.dy) * 0.6,
+        back.dx - side.dx * 15 * u,
+        back.dy - side.dy * 15 * u,
+      )
+      ..quadraticBezierTo(
+        tail.dx - side.dx * 6 * u,
+        tail.dy - side.dy * 6 * u,
+        tail.dx,
+        tail.dy,
+      );
+    const white = Color(0xFFFBF3E6);
+    final coats = [
+      const Color(0xFFE8562A),
+      const Color(0xFFF0A02F),
+      const Color(0xFFD9372B),
+    ];
+    final fins = Path();
+    final wrist = spine(0.27), along = spine(0.4) - spine(0.27);
+    final out = Offset(-along.dy, along.dx) / along.distance;
+    for (final k in const [-1.0, 1.0]) {
+      final root = wrist + out * (k * 9 * u);
+      final tip = root + out * (k * 15 * u) + along * 1.05;
+      fins
+        ..moveTo(root.dx, root.dy)
+        ..quadraticBezierTo(
+          root.dx + out.dx * k * 14 * u,
+          root.dy + out.dy * k * 14 * u,
+          tip.dx,
+          tip.dy,
+        )
+        ..quadraticBezierTo(
+          root.dx + along.dx * 0.8,
+          root.dy + along.dy * 0.8,
+          root.dx + along.dx * 0.5,
+          root.dy + along.dy * 0.5,
+        )
+        ..close();
+    }
+    final shade = Paint()..color = const Color(0x38041E24);
+    canvas
+      ..drawPath(body.shift(Offset(7, 13) * u), shade)
+      ..drawPath(fan.shift(Offset(7, 13) * u), shade)
+      ..drawPath(fins, Paint()..color = white.withValues(alpha: 0.72))
+      ..drawPath(fan, Paint()..color = white.withValues(alpha: 0.78))
+      ..drawPath(body, Paint()..color = coat == 1 ? coats[1] : white)
+      ..save()
+      ..clipPath(body);
+    final patch = Paint()..color = coat == 1 ? white : coats[coat];
+    for (final (s, w) in switch (coat) {
+      0 => const [(0.12, 15.0), (0.44, 17.0), (0.76, 11.0)],
+      1 => const [(0.0, 9.0), (0.97, 8.0)],
+      _ => const [(0.02, 11.0), (0.33, 13.0), (0.52, 16.0), (0.84, 9.0)],
+    }) {
+      canvas.drawCircle(spine(s) + out * (s * 7 - 3) * u, w * u, patch);
+    }
+    canvas.restore();
+    for (final k in const [-1.0, 1.0]) {
+      canvas.drawCircle(
+        Offset.lerp(head, spine(0.1), 0.75)! + out * (k * 6.4 * u),
+        1.7 * u,
+        Paint()..color = const Color(0xFF1E2426),
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_PondPainter old) => old.t != t;
+}
+
+/// Evening sky over reeds, for the flock.
+class DuskSky extends StatelessWidget {
+  const DuskSky({super.key});
+
+  @override
+  Widget build(BuildContext context) =>
+      const RepaintBoundary(child: CustomPaint(painter: _DuskPainter()));
+}
+
+class _DuskPainter extends CustomPainter {
+  const _DuskPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final box = Offset.zero & size;
+    canvas.drawRect(
+      box,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          stops: [0, 0.32, 0.6, 0.8, 1],
+          colors: [
+            Color(0xFF6E7FA8),
+            Color(0xFFB9A3B4),
+            Color(0xFFF0B99A),
+            Color(0xFFF9D08B),
+            Color(0xFFF7B56A),
+          ],
+        ).createShader(box),
+    );
+    final sun = Offset(size.width * 0.7, size.height * 0.8);
+    canvas
+      ..drawCircle(
+        sun,
+        size.shortestSide * 0.42,
+        Paint()
+          ..shader =
+              const RadialGradient(
+                colors: [Color(0xAAFFF1CB), Color(0x00FFF1CB)],
+              ).createShader(
+                Rect.fromCircle(center: sun, radius: size.shortestSide * 0.42),
+              ),
+      )
+      ..drawCircle(
+        sun,
+        size.shortestSide * 0.075,
+        Paint()..color = const Color(0xFFFFF6DE),
+      );
+    void land(double top, double sway, Color color, double phase) {
+      final path = Path()..moveTo(0, size.height);
+      for (var i = 0; i <= 60; i++) {
+        final x = i / 60;
+        path.lineTo(
+          x * size.width,
+          size.height *
+              (top +
+                  sway * math.sin(x * 5 + phase) +
+                  sway * 0.4 * math.sin(x * 13 + phase * 2)),
+        );
+      }
+      canvas.drawPath(
+        path
+          ..lineTo(size.width, size.height)
+          ..close(),
+        Paint()..color = color,
+      );
+    }
+
+    land(0.86, 0.012, const Color(0xFFC98E79), 0.4);
+    land(0.9, 0.012, const Color(0xFF8C5F68), 2.2);
+    land(0.95, 0.008, const Color(0xFF3B2A3C), 4);
+    final random = math.Random(3);
+    final reed = Paint()
+      ..color = const Color(0xFF3B2A3C)
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round;
+    final u = size.shortestSide / 360;
+    for (var i = 0; i < 44; i++) {
+      final x = math.pow(random.nextDouble(), 1.6) * size.width * 0.75;
+      final h = (26 + random.nextDouble() * 74) * u * (1 - x / size.width);
+      final lean = (random.nextDouble() - 0.3) * 18 * u;
+      final foot = Offset(x, size.height),
+          tip = Offset(x + lean, size.height * 0.96 - h);
+      canvas.drawPath(
+        Path()
+          ..moveTo(foot.dx, foot.dy)
+          ..quadraticBezierTo(foot.dx, tip.dy + h * 0.4, tip.dx, tip.dy),
+        reed..strokeWidth = 1.5 * u,
+      );
+      if (i % 3 == 0) {
+        canvas.drawLine(
+          tip,
+          tip + Offset(-lean * 0.12, 13 * u),
+          reed..strokeWidth = 4.2 * u,
+        );
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DuskPainter old) => false;
+}
+
+/// A meadow at night, for the fireflies.
+class NightMeadow extends StatelessWidget {
+  const NightMeadow({super.key});
+
+  @override
+  Widget build(BuildContext context) =>
+      const RepaintBoundary(child: CustomPaint(painter: _MeadowPainter()));
+}
+
+class _MeadowPainter extends CustomPainter {
+  const _MeadowPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final box = Offset.zero & size;
+    final u = size.shortestSide / 360;
+    canvas.drawRect(
+      box,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          stops: [0, 0.45, 0.78, 1],
+          colors: [
+            Color(0xFF0B1730),
+            Color(0xFF16344B),
+            Color(0xFF1E4A4C),
+            Color(0xFF0F2A2B),
+          ],
+        ).createShader(box),
+    );
+    final random = math.Random(14);
+    for (var i = 0; i < 70; i++) {
+      canvas.drawCircle(
+        Offset(
+          random.nextDouble() * size.width,
+          math.pow(random.nextDouble(), 1.4) * size.height * 0.5,
+        ),
+        (0.4 + random.nextDouble() * 0.8) * u,
+        Paint()
+          ..color = const Color(
+            0xFFDCE8F2,
+          ).withValues(alpha: 0.2 + 0.5 * random.nextDouble()),
+      );
+    }
+    // Two lines of trees, the nearer one darker.
+    for (final (base, tall, color, step, seed) in [
+      (0.6, 0.2, const Color(0xFF17394A), 17.0, 2),
+      (0.68, 0.26, const Color(0xFF102C38), 27.0, 6),
+    ]) {
+      final r = math.Random(seed);
+      final paint = Paint()..color = color;
+      final ground = size.height * base;
+      canvas.drawRect(Rect.fromLTRB(0, ground, size.width, size.height), paint);
+      for (var x = -step * u; x < size.width + step * u; x += step * u) {
+        final h = size.height * tall * (0.45 + 0.55 * r.nextDouble());
+        final w = step * u * (0.7 + 0.5 * r.nextDouble());
+        final cx = x + (r.nextDouble() - 0.5) * step * u;
+        final tree = Path();
+        for (var k = 0; k < 5; k++) {
+          final top = ground - h + h * 0.17 * k;
+          final half = w * (0.24 + 0.19 * k);
+          tree
+            ..moveTo(cx, top)
+            ..lineTo(cx + half, top + h * 0.34)
+            ..lineTo(cx - half, top + h * 0.34)
+            ..close();
+        }
+        canvas.drawPath(tree..fillType = PathFillType.nonZero, paint);
+      }
+    }
+    final mist = Rect.fromLTRB(
+      0,
+      size.height * 0.56,
+      size.width,
+      size.height * 0.86, //
+    );
+    canvas.drawRect(
+      mist,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0x0049807C), Color(0x5549807C), Color(0x0049807C)],
+        ).createShader(mist),
+    );
+    for (final (top, count, color, tall) in const [
+      (0.8, 150, Color(0xFF14383A), 58.0),
+      (0.9, 130, Color(0xFF0A2225), 84.0),
+    ]) {
+      canvas.drawRect(
+        Rect.fromLTRB(0, size.height * (top + 0.04), size.width, size.height),
+        Paint()..color = color,
+      );
+      final blades = Path();
+      for (var i = 0; i < count; i++) {
+        final x = random.nextDouble() * size.width;
+        final y = size.height * (top + 0.05 + random.nextDouble() * 0.06);
+        final h = tall * u * (0.4 + 0.6 * random.nextDouble());
+        final lean = (random.nextDouble() - 0.42) * h * 0.7;
+        final w = 2.1 * u;
+        blades
+          ..moveTo(x - w, y)
+          ..quadraticBezierTo(x - w * 0.4, y - h * 0.6, x + lean, y - h)
+          ..quadraticBezierTo(x + w * 0.8, y - h * 0.5, x + w, y)
+          ..close();
+      }
+      canvas.drawPath(blades, Paint()..color = color);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_MeadowPainter old) => false;
+}
+
+/// Outline of a heart filling [size].
+Path heartPath(Size size) {
+  final w = size.width, h = size.height;
+  final s = math.min(w, h), x = (w - s) / 2, y = (h - s) / 2;
+  Offset p(double a, double b) => Offset(x + a * s, y + b * s);
+  final path = Path()..moveTo(p(0.5, 0.94).dx, p(0.5, 0.94).dy);
+  void to(Offset a, Offset b, Offset c) =>
+      path.cubicTo(a.dx, a.dy, b.dx, b.dy, c.dx, c.dy);
+  to(p(0.2, 0.7), p(0.02, 0.52), p(0.02, 0.32));
+  to(p(0.02, 0.02), p(0.4, -0.02), p(0.5, 0.25));
+  to(p(0.6, -0.02), p(0.98, 0.02), p(0.98, 0.32));
+  to(p(0.98, 0.52), p(0.8, 0.7), p(0.5, 0.94));
+  return path..close();
+}
+
+/// A crescent and a star filling [size].
+Path moonPath(Size size) {
+  final s = size.shortestSide;
+  final c = size.center(Offset.zero);
+  final moon = Path.combine(
+    PathOperation.difference,
+    Path()..addOval(Rect.fromCircle(center: c, radius: s * 0.46)),
+    Path()..addOval(
+      Rect.fromCircle(center: c + Offset(s * 0.2, -s * 0.1), radius: s * 0.38),
+    ),
+  );
+  final at = c + Offset(s * 0.24, -s * 0.12);
+  for (var i = 0; i < 10; i++) {
+    final p =
+        at +
+        Offset.fromDirection(
+          -math.pi / 2 + i * math.pi / 5,
+          s * (i.isEven ? 0.17 : 0.07),
+        );
+    i == 0 ? moon.moveTo(p.dx, p.dy) : moon.lineTo(p.dx, p.dy);
+  }
+  return moon..close();
+}
+
+/// Black hills and their reflection, meeting at [horizon].
+class LakeShore extends StatelessWidget {
+  const LakeShore({super.key, required this.horizon});
+  final double horizon;
+
+  @override
+  Widget build(BuildContext context) =>
+      RepaintBoundary(child: CustomPaint(painter: _ShorePainter(horizon)));
+}
+
+class _ShorePainter extends CustomPainter {
+  const _ShorePainter(this.horizon);
+  final double horizon;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final y = size.height * horizon;
+    Path ridge(double tall, double phase, double rough) {
+      final path = Path()..moveTo(0, y);
+      for (var i = 0; i <= 90; i++) {
+        final x = i / 90;
+        final h =
+            0.55 +
+            0.3 * math.sin(x * 4.2 + phase) +
+            0.16 * math.sin(x * 9.7 + phase * 2) +
+            rough * math.sin(x * 41 + phase) * math.sin(x * 23);
+        path.lineTo(x * size.width, y - h.clamp(0.08, 2) * tall * size.height);
+      }
+      return path
+        ..lineTo(size.width, y)
+        ..close();
+    }
+
+    for (final (tall, phase, rough, color) in const [
+      (0.13, 0.3, 0.05, Color(0xFF0C2230)),
+      (0.065, 2.5, 0.09, Color(0xFF050E17)),
+    ]) {
+      final path = ridge(tall, phase, rough);
+      canvas
+        ..drawPath(path, Paint()..color = color)
+        ..save()
+        ..translate(0, y * 1.8)
+        ..scale(1, -0.8)
+        ..drawPath(path, Paint()..color = color.withValues(alpha: 0.72))
+        ..restore();
+    }
+    canvas.drawRect(
+      Rect.fromLTWH(0, y - 0.6, size.width, 1.2),
+      Paint()..color = const Color(0x553F8C86),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_ShorePainter old) => old.horizon != horizon;
+}
+
+/// Tall trunks fading into green haze.
+class Woodland extends StatelessWidget {
+  const Woodland({super.key});
+
+  @override
+  Widget build(BuildContext context) =>
+      const RepaintBoundary(child: CustomPaint(painter: _WoodPainter()));
+}
+
+class _WoodPainter extends CustomPainter {
+  const _WoodPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final box = Offset.zero & size;
+    final u = size.shortestSide / 360;
+    canvas.drawRect(
+      box,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFF3F6B57), Color(0xFF2B5348), Color(0xFF16332F)],
+        ).createShader(box),
+    );
+    const tones = [
+      Color(0xFF2F5A4C),
+      Color(0xFF21463E),
+      Color(0xFF14322E),
+      Color(0xFF0A1F1E),
+    ];
+    for (final (layer, color) in tones.indexed) {
+      final random = math.Random(layer * 17 + 5);
+      final paint = Paint()..color = color;
+      final near = (layer + 1) / tones.length;
+      final ground = size.height * (0.72 + 0.075 * layer);
+      final step = (30 + 46 * near) * u;
+      for (
+        var x = step * random.nextDouble();
+        x < size.width + step;
+        x += step * (0.7 + 0.8 * random.nextDouble())
+      ) {
+        final w =
+            (5 + 17 * near * near) * u * (0.7 + 0.5 * random.nextDouble());
+        final lean = (random.nextDouble() - 0.5) * 16 * u;
+        canvas.drawPath(
+          Path()
+            ..moveTo(x + lean - w * 0.4, -10)
+            ..lineTo(x + lean + w * 0.4, -10)
+            ..quadraticBezierTo(
+              x + w * 0.45,
+              ground * 0.6,
+              x + w * 0.9,
+              ground + 14 * u, //
+            )
+            ..lineTo(x - w * 0.9, ground + 14 * u)
+            ..quadraticBezierTo(
+              x - w * 0.45,
+              ground * 0.6,
+              x + lean - w * 0.4,
+              -10, //
+            )
+            ..close(),
+          paint,
+        );
+        for (var b = 0; b < 2; b++) {
+          final y = ground * (0.12 + 0.4 * random.nextDouble());
+          final way = random.nextBool() ? 1.0 : -1.0;
+          canvas.drawPath(
+            Path()
+              ..moveTo(x + lean * 0.6, y)
+              ..quadraticBezierTo(
+                x + way * 20 * u,
+                y - 8 * u,
+                x + way * (28 + 26 * near) * u,
+                y - 30 * u * near, //
+              ),
+            Paint()
+              ..color = color
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = w * 0.16
+              ..strokeCap = StrokeCap.round,
+          );
+        }
+      }
+      final floor = Path()..moveTo(0, size.height);
+      for (var i = 0; i <= 50; i++) {
+        final x = i / 50;
+        floor.lineTo(
+          x * size.width,
+          ground +
+              (7 * math.sin(x * 6 + layer * 2) + 4 * math.sin(x * 17 + layer)) *
+                  u,
+        );
+      }
+      canvas.drawPath(
+        floor
+          ..lineTo(size.width, size.height)
+          ..close(),
+        paint,
+      );
+      final ferns = Path();
+      for (var i = 0; i < 26 * near; i++) {
+        final x = random.nextDouble() * size.width;
+        for (var blade = -3; blade <= 3; blade++) {
+          final l = (12 + 20 * near) * u * (1 - blade.abs() * 0.08);
+          final a = -math.pi / 2 + blade * 0.36;
+          final tip = Offset(x, ground + 4 * u) + Offset.fromDirection(a, l);
+          ferns
+            ..moveTo(x - 1.4 * u, ground + 10 * u)
+            ..quadraticBezierTo(
+              x + blade * 1.5 * u,
+              ground - l * 0.6,
+              tip.dx,
+              tip.dy, //
+            )
+            ..lineTo(x + 1.4 * u, ground + 10 * u);
+        }
+      }
+      canvas.drawPath(ferns, paint);
+      if (layer < 3) {
+        final haze = Rect.fromLTRB(
+          0,
+          ground * 0.62,
+          size.width,
+          ground + 20 * u,
+        );
+        canvas.drawRect(
+          haze,
+          Paint()
+            ..shader = const LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Color(0x006FA583), Color(0x2E6FA583)],
+            ).createShader(haze),
+        );
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_WoodPainter old) => false;
+}
+
+/// A fruit bowl in flat, strong colours. Opaque, and good to bend and print.
+class StillLife extends StatelessWidget {
+  const StillLife({super.key});
+
+  @override
+  Widget build(BuildContext context) => const RepaintBoundary(
+    child: CustomPaint(painter: _StillLifePainter(), child: SizedBox.expand()),
+  );
+}
+
+class _StillLifePainter extends CustomPainter {
+  const _StillLifePainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final box = Offset.zero & size;
+    canvas
+      ..clipRect(box)
+      ..drawRect(
+        box,
+        Paint()
+          ..shader = const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFF6FC6C9), Color(0xFF2E8C9E)],
+          ).createShader(box),
+      );
+    final u = size.shortestSide / 360;
+    // Sun through a window.
+    canvas
+      ..save()
+      ..translate(size.width * 0.12, 0)
+      ..skew(-0.35, 0);
+    for (var i = 0; i < 2; i++) {
+      for (var j = 0; j < 2; j++) {
+        canvas.drawRect(
+          Rect.fromLTWH((90 + i * 74) * u, (24 + j * 84) * u, 64 * u, 74 * u),
+          Paint()..color = const Color(0x59FFF3C4),
+        );
+      }
+    }
+    canvas.restore();
+    final table = size.height * 0.68;
+    canvas.drawRect(
+      Rect.fromLTRB(0, table, size.width, size.height),
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFFF2B15C), Color(0xFFDE7F3E)],
+        ).createShader(Rect.fromLTRB(0, table, size.width, size.height)),
+    );
+    final c = Offset(size.width / 2, table + 20 * u);
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: c + Offset(34 * u, 42 * u),
+        width: 300 * u,
+        height: 52 * u,
+      ),
+      Paint()
+        ..color = const Color(0x80822F22)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, 7 * u),
+    );
+    void fruit(Offset at, double r, Color light, Color main, Color dark) {
+      final o = c + at * u;
+      final ball = Rect.fromCircle(center: o, radius: r * u);
+      canvas
+        ..drawOval(
+          ball,
+          Paint()
+            ..shader = RadialGradient(
+              center: const Alignment(-0.45, -0.5),
+              radius: 1.15,
+              colors: [light, main, dark],
+              stops: const [0, 0.5, 1],
+            ).createShader(ball),
+        )
+        ..drawOval(
+          Rect.fromCenter(
+            center: o + Offset(-r * 0.4, -r * 0.48) * u,
+            width: r * 0.42 * u,
+            height: r * 0.26 * u,
+          ),
+          Paint()..color = const Color(0x8CFFFFFF),
+        );
+    }
+
+    fruit(
+      const Offset(-6, -108),
+      47,
+      const Color(0xFFFFE27A),
+      const Color(0xFFF6B92F),
+      const Color(0xFFC46E16),
+    ); //
+    fruit(
+      const Offset(66, -80),
+      50,
+      const Color(0xFFFF9A6B),
+      const Color(0xFFE8432F),
+      const Color(0xFF8E1730),
+    ); //
+    fruit(
+      const Offset(-70, -78),
+      46,
+      const Color(0xFFD7EC7E),
+      const Color(0xFF86B737),
+      const Color(0xFF3C6E28),
+    ); //
+    for (var i = 0; i < 9; i++) {
+      fruit(
+        Offset(-22.0 + (i % 4) * 15 + (i ~/ 4) * 7, -84.0 + (i ~/ 4) * 14),
+        11,
+        const Color(0xFFB08BE8),
+        const Color(0xFF6A3FA8),
+        const Color(0xFF331A5C),
+      );
+    }
+    canvas
+      ..drawPath(
+        Path()
+          ..moveTo(c.dx - 4 * u, c.dy - 152 * u)
+          ..quadraticBezierTo(
+            c.dx + 2 * u,
+            c.dy - 176 * u,
+            c.dx + 20 * u,
+            c.dy - 184 * u, //
+          ),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeCap = StrokeCap.round
+          ..strokeWidth = 5 * u
+          ..color = const Color(0xFF5B3A22),
+      )
+      ..drawPath(
+        Path()
+          ..moveTo(c.dx, c.dy - 164 * u)
+          ..quadraticBezierTo(
+            c.dx + 30 * u,
+            c.dy - 196 * u,
+            c.dx + 58 * u,
+            c.dy - 166 * u, //
+          )
+          ..quadraticBezierTo(
+            c.dx + 28 * u,
+            c.dy - 150 * u,
+            c.dx,
+            c.dy - 164 * u, //
+          ),
+        Paint()..color = const Color(0xFF3E8E4C),
+      );
+    // The bowl in front of it all.
+    final bowl = Path()
+      ..moveTo(c.dx - 128 * u, c.dy - 62 * u)
+      ..cubicTo(
+        c.dx - 118 * u,
+        c.dy + 34 * u,
+        c.dx - 56 * u,
+        c.dy + 46 * u,
+        c.dx,
+        c.dy + 46 * u,
+      ) //
+      ..cubicTo(
+        c.dx + 56 * u,
+        c.dy + 46 * u,
+        c.dx + 118 * u,
+        c.dy + 34 * u,
+        c.dx + 128 * u,
+        c.dy - 62 * u,
+      ) //
+      ..close();
+    final area = bowl.getBounds();
+    canvas
+      ..drawPath(
+        bowl,
+        Paint()
+          ..shader = const LinearGradient(
+            colors: [Color(0xFFFDF6E6), Color(0xFFE7D4BE), Color(0xFF9C6E74)],
+            stops: [0.1, 0.55, 1],
+          ).createShader(area),
+      )
+      ..save()
+      ..clipPath(bowl);
+    for (var i = 0; i < 9; i++) {
+      canvas.drawCircle(
+        Offset(area.left + (16 + i * 28) * u, area.top + 30 * u),
+        9 * u,
+        Paint()..color = const Color(0xFF1F5F8B),
+      );
+    }
+    canvas
+      ..drawRect(
+        Rect.fromLTWH(area.left, area.top, area.width, 7 * u),
+        Paint()..color = const Color(0xFF1F5F8B),
+      )
+      ..restore();
+  }
+
+  @override
+  bool shouldRepaint(_StillLifePainter old) => false;
+}

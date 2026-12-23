@@ -12,6 +12,7 @@ import '../widgets/marks.dart';
 import '../widgets/motion_stage.dart';
 import '../widgets/spacing_chart.dart';
 import '../widgets/theme_switch.dart';
+import 'immersive_screen.dart';
 
 class DetailScreen extends StatefulWidget {
   const DetailScreen({super.key, required this.entry});
@@ -47,6 +48,31 @@ class _DetailScreenState extends State<DetailScreen> {
     _stage
       ..setSpeed(1)
       ..reset();
+  }
+
+  Future<void> _fullScreen() async {
+    _stage.reset();
+    final speed = _stage.speed;
+    final overrides = await Navigator.of(context).push(
+      PageRouteBuilder<Map<String, Object>>(
+        settings: RouteSettings(name: '/${_entry.id}/full'),
+        transitionDuration: Motion.duration(
+          context,
+          const Duration(milliseconds: 320),
+        ),
+        pageBuilder: (_, _, _) =>
+            ImmersiveScreen(entry: _entry, overrides: _overrides),
+        transitionsBuilder: (_, animation, _, child) =>
+            FadeTransition(opacity: animation, child: child),
+      ),
+    );
+    if (!mounted) return;
+    _stage.setSpeed(speed);
+    if (overrides == null) return;
+    setState(() {
+      _overrides = overrides;
+      _knobs = KnobValues(_entry.knobs, overrides);
+    });
   }
 
   void _go(int step) {
@@ -85,7 +111,11 @@ class _DetailScreenState extends State<DetailScreen> {
                   child: stage,
                 ),
                 const SizedBox(height: 12),
-                _Transport(controller: _stage, onReset: _reset),
+                _Transport(
+                  controller: _stage,
+                  onReset: _reset,
+                  onFullScreen: _entry.immersive ? _fullScreen : null,
+                ),
                 if (_entry.hint != null)
                   Padding(
                     padding: const EdgeInsets.only(top: 8),
@@ -251,10 +281,10 @@ class _DetailScreenState extends State<DetailScreen> {
         TextSpan(
           children: [
             const TextSpan(
-              text: 'Flutter only. To take just this one, copy two files:\n',
+              text: 'Flutter only. To take just this one, copy these files:\n',
             ),
             TextSpan(
-              text: '${_entry.sourcePath}\nlib/src/core/motion.dart',
+              text: componentFiles[_entry.component]!.join('\n'),
               style: const TextStyle(fontFamily: Fonts.code, fontSize: 13),
             ),
           ],
@@ -378,9 +408,14 @@ class _Section extends StatelessWidget {
 }
 
 class _Transport extends StatelessWidget {
-  const _Transport({required this.controller, required this.onReset});
+  const _Transport({
+    required this.controller,
+    required this.onReset,
+    this.onFullScreen,
+  });
   final LiveStageController controller;
   final VoidCallback onReset;
+  final VoidCallback? onFullScreen;
 
   static const _speeds = [1.0, 0.5, 0.25, 0.1];
 
@@ -444,6 +479,12 @@ class _Transport extends StatelessWidget {
               ),
             ),
           ),
+          if (onFullScreen != null)
+            IconButton(
+              tooltip: 'Full screen',
+              onPressed: onFullScreen,
+              icon: const Icon(Icons.open_in_full_rounded),
+            ),
         ],
       );
     },

@@ -299,6 +299,126 @@ const componentProperties = <String, List<Property>>{
       defaultValue: '\'Blinds\'',
     ),
   ],
+  'WaterRipple': [
+    Property('child', 'Widget', 'What lies under the water.', isRequired: true),
+    Property(
+      'strength',
+      'double',
+      'How far the picture is bent, in logical pixels.',
+      defaultValue: '16',
+    ),
+    Property(
+      'speed',
+      'double',
+      'How fast rings travel, in logical pixels per second.',
+      defaultValue: '150',
+    ),
+    Property(
+      'waveLength',
+      'double',
+      'Distance between crests.',
+      defaultValue: '30',
+    ),
+    Property(
+      'gloss',
+      'double',
+      'Brightness of the light on the waves, from 0 to 1.',
+      defaultValue: '0.7',
+    ),
+    Property(
+      'moving',
+      'bool',
+      'Whether child animates. It is then captured again on every frame.',
+      defaultValue: 'false',
+    ),
+    Property(
+      'enabled',
+      'bool',
+      'Whether touches make rings.',
+      defaultValue: 'true',
+    ),
+  ],
+  'InkWater': [
+    Property(
+      'inks',
+      'List<Color>',
+      'Colours of successive drops.',
+      defaultValue:
+          '[Color(0xFF1B3A8C), Color(0xFFC72C48), Color(0xFF11806A), Color(0xFFE08A1E)]',
+    ),
+    Property(
+      'waterColor',
+      'Color',
+      'Colour of clear water.',
+      defaultValue: 'Color(0xFFF5F3EC)',
+    ),
+    Property(
+      'spread',
+      'double',
+      'Size of an opened drop as a fraction of the shorter side.',
+      defaultValue: '0.42',
+    ),
+    Property(
+      'swirl',
+      'double',
+      'How strongly the ink curls, from 0 to about 1.5.',
+      defaultValue: '1',
+    ),
+    Property('speed', 'double', 'Speed of the bloom.', defaultValue: '1'),
+    Property(
+      'lifetime',
+      'Duration',
+      'Time until a drop has dissolved.',
+      defaultValue: 'Duration(seconds: 14)',
+    ),
+    Property(
+      'initialDrops',
+      'List<Offset>',
+      'Drops that fall by themselves at the start, as fractions of the size.',
+      defaultValue: '[Offset(0.36, 0.36), Offset(0.66, 0.6)]',
+    ),
+    Property('child', 'Widget?', 'Content over the water.'),
+  ],
+  'LiquidMetal': [
+    Property(
+      'count',
+      'int',
+      'Number of drops, up to eight.',
+      defaultValue: '6',
+    ),
+    Property(
+      'size',
+      'double',
+      'Radius of a middling drop as a fraction of the shorter side.',
+      defaultValue: '0.13',
+    ),
+    Property(
+      'tint',
+      'Color',
+      'Colour of the metal. White is chrome; try a warm yellow for gold.',
+      defaultValue: 'Color(0xFFFFFFFF)',
+    ),
+    Property(
+      'skyColor',
+      'Color',
+      'Colour at the top of the room, also seen in the reflections.',
+      defaultValue: 'Color(0xFFE9EBEE)',
+    ),
+    Property(
+      'floorColor',
+      'Color',
+      'Colour at the bottom of the room, also seen in the reflections.',
+      defaultValue: 'Color(0xFFC9B8A6)',
+    ),
+    Property('speed', 'double', 'Speed of the drift.', defaultValue: '1'),
+    Property(
+      'pull',
+      'double',
+      'How eagerly drops come to a finger.',
+      defaultValue: '1',
+    ),
+    Property('child', 'Widget?', 'Content over the metal.'),
+  ],
   'AvatarReveal': [
     Property(
       'child',
@@ -1214,6 +1334,252 @@ const componentProperties = <String, List<Property>>{
       defaultValue: 'Duration(milliseconds: 760)',
     ),
   ],
+  'Daybreak': [
+    Property(
+      'night',
+      'List<Color>',
+      'Sky before sunrise, from the top to the horizon. Three colours.',
+      defaultValue: '[Color(0xFF0A1030), Color(0xFF1C2654), Color(0xFF3C4274)]',
+    ),
+    Property(
+      'dawn',
+      'List<Color>',
+      'Sky at sunrise.',
+      defaultValue: '[Color(0xFF35457F), Color(0xFFD9758A), Color(0xFFFFB874)]',
+    ),
+    Property(
+      'day',
+      'List<Color>',
+      'Sky in the morning.',
+      defaultValue: '[Color(0xFF5FA9DA), Color(0xFFAEDBE6), Color(0xFFFFF0CC)]',
+    ),
+    Property(
+      'landColor',
+      'Color',
+      'Colour of the nearest ridge. Farther ones fade into the sky.',
+      defaultValue: 'Color(0xFF14384A)',
+    ),
+    Property(
+      'mist',
+      'double',
+      'Amount of mist, from 0 to about 1.5.',
+      defaultValue: '1',
+    ),
+    Property('speed', 'double', 'Playback rate.', defaultValue: '1'),
+    Property(
+      'replay',
+      'Object?',
+      'A new value plays the scene from the start.',
+    ),
+    Property('onArrived', 'VoidCallback?', 'Called when the morning has come.'),
+    Property('child', 'Widget?', 'Shown on top.'),
+  ],
+  'Genesis': [
+    Property(
+      'solid',
+      'GenesisSolid',
+      'What it becomes.',
+      defaultValue: 'GenesisSolid.icosahedron',
+    ),
+    Property('particles', 'int', 'Number of particles.', defaultValue: '2600'),
+    Property(
+      'colors',
+      'List<Color>',
+      'Colours from the hottest to the coolest.',
+      defaultValue:
+          '[Color(0xFFFFF1D0), Color(0xFFFFB057), Color(0xFFFF5B4A), Color(0xFF6E5BFF)]',
+    ),
+    Property('intensity', 'double', 'Brightness.', defaultValue: '1'),
+    Property('speed', 'double', 'Playback rate.', defaultValue: '1'),
+    Property(
+      'loop',
+      'bool',
+      'Whether it begins again after dissolving. Otherwise the solid stays.',
+      defaultValue: 'true',
+    ),
+    Property(
+      'replay',
+      'Object?',
+      'A new value plays the sequence from the start.',
+    ),
+    Property(
+      'onArrived',
+      'VoidCallback?',
+      'Called when the solid is complete.',
+    ),
+  ],
+  'TitleSequence': [
+    Property(
+      'words',
+      'List<String>',
+      'The words, one scene each. Short ones look best.',
+      isRequired: true,
+    ),
+    Property(
+      'style',
+      'TextStyle',
+      'Font. Size and colour are chosen for you.',
+      defaultValue: 'TextStyle(fontWeight: FontWeight.w900)',
+    ),
+    Property(
+      'inks',
+      'List<Color>',
+      'Colour of the type on each field.',
+      defaultValue: '[Color(0xFFF6EFE0), Color(0xFF17161C), Color(0xFFF6EFE0)]',
+    ),
+    Property(
+      'fields',
+      'List<Color>',
+      'Background of each scene.',
+      defaultValue: '[Color(0xFFE23D28), Color(0xFFF4B731), Color(0xFF1F4FD8)]',
+    ),
+    Property(
+      'beat',
+      'Duration',
+      'Length of a scene.',
+      defaultValue: 'Duration(milliseconds: 1500)',
+    ),
+    Property('speed', 'double', 'Playback rate.', defaultValue: '1'),
+    Property(
+      'replay',
+      'Object?',
+      'A new value plays the sequence from the start.',
+    ),
+    Property(
+      'onArrived',
+      'VoidCallback?',
+      'Called when the last frame stands.',
+    ),
+  ],
+  'PlanetDance': [
+    Property(
+      'outerLaps',
+      'int',
+      'Laps of the outer planet until the figure closes.',
+      defaultValue: '8',
+    ),
+    Property(
+      'innerLaps',
+      'int',
+      'Laps of the inner planet in the same time. Eight to thirteen is close to Earth and Venus.',
+      defaultValue: '13',
+    ),
+    Property(
+      'innerRadius',
+      'double',
+      'Radius of the inner orbit, where the outer one is 1.',
+      defaultValue: '0.62',
+    ),
+    Property(
+      'lines',
+      'int',
+      'Lines in the finished figure.',
+      defaultValue: '620',
+    ),
+    Property(
+      'colors',
+      'List<Color>',
+      'Colours of the lines from the first to the last.',
+      defaultValue: '[Color(0xFF6C7BFF), Color(0xFFE879A6), Color(0xFFFFC470)]',
+    ),
+    Property(
+      'groundColor',
+      'Color',
+      'Background.',
+      defaultValue: 'Color(0xFF0D0B1E)',
+    ),
+    Property('speed', 'double', 'Playback rate.', defaultValue: '1'),
+    Property(
+      'replay',
+      'Object?',
+      'A new value draws the figure from the start.',
+    ),
+    Property(
+      'onArrived',
+      'VoidCallback?',
+      'Called when the figure has closed.',
+    ),
+  ],
+  'DeepField': [
+    Property(
+      'gasColor',
+      'Color',
+      'Colour of the bright gas.',
+      defaultValue: 'Color(0xFFE0567A)',
+    ),
+    Property(
+      'voidColor',
+      'Color',
+      'Colour of the thin gas.',
+      defaultValue: 'Color(0xFF3553C8)',
+    ),
+    Property(
+      'landColor',
+      'Color',
+      'Darker colour of the planet.',
+      defaultValue: 'Color(0xFF8C4A3C)',
+    ),
+    Property(
+      'bandColor',
+      'Color',
+      'Lighter colour of the planet and its ring.',
+      defaultValue: 'Color(0xFFF2C48D)',
+    ),
+    Property(
+      'airColor',
+      'Color',
+      'Colour of its air.',
+      defaultValue: 'Color(0xFF6FB2FF)',
+    ),
+    Property(
+      'stars',
+      'int',
+      'Number of stars that fly past.',
+      defaultValue: '420',
+    ),
+    Property('speed', 'double', 'Playback rate.', defaultValue: '1'),
+    Property('replay', 'Object?', 'A new value flies from the start.'),
+    Property('onArrived', 'VoidCallback?', 'Called on arrival.'),
+    Property('child', 'Widget?', 'Shown on top.'),
+  ],
+  'TideChange': [
+    Property(
+      'child',
+      'Widget',
+      'The scene. A new key starts a change.',
+      isRequired: true,
+    ),
+    Property(
+      'waterColor',
+      'Color',
+      'Colour of deep water.',
+      defaultValue: 'Color(0xFF0E6E8C)',
+    ),
+    Property(
+      'foamColor',
+      'Color',
+      'Colour of foam and glints.',
+      defaultValue: 'Color(0xFFE9FBF6)',
+    ),
+    Property('swell', 'double', 'Height of the waves.', defaultValue: '1'),
+    Property(
+      'live',
+      'bool',
+      'Whether the arriving scene moves during the change. It is then captured for every frame.',
+      defaultValue: 'false',
+    ),
+    Property(
+      'duration',
+      'Duration',
+      'Length of the flood.',
+      defaultValue: 'Duration(milliseconds: 3200)',
+    ),
+    Property(
+      'onSettled',
+      'VoidCallback?',
+      'Called when the new scene is clear.',
+    ),
+  ],
   'WeatherScene': [
     Property('kind', 'WeatherKind', 'Condition to show.', isRequired: true),
     Property('night', 'bool', 'Whether it is night.', defaultValue: 'false'),
@@ -1504,6 +1870,249 @@ const componentProperties = <String, List<Property>>{
       defaultValue: 'WrapAlignment.start',
     ),
   ],
+  'BorderBeam': [
+    Property('child', 'Widget', 'What the beam runs round.', isRequired: true),
+    Property('active', 'bool', 'Whether the beam is on.', defaultValue: 'true'),
+    Property('radius', 'double', 'Corner radius of child.', defaultValue: '24'),
+    Property(
+      'colors',
+      'List<Color>',
+      'Colours from the head of the beam to its tail.',
+      defaultValue: '[Color(0xFFFFE3B8), Color(0xFFFF9D5C), Color(0xFFE2486B)]',
+    ),
+    Property('width', 'double', 'Thickness of the line.', defaultValue: '2'),
+    Property(
+      'glow',
+      'double',
+      'Softness of the light round the head.',
+      defaultValue: '14',
+    ),
+    Property(
+      'length',
+      'double',
+      'Length of the tail as a share of the way round.',
+      defaultValue: '0.34',
+    ),
+    Property(
+      'beams',
+      'int',
+      'Number of beams, evenly spaced.',
+      defaultValue: '1',
+    ),
+    Property(
+      'lap',
+      'Duration',
+      'Time for one round.',
+      defaultValue: 'Duration(milliseconds: 3200)',
+    ),
+  ],
+  'PlasmaGlobe': [
+    Property('threads', 'int', 'Number of threads.', defaultValue: '11'),
+    Property(
+      'coreColor',
+      'Color',
+      'Colour at the heart of a bolt.',
+      defaultValue: 'Color(0xFFFFE9DC)',
+    ),
+    Property(
+      'threadColor',
+      'Color',
+      'Colour of a thread.',
+      defaultValue: 'Color(0xFFFF7DB0)',
+    ),
+    Property(
+      'hazeColor',
+      'Color',
+      'Colour of the light in the gas around it.',
+      defaultValue: 'Color(0xFF6A4DFF)',
+    ),
+    Property(
+      'intensity',
+      'double',
+      'Brightness, from 0 to about 1.5.',
+      defaultValue: '1',
+    ),
+    Property(
+      'speed',
+      'double',
+      'How restless the threads are.',
+      defaultValue: '1',
+    ),
+    Property(
+      'semanticLabel',
+      'String',
+      'Accessibility label.',
+      defaultValue: '\'Plasma globe\'',
+    ),
+  ],
+  'HoloFoil': [
+    Property(
+      'child',
+      'Widget',
+      'The card. Dark and saturated colours show the foil best.',
+      isRequired: true,
+    ),
+    Property(
+      'pattern',
+      'FoilPattern',
+      'How the foil is stamped.',
+      defaultValue: 'FoilPattern.lines',
+    ),
+    Property(
+      'intensity',
+      'double',
+      'Strength of the foil, from 0 to 1.',
+      defaultValue: '0.8',
+    ),
+    Property(
+      'grain',
+      'double',
+      'Size of the stamping in logical pixels.',
+      defaultValue: '9',
+    ),
+    Property('radius', 'double', 'Corner radius of child.', defaultValue: '18'),
+    Property(
+      'lean',
+      'double',
+      'Furthest lean, in radians.',
+      defaultValue: '0.3',
+    ),
+    Property(
+      'sway',
+      'double',
+      'Movement when left alone. Zero lets it rest.',
+      defaultValue: '1',
+    ),
+  ],
+  'WeightWave': [
+    Property(
+      'text',
+      'String',
+      'The words. Line breaks are kept and every line is set to the same width.',
+      isRequired: true,
+    ),
+    Property(
+      'style',
+      'TextStyle',
+      'Font and colour. The size is chosen to fit.',
+      defaultValue: 'TextStyle()',
+    ),
+    Property('minWeight', 'double', 'Lightest weight.', defaultValue: '400'),
+    Property('maxWeight', 'double', 'Heaviest weight.', defaultValue: '900'),
+    Property(
+      'speed',
+      'double',
+      'Speed of the wave. Zero leaves only the finger.',
+      defaultValue: '1',
+    ),
+    Property('waves', 'double', 'Waves across a line.', defaultValue: '1'),
+    Property(
+      'reach',
+      'double',
+      'Distance at which a finger is felt.',
+      defaultValue: '90',
+    ),
+    Property(
+      'lineHeight',
+      'double',
+      'Distance between lines as a multiple of their size.',
+      defaultValue: '0.86',
+    ),
+  ],
+  'SlicedText': [
+    Property(
+      'text',
+      'String',
+      'The words. Scaled down if they do not fit the width.',
+      isRequired: true,
+    ),
+    Property(
+      'style',
+      'TextStyle',
+      'Text style.',
+      defaultValue: 'TextStyle(fontSize: 64, fontWeight: FontWeight.w900)',
+    ),
+    Property('slices', 'int', 'Number of strips.', defaultValue: '7'),
+    Property(
+      'lean',
+      'double',
+      'How far strips lean into their movement, as a slope.',
+      defaultValue: '0.35',
+    ),
+    Property(
+      'stagger',
+      'double',
+      'Share of the time between the first strip and the last.',
+      defaultValue: '0.35',
+    ),
+    Property(
+      'duration',
+      'Duration',
+      'Length of the change.',
+      defaultValue: 'Duration(milliseconds: 900)',
+    ),
+    Property(
+      'textAlign',
+      'TextAlign',
+      'Horizontal alignment.',
+      defaultValue: 'TextAlign.center',
+    ),
+    Property(
+      'onSettled',
+      'VoidCallback?',
+      'Called when the new words are in place.',
+    ),
+  ],
+  'TextRing': [
+    Property(
+      'text',
+      'String',
+      'The words. Repeated as often as fits, with a gap between repeats.',
+      isRequired: true,
+    ),
+    Property('child', 'Widget', 'What the band circles.', isRequired: true),
+    Property(
+      'style',
+      'TextStyle',
+      'Style of the letters.',
+      defaultValue: 'TextStyle(fontSize: 34, fontWeight: FontWeight.w800)',
+    ),
+    Property(
+      'radius',
+      'double',
+      'Radius as a fraction of the width.',
+      defaultValue: '0.42',
+    ),
+    Property(
+      'tilt',
+      'double',
+      'How far the band is tipped towards the viewer, in radians.',
+      defaultValue: '0.32',
+    ),
+    Property(
+      'roll',
+      'double',
+      'How far it leans to one side, in radians.',
+      defaultValue: '-0.12',
+    ),
+    Property(
+      'spin',
+      'double',
+      'Turning speed when left alone, in radians per second.',
+      defaultValue: '0.7',
+    ),
+    Property(
+      'backColor',
+      'Color?',
+      'Colour of letters at the back. Defaults to a faded version of the front.',
+    ),
+    Property(
+      'rings',
+      'int',
+      'Number of bands, stacked and turning opposite ways.',
+      defaultValue: '1',
+    ),
+  ],
   'MorphChart': [
     Property(
       'values',
@@ -1751,6 +2360,151 @@ const componentProperties = <String, List<Property>>{
       'Accessibility label.',
       defaultValue: '\'Activity\'',
     ),
+  ],
+  'ParticleFigure': [
+    Property('figure', 'Figure?', 'What to form.', isRequired: true),
+    Property('count', 'int', 'Number of points.', defaultValue: '2200'),
+    Property(
+      'colors',
+      'List<Color>',
+      'Colours, blended across the figure from left to right.',
+      defaultValue: '[Color(0xFFFFB454), Color(0xFFFF7A5C), Color(0xFFE9E3D2)]',
+    ),
+    Property(
+      'particleSize',
+      'double',
+      'Diameter of a middling point.',
+      defaultValue: '2.6',
+    ),
+    Property(
+      'shape',
+      'ParticleShape',
+      'Look of a point.',
+      defaultValue: 'ParticleShape.dot',
+    ),
+    Property(
+      'reach',
+      'double',
+      'Distance at which a finger pushes points away.',
+      defaultValue: '62',
+    ),
+    Property(
+      'padding',
+      'EdgeInsets',
+      'Space around the figure.',
+      defaultValue: 'EdgeInsets.all(36)',
+    ),
+    Property(
+      'semanticLabel',
+      'String?',
+      'Accessibility label. Give one when the figure carries meaning.',
+    ),
+  ],
+  'Disintegrate': [
+    Property('gone', 'bool', 'Whether the child is dust.', isRequired: true),
+    Property('child', 'Widget', 'What to blow away.', isRequired: true),
+    Property(
+      'grain',
+      'double',
+      'Side of a grain in logical pixels. Smaller looks finer and costs more.',
+      defaultValue: '3',
+    ),
+    Property(
+      'direction',
+      'Offset',
+      'Where the wind blows. The side it comes from crumbles last.',
+      defaultValue: 'Offset(1, -0.55)',
+    ),
+    Property(
+      'distance',
+      'double',
+      'How far grains travel.',
+      defaultValue: '130',
+    ),
+    Property(
+      'turbulence',
+      'double',
+      'How much they scatter on the way.',
+      defaultValue: '1',
+    ),
+    Property(
+      'duration',
+      'Duration',
+      'Time from whole to gone.',
+      defaultValue: 'Duration(milliseconds: 1700)',
+    ),
+    Property(
+      'onGone',
+      'VoidCallback?',
+      'Called when the last grain has faded.',
+    ),
+    Property(
+      'onReturned',
+      'VoidCallback?',
+      'Called when the child is whole again.',
+    ),
+  ],
+  'Murmuration': [
+    Property(
+      'count',
+      'int',
+      'Number of birds. A thousand is fine on a phone.',
+      defaultValue: '900',
+    ),
+    Property(
+      'color',
+      'Color',
+      'Colour of the birds. Those further away are fainter.',
+      defaultValue: 'Color(0xFF231B2B)',
+    ),
+    Property('speed', 'double', 'Speed of flight.', defaultValue: '1'),
+    Property(
+      'birdSize',
+      'double',
+      'Wing length in logical pixels.',
+      defaultValue: '3.6',
+    ),
+    Property(
+      'togetherness',
+      'double',
+      'How tightly the flock keeps together, from 0 to 2.',
+      defaultValue: '1',
+    ),
+    Property('child', 'Widget?', 'What is behind the flock.'),
+  ],
+  'Fireflies': [
+    Property('count', 'int', 'Number of fireflies.', defaultValue: '90'),
+    Property(
+      'color',
+      'Color',
+      'Colour of their light.',
+      defaultValue: 'Color(0xFFE6F26B)',
+    ),
+    Property(
+      'harmony',
+      'double',
+      'How readily they follow each other. Zero keeps them out of step.',
+      defaultValue: '1',
+    ),
+    Property(
+      'period',
+      'Duration',
+      'Typical time between flashes.',
+      defaultValue: 'Duration(milliseconds: 1500)',
+    ),
+    Property(
+      'glow',
+      'double',
+      'Diameter of the light around a firefly.',
+      defaultValue: '46',
+    ),
+    Property(
+      'speed',
+      'double',
+      'Speed of flight and flashing.',
+      defaultValue: '1',
+    ),
+    Property('child', 'Widget?', 'The night behind them.'),
   ],
   'QuizChoices': [
     Property(
@@ -2328,6 +3082,318 @@ const componentProperties = <String, List<Property>>{
       defaultValue: 'Duration(milliseconds: 1600)',
     ),
   ],
+  'CrtScreen': [
+    Property('child', 'Widget', 'The programme.', isRequired: true),
+    Property(
+      'on',
+      'bool',
+      'Whether the set is switched on.',
+      defaultValue: 'true',
+    ),
+    Property(
+      'curve',
+      'double',
+      'Bulge of the glass, from 0 to about 2.',
+      defaultValue: '1',
+    ),
+    Property(
+      'scanLines',
+      'double',
+      'Strength of scan lines and phosphor stripes, from 0 to 1.',
+      defaultValue: '0.55',
+    ),
+    Property(
+      'linePitch',
+      'double',
+      'Distance between scan lines in logical pixels.',
+      defaultValue: '3',
+    ),
+    Property(
+      'fringe',
+      'double',
+      'How far red and blue stray in the corners.',
+      defaultValue: '1',
+    ),
+    Property(
+      'glow',
+      'double',
+      'How much bright parts bleed.',
+      defaultValue: '0.8',
+    ),
+    Property(
+      'live',
+      'bool',
+      'Set to true when child moves. A still child is captured once.',
+      defaultValue: 'false',
+    ),
+  ],
+  'HalftonePicture': [
+    Property(
+      'child',
+      'Widget',
+      'The picture. Expected to fill its box and to hold still.',
+      isRequired: true,
+    ),
+    Property(
+      'printed',
+      'bool',
+      'Whether it is printed or plain.',
+      defaultValue: 'true',
+    ),
+    Property(
+      'dot',
+      'double',
+      'Distance between dots in logical pixels.',
+      defaultValue: '7',
+    ),
+    Property(
+      'paper',
+      'Color',
+      'Colour of the paper.',
+      defaultValue: 'Color(0xFFF7EFDC)',
+    ),
+    Property(
+      'lens',
+      'double',
+      'Radius of the glass. Zero for none.',
+      defaultValue: '62',
+    ),
+    Property(
+      'slip',
+      'double',
+      'How far the plates miss each other.',
+      defaultValue: '0.8',
+    ),
+    Property(
+      'duration',
+      'Duration',
+      'Length of the change between plain and printed.',
+      defaultValue: 'Duration(milliseconds: 1100)',
+    ),
+  ],
+  'Kaleidoscope': [
+    Property(
+      'child',
+      'Widget',
+      'The picture at the end of the tube.',
+      isRequired: true,
+    ),
+    Property(
+      'sides',
+      'int',
+      'Number of mirrored pairs round the middle.',
+      defaultValue: '6',
+    ),
+    Property(
+      'speed',
+      'double',
+      'Turning speed. Zero only answers to the finger.',
+      defaultValue: '1',
+    ),
+    Property(
+      'zoom',
+      'double',
+      'Magnification of the picture.',
+      defaultValue: '1.4',
+    ),
+    Property(
+      'facets',
+      'double',
+      'How visible the mirrors are, from 0 to 1.',
+      defaultValue: '0.6',
+    ),
+    Property(
+      'live',
+      'bool',
+      'Set to true when child moves. A still child is captured once.',
+      defaultValue: 'false',
+    ),
+  ],
+  'GlitchBurst': [
+    Property(
+      'child',
+      'Widget',
+      'The picture. Expected to be opaque.',
+      isRequired: true,
+    ),
+    Property(
+      'trigger',
+      'Object',
+      'A new value sets off a burst.',
+      isRequired: true,
+    ),
+    Property('intensity', 'double', 'Overall strength.', defaultValue: '1'),
+    Property(
+      'split',
+      'double',
+      'How far red and blue separate, in logical pixels.',
+      defaultValue: '10',
+    ),
+    Property(
+      'bands',
+      'int',
+      'Number of bands that can tear.',
+      defaultValue: '14',
+    ),
+    Property(
+      'duration',
+      'Duration',
+      'Length of a burst.',
+      defaultValue: 'Duration(milliseconds: 900)',
+    ),
+    Property(
+      'onSettled',
+      'VoidCallback?',
+      'Called when the picture is whole again.',
+    ),
+  ],
+  'FlowLines': [
+    Property('seed', 'int', 'Chooses the bends.', defaultValue: '3'),
+    Property(
+      'stones',
+      'List<FlowStone>',
+      'What the lines flow around.',
+      defaultValue:
+          '[FlowStone(Offset(0.63, 0.36), 0.21, Color(0xFFD9431E)), FlowStone(Offset(0.27, 0.71), 0.105, Color(0xFFE9A93A))]',
+    ),
+    Property(
+      'spacing',
+      'double',
+      'Distance between lines in logical pixels. Work grows with its square.',
+      defaultValue: '7',
+    ),
+    Property(
+      'turbulence',
+      'double',
+      'How far the current strays from a straight course, from 0 to 1.',
+      defaultValue: '0.6',
+    ),
+    Property(
+      'lineColor',
+      'Color',
+      'Colour of the lines.',
+      defaultValue: 'Color(0xFF1D2B4F)',
+    ),
+    Property(
+      'accentColor',
+      'Color',
+      'Colour of the few lines that stand out.',
+      defaultValue: 'Color(0xFFD9431E)',
+    ),
+    Property(
+      'backgroundColor',
+      'Color',
+      'Paper colour.',
+      defaultValue: 'Color(0xFFF1ECE0)',
+    ),
+    Property(
+      'duration',
+      'Duration',
+      'Time to draw everything.',
+      defaultValue: 'Duration(milliseconds: 2600)',
+    ),
+  ],
+  'LivingContours': [
+    Property('seed', 'int', 'Chooses the land.', defaultValue: '5'),
+    Property(
+      'levels',
+      'int',
+      'Number of contour levels between the lowest and the highest point.',
+      defaultValue: '15',
+    ),
+    Property(
+      'scale',
+      'double',
+      'Typical distance between hills in logical pixels.',
+      defaultValue: '170',
+    ),
+    Property(
+      'speed',
+      'double',
+      'How fast the land changes. Zero holds it still.',
+      defaultValue: '1',
+    ),
+    Property(
+      'lift',
+      'double',
+      'Height of the hill under a finger, where 1 is a full-sized mountain.',
+      defaultValue: '0.55',
+    ),
+    Property(
+      'showSummits',
+      'bool',
+      'Whether to mark summits.',
+      defaultValue: 'true',
+    ),
+    Property(
+      'lineColor',
+      'Color',
+      'Colour of the contour lines.',
+      defaultValue: 'Color(0xFFB4713C)',
+    ),
+    Property(
+      'lowColor',
+      'Color',
+      'Tint of the lowest ground.',
+      defaultValue: 'Color(0xFFCFE3DC)',
+    ),
+    Property(
+      'highColor',
+      'Color',
+      'Tint of the highest ground.',
+      defaultValue: 'Color(0xFFF6E8C6)',
+    ),
+    Property(
+      'labelStyle',
+      'TextStyle',
+      'Style of the summit heights. Its colour defaults to lineColor.',
+      defaultValue: 'TextStyle(fontSize: 10.5)',
+    ),
+  ],
+  'TurningTiles': [
+    Property(
+      'pattern',
+      'TilePattern',
+      'The pattern to turn into.',
+      defaultValue: 'TilePattern.circles',
+    ),
+    Property(
+      'columns',
+      'int',
+      'Tiles across the shorter side.',
+      defaultValue: '5',
+    ),
+    Property(
+      'colors',
+      'List<Color>',
+      'Stripes of a ribbon from its edge to its middle.',
+      defaultValue: '[Color(0xFF17305C), Color(0xFFE5502B), Color(0xFFF6EBD3)]',
+    ),
+    Property(
+      'backgroundColor',
+      'Color',
+      'Colour between the ribbons.',
+      defaultValue: 'Color(0xFFF2B53C)',
+    ),
+    Property(
+      'stagger',
+      'Duration',
+      'Delay for each tile further from the touch.',
+      defaultValue: 'Duration(milliseconds: 110)',
+    ),
+    Property(
+      'turnDuration',
+      'Duration',
+      'Time for one tile to turn.',
+      defaultValue: 'Duration(milliseconds: 620)',
+    ),
+    Property('seed', 'int', 'Chooses the maze.', defaultValue: '2'),
+    Property(
+      'onTap',
+      'VoidCallback?',
+      'Called on a tap. The next change of pattern spreads from there.',
+    ),
+  ],
   'PrizeWheel': [
     Property(
       'slices',
@@ -2789,6 +3855,133 @@ const componentProperties = <String, List<Property>>{
       'String',
       'Accessibility label. The number of books is added to it.',
       defaultValue: '\'Finished books\'',
+    ),
+  ],
+  'DotGlobe': [
+    Property(
+      'routes',
+      'List<GlobeRoute>',
+      'Journeys to show.',
+      defaultValue: '[]',
+    ),
+    Property(
+      'isLand',
+      'bool Function(double latitude, double longitude)?',
+      'Tells land from sea at a latitude and longitude in degrees. The default makes up a planet.',
+    ),
+    Property(
+      'dots',
+      'int',
+      'Number of dots over the whole sphere.',
+      defaultValue: '2600',
+    ),
+    Property(
+      'landColor',
+      'Color',
+      'Colour of dots on land.',
+      defaultValue: 'Color(0xFF2B50E0)',
+    ),
+    Property(
+      'seaColor',
+      'Color',
+      'Colour of dots at sea.',
+      defaultValue: 'Color(0xFFB9C4E4)',
+    ),
+    Property(
+      'routeColor',
+      'Color',
+      'Colour of routes.',
+      defaultValue: 'Color(0xFFE8552D)',
+    ),
+    Property(
+      'idleSpin',
+      'double',
+      'Turning speed when left alone, in radians per second.',
+      defaultValue: '0.22',
+    ),
+    Property(
+      'tilt',
+      'double',
+      'Lean towards the viewer, in radians.',
+      defaultValue: '0.36',
+    ),
+    Property(
+      'semanticLabel',
+      'String',
+      'Accessibility label.',
+      defaultValue: '\'Globe\'',
+    ),
+  ],
+  'KnotRibbon': [
+    Property(
+      'windings',
+      'int',
+      'Times the tube goes round the middle.',
+      defaultValue: '2',
+    ),
+    Property(
+      'loops',
+      'int',
+      'Times it passes through the hole.',
+      defaultValue: '3',
+    ),
+    Property(
+      'thickness',
+      'double',
+      'Radius of the tube, where 1 is the radius of the ring it wraps.',
+      defaultValue: '0.3',
+    ),
+    Property(
+      'colors',
+      'List<Color>',
+      'Colours along the tube, joined end to end.',
+      defaultValue: '[Color(0xFF2B50E0), Color(0xFFEE6A3C), Color(0xFFF3C25B)]',
+    ),
+    Property(
+      'gloss',
+      'double',
+      'Strength of the highlight, from 0 to 1.',
+      defaultValue: '0.8',
+    ),
+    Property(
+      'idleSpin',
+      'double',
+      'Turning speed when left alone, in radians per second.',
+      defaultValue: '0.5',
+    ),
+    Property(
+      'semanticLabel',
+      'String?',
+      'Accessibility label. Without one it is treated as decoration.',
+    ),
+  ],
+  'BlockField': [
+    Property('blocks', 'int', 'Blocks along each side.', defaultValue: '13'),
+    Property(
+      'height',
+      'double',
+      'Height of the swell, in block widths.',
+      defaultValue: '0.9',
+    ),
+    Property('speed', 'double', 'Speed of the swell.', defaultValue: '1'),
+    Property(
+      'topColors',
+      'List<Color>',
+      'Colours of the tops from the lowest block to the highest.',
+      defaultValue:
+          '[Color(0xFF1C3AA9), Color(0xFF3E6BF2), Color(0xFFF6F1E4), Color(0xFFF2643D)]',
+    ),
+    Property(
+      'gap',
+      'double',
+      'Space between blocks, from 0 to 0.5 of their width.',
+      defaultValue: '0.1',
+    ),
+    Property(
+      'zoom',
+      'double',
+      'Magnification. 1 shows the whole field, more lets it run off the edges.',
+      defaultValue: '1',
     ),
   ],
   'CartFlight': [
@@ -4924,6 +6117,97 @@ const componentProperties = <String, List<Property>>{
       'Spring to use. Defaults to MotionSprings.smooth.',
     ),
   ],
+  'LightPainting': [
+    Property(
+      'colors',
+      'List<Color>',
+      'Colours, one after another along a ribbon.',
+      defaultValue:
+          '[Color(0xFFFF5D73), Color(0xFFFFB347), Color(0xFF4FD6C2), Color(0xFF7B8CFF)]',
+    ),
+    Property('width', 'double', 'Width of a slow ribbon.', defaultValue: '15'),
+    Property(
+      'life',
+      'Duration',
+      'Time a point of light takes to fade.',
+      defaultValue: 'Duration(milliseconds: 3600)',
+    ),
+    Property(
+      'sparks',
+      'bool',
+      'Whether sparks fall off the light.',
+      defaultValue: 'true',
+    ),
+    Property('onStroke', 'VoidCallback?', 'Called when a finger is lifted.'),
+    Property('child', 'Widget?', 'Shown underneath.'),
+  ],
+  'ElasticPicture': [
+    Property('child', 'Widget', 'The picture.', isRequired: true),
+    Property(
+      'stiffness',
+      'double',
+      'Pull back towards the flat sheet. Higher is tighter.',
+      defaultValue: '1',
+    ),
+    Property(
+      'wobble',
+      'double',
+      'How long it goes on wobbling, from 0 to 1.',
+      defaultValue: '0.6',
+    ),
+    Property(
+      'shading',
+      'double',
+      'Strength of light and shade on the folds, from 0 to 1.',
+      defaultValue: '0.6',
+    ),
+    Property(
+      'reach',
+      'double',
+      'Size of the pinch as a fraction of the shorter side.',
+      defaultValue: '0.26',
+    ),
+    Property('onReleased', 'VoidCallback?', 'Called when a finger lets go.'),
+  ],
+  'StringHarp': [
+    Property('strings', 'int', 'Number of strings.', defaultValue: '12'),
+    Property(
+      'colors',
+      'List<Color>',
+      'Colours of ringing strings, from the first to the last.',
+      defaultValue:
+          '[Color(0xFFFF6B5E), Color(0xFFFFC35B), Color(0xFF5FD8B4), Color(0xFF6FA8FF)]',
+    ),
+    Property(
+      'restColor',
+      'Color',
+      'Colour of a string at rest.',
+      defaultValue: 'Color(0xFF6D7390)',
+    ),
+    Property(
+      'sustain',
+      'Duration',
+      'How long a string rings.',
+      defaultValue: 'Duration(milliseconds: 1900)',
+    ),
+    Property(
+      'give',
+      'double',
+      'How far a string bends before it slips off the finger.',
+      defaultValue: '26',
+    ),
+    Property(
+      'onPluck',
+      'void Function(int string, double force)?',
+      'Called with the string and the force, from 0 to 1.',
+    ),
+    Property(
+      'semanticLabel',
+      'String',
+      'Accessibility label.',
+      defaultValue: '\'Strings\'',
+    ),
+  ],
   'VoiceOrb': [
     Property('state', 'OrbState', 'Current state.', isRequired: true),
     Property(
@@ -5534,6 +6818,124 @@ const componentProperties = <String, List<Property>>{
       defaultValue: 'true',
     ),
   ],
+  'IrisShutter': [
+    Property(
+      'child',
+      'Widget',
+      'The scene. A new key starts a change.',
+      isRequired: true,
+    ),
+    Property(
+      'focus',
+      'Alignment',
+      'The point the blades close on.',
+      defaultValue: 'Alignment.center',
+    ),
+    Property('blades', 'int', 'Number of blades.', defaultValue: '8'),
+    Property(
+      'color',
+      'Color',
+      'Colour of the blades.',
+      defaultValue: 'Color(0xFF23262E)',
+    ),
+    Property(
+      'edgeColor',
+      'Color',
+      'Colour of the light along their edges.',
+      defaultValue: 'Color(0xFFE9B872)',
+    ),
+    Property(
+      'twist',
+      'double',
+      'How far they turn while closing, in radians.',
+      defaultValue: '1.1',
+    ),
+    Property(
+      'duration',
+      'Duration',
+      'Length of closing and opening together.',
+      defaultValue: 'Duration(milliseconds: 1500)',
+    ),
+    Property(
+      'onSettled',
+      'VoidCallback?',
+      'Called when the new scene is fully open.',
+    ),
+  ],
+  'TileTurn': [
+    Property(
+      'child',
+      'Widget',
+      'The scene. A new key starts a change.',
+      isRequired: true,
+    ),
+    Property(
+      'origin',
+      'Alignment',
+      'Where the wave starts.',
+      defaultValue: 'Alignment.topLeft',
+    ),
+    Property(
+      'tile',
+      'double',
+      'Size of a tile in logical pixels. Adjusted a little to fit evenly.',
+      defaultValue: '60',
+    ),
+    Property(
+      'spread',
+      'double',
+      'Share of the time between the first tile and the last, from 0 to 0.9.',
+      defaultValue: '0.6',
+    ),
+    Property(
+      'backColor',
+      'Color',
+      'What is seen between turning tiles.',
+      defaultValue: 'Color(0xFF101418)',
+    ),
+    Property(
+      'duration',
+      'Duration',
+      'Length of the change.',
+      defaultValue: 'Duration(milliseconds: 1500)',
+    ),
+    Property(
+      'onSettled',
+      'VoidCallback?',
+      'Called when the last tile lies flat.',
+    ),
+  ],
+  'BurnThrough': [
+    Property(
+      'child',
+      'Widget',
+      'The scene. A new key starts a change.',
+      isRequired: true,
+    ),
+    Property(
+      'origin',
+      'Alignment',
+      'Where the fire starts.',
+      defaultValue: 'Alignment.center',
+    ),
+    Property(
+      'emberColor',
+      'Color',
+      'Colour of the glowing edge.',
+      defaultValue: 'Color(0xFFFF7A2B)',
+    ),
+    Property(
+      'duration',
+      'Duration',
+      'Time until everything is gone.',
+      defaultValue: 'Duration(milliseconds: 2600)',
+    ),
+    Property(
+      'onSettled',
+      'VoidCallback?',
+      'Called when the old scene is gone.',
+    ),
+  ],
   'MorphingBottomBar': [
     Property(
       'items',
@@ -6102,6 +7504,115 @@ const componentProperties = <String, List<Property>>{
       'String',
       'Accessibility label.',
       defaultValue: '\'Heart rate\'',
+    ),
+  ],
+  'NorthernLights': [
+    Property(
+      'intensity',
+      'double',
+      'Brightness of the lights, from 0 to about 1.5.',
+      defaultValue: '1',
+    ),
+    Property(
+      'activity',
+      'double',
+      'How restless they are. Zero holds them still.',
+      defaultValue: '1',
+    ),
+    Property(
+      'horizon',
+      'double',
+      'Where water begins, as a fraction of the height. 1 is all sky.',
+      defaultValue: '0.74',
+    ),
+    Property(
+      'lowColor',
+      'Color',
+      'Colour along the hem of a curtain.',
+      defaultValue: 'Color(0xFF4BE3A0)',
+    ),
+    Property(
+      'highColor',
+      'Color',
+      'Colour towards its top.',
+      defaultValue: 'Color(0xFF7A5BD6)',
+    ),
+    Property(
+      'skyColors',
+      'List<Color>',
+      'Night sky from the top to the horizon. Two colours.',
+      defaultValue: '[Color(0xFF060B1F), Color(0xFF123447)]',
+    ),
+    Property('child', 'Widget?', 'Content over the sky.'),
+  ],
+  'SilkGradient': [
+    Property('columns', 'int', 'Colours per row.', defaultValue: '3'),
+    Property(
+      'colors',
+      'List<Color>',
+      'Colours row by row. The length must be a multiple of columns, with at least two rows.',
+      defaultValue:
+          '[Color(0xFF20314F), Color(0xFF3E5C76), Color(0xFFF2A65A), Color(0xFF7A2E4D), Color(0xFFE4572E), Color(0xFFF7D08A), Color(0xFF2A1A3E), Color(0xFF9C2F4F), Color(0xFFF08A4B)]',
+    ),
+    Property(
+      'drift',
+      'double',
+      'How far knots wander, from 0 to 1.',
+      defaultValue: '0.6',
+    ),
+    Property('speed', 'double', 'Speed of the movement.', defaultValue: '1'),
+    Property(
+      'sheen',
+      'double',
+      'Strength of the light on the folds, from 0 to 1.',
+      defaultValue: '0.5',
+    ),
+    Property(
+      'dyeDuration',
+      'Duration',
+      'Time to take on new colors.',
+      defaultValue: 'Duration(milliseconds: 1400)',
+    ),
+    Property('child', 'Widget?', 'Content over the gradient.'),
+  ],
+  'LightShafts': [
+    Property('child', 'Widget', 'What the light falls on.', isRequired: true),
+    Property(
+      'source',
+      'Alignment',
+      'Where the light comes from. May lie outside the box.',
+      defaultValue: 'Alignment(-0.7, -1.35)',
+    ),
+    Property(
+      'color',
+      'Color',
+      'Colour of the light.',
+      defaultValue: 'Color(0xFFFFE2A3)',
+    ),
+    Property(
+      'intensity',
+      'double',
+      'Brightness, from 0 to about 1.5.',
+      defaultValue: '0.9',
+    ),
+    Property(
+      'beams',
+      'double',
+      'How finely the light is divided.',
+      defaultValue: '5',
+    ),
+    Property(
+      'length',
+      'double',
+      'Reach of the light as a multiple of the shorter side.',
+      defaultValue: '1.15',
+    ),
+    Property('dust', 'int', 'Number of specks in the air.', defaultValue: '70'),
+    Property(
+      'speed',
+      'double',
+      'Speed at which gaps and dust move.',
+      defaultValue: '1',
     ),
   ],
   'SkeletonShimmer': [
@@ -7123,5 +8634,825 @@ const componentProperties = <String, List<Property>>{
       'VoidCallback?',
       'Called when everything has settled.',
     ),
+  ],
+};
+
+/// Every file needed to copy a component out, its own first.
+const componentFiles = <String, List<String>>{
+  'NoticeStack': [
+    'lib/src/feedback/notice_stack.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'ConnectionStrip': [
+    'lib/src/feedback/connection_strip.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'PlaneSend': ['lib/src/feedback/plane_send.dart', 'lib/src/core/motion.dart'],
+  'ThermostatDial': [
+    'lib/src/home/thermostat_dial.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'PullLamp': ['lib/src/home/pull_lamp.dart', 'lib/src/core/motion.dart'],
+  'WindowBlinds': [
+    'lib/src/home/window_blinds.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'WaterRipple': [
+    'lib/src/fluid/water_ripple.dart',
+    'lib/src/core/clock.dart',
+    'lib/src/core/motion.dart',
+    'lib/src/core/shading.dart',
+    'shaders/water_ripple.frag',
+  ],
+  'InkWater': [
+    'lib/src/fluid/ink_water.dart',
+    'lib/src/core/clock.dart',
+    'lib/src/core/motion.dart',
+    'lib/src/core/shading.dart',
+    'shaders/ink_water.frag',
+  ],
+  'LiquidMetal': [
+    'lib/src/fluid/liquid_metal.dart',
+    'lib/src/core/clock.dart',
+    'lib/src/core/motion.dart',
+    'lib/src/core/shading.dart',
+    'shaders/liquid_metal.frag',
+  ],
+  'AvatarReveal': [
+    'lib/src/profile/avatar_reveal.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'ExpandableAvatar': [
+    'lib/src/profile/expandable_avatar.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'CollapsingProfileHeader': [
+    'lib/src/profile/collapsing_profile_header.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'FollowButton': [
+    'lib/src/profile/follow_button.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'RollingCounter': [
+    'lib/src/profile/rolling_counter.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'AchievementBadge': [
+    'lib/src/profile/achievement_badge.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'ProgressRing': [
+    'lib/src/profile/progress_ring.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'InlineEditMorph': [
+    'lib/src/profile/inline_edit_morph.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'PresenceDot': [
+    'lib/src/profile/presence_dot.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'ReadMoreText': [
+    'lib/src/profile/read_more_text.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'SwipeDeck': ['lib/src/profile/swipe_deck.dart', 'lib/src/core/motion.dart'],
+  'TransferFlow': [
+    'lib/src/finance/transfer_flow.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'WalletStack': [
+    'lib/src/finance/wallet_stack.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'ScanFrame': ['lib/src/finance/scan_frame.dart', 'lib/src/core/motion.dart'],
+  'CoinJar': ['lib/src/finance/coin_jar.dart', 'lib/src/core/motion.dart'],
+  'BudgetSplit': [
+    'lib/src/finance/budget_split.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'ReplyThread': [
+    'lib/src/community/reply_thread.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'MemberCircle': [
+    'lib/src/community/member_circle.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'StarRating': [
+    'lib/src/community/star_rating.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'PollBars': ['lib/src/community/poll_bars.dart', 'lib/src/core/motion.dart'],
+  'Daybreak': [
+    'lib/src/compositions/daybreak.dart',
+    'lib/src/backdrops/light_shafts.dart',
+    'lib/src/core/clock.dart',
+    'lib/src/core/motion.dart',
+    'lib/src/core/noise.dart',
+    'lib/src/core/particles.dart',
+    'lib/src/core/shading.dart',
+    'shaders/light_shafts.frag',
+  ],
+  'Genesis': [
+    'lib/src/compositions/genesis.dart',
+    'lib/src/core/clock.dart',
+    'lib/src/core/motion.dart',
+    'lib/src/core/noise.dart',
+    'lib/src/core/particles.dart',
+    'lib/src/core/space.dart',
+  ],
+  'TitleSequence': [
+    'lib/src/compositions/title_sequence.dart',
+    'lib/src/core/clock.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'PlanetDance': [
+    'lib/src/compositions/planet_dance.dart',
+    'lib/src/core/clock.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'DeepField': [
+    'lib/src/compositions/deep_field.dart',
+    'lib/src/core/clock.dart',
+    'lib/src/core/motion.dart',
+    'lib/src/core/shading.dart',
+    'shaders/deep_field_planet.frag',
+    'shaders/deep_field_sky.frag',
+  ],
+  'TideChange': [
+    'lib/src/compositions/tide_change.dart',
+    'lib/src/core/changeover.dart',
+    'lib/src/core/motion.dart',
+    'lib/src/core/shading.dart',
+    'shaders/tide_change.frag',
+  ],
+  'WeatherScene': [
+    'lib/src/weather/weather_scene.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'SunArc': ['lib/src/weather/sun_arc.dart', 'lib/src/core/motion.dart'],
+  'WindField': ['lib/src/weather/wind_field.dart', 'lib/src/core/motion.dart'],
+  'SpectrumBars': [
+    'lib/src/media/spectrum_bars.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'WaveformScrubber': [
+    'lib/src/media/waveform_scrubber.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'VinylPlayer': [
+    'lib/src/media/vinyl_player.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'LyricLine': ['lib/src/media/lyric_line.dart', 'lib/src/core/motion.dart'],
+  'BorderBeam': [
+    'lib/src/light/border_beam.dart',
+    'lib/src/core/clock.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'PlasmaGlobe': [
+    'lib/src/light/plasma_globe.dart',
+    'lib/src/core/clock.dart',
+    'lib/src/core/motion.dart',
+    'lib/src/core/noise.dart',
+  ],
+  'HoloFoil': [
+    'lib/src/light/holo_foil.dart',
+    'lib/src/core/clock.dart',
+    'lib/src/core/motion.dart',
+    'lib/src/core/shading.dart',
+    'shaders/holo_foil.frag',
+  ],
+  'WeightWave': [
+    'lib/src/kinetic/weight_wave.dart',
+    'lib/src/core/clock.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'SlicedText': [
+    'lib/src/kinetic/sliced_text.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'TextRing': [
+    'lib/src/kinetic/text_ring.dart',
+    'lib/src/core/clock.dart',
+    'lib/src/core/motion.dart',
+    'lib/src/core/space.dart',
+  ],
+  'MorphChart': ['lib/src/charts/morph_chart.dart', 'lib/src/core/motion.dart'],
+  'TrendChart': ['lib/src/charts/trend_chart.dart', 'lib/src/core/motion.dart'],
+  'DonutChart': ['lib/src/charts/donut_chart.dart', 'lib/src/core/motion.dart'],
+  'RadarMorph': ['lib/src/charts/radar_morph.dart', 'lib/src/core/motion.dart'],
+  'HeatGrid': ['lib/src/charts/heat_grid.dart', 'lib/src/core/motion.dart'],
+  'ParticleFigure': [
+    'lib/src/particles/particle_figure.dart',
+    'lib/src/core/clock.dart',
+    'lib/src/core/motion.dart',
+    'lib/src/core/noise.dart',
+    'lib/src/core/particles.dart',
+  ],
+  'Disintegrate': [
+    'lib/src/particles/disintegrate.dart',
+    'lib/src/core/motion.dart',
+    'lib/src/core/noise.dart',
+    'lib/src/core/shading.dart',
+  ],
+  'Murmuration': [
+    'lib/src/particles/murmuration.dart',
+    'lib/src/core/clock.dart',
+    'lib/src/core/motion.dart',
+    'lib/src/core/space.dart',
+  ],
+  'Fireflies': [
+    'lib/src/particles/fireflies.dart',
+    'lib/src/core/clock.dart',
+    'lib/src/core/motion.dart',
+    'lib/src/core/noise.dart',
+    'lib/src/core/particles.dart',
+  ],
+  'QuizChoices': [
+    'lib/src/learning/quiz_choice.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'WordBank': ['lib/src/learning/word_bank.dart', 'lib/src/core/motion.dart'],
+  'StrokeGuide': [
+    'lib/src/learning/stroke_guide.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'LessonPath': [
+    'lib/src/learning/lesson_path.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'SpringPressable': [
+    'lib/src/microinteractions/spring_pressable.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'LineMorphIcon': [
+    'lib/src/microinteractions/line_morph_icon.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'LikeButton': [
+    'lib/src/microinteractions/like_button.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'BookmarkButton': [
+    'lib/src/microinteractions/bookmark_button.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'CopyButton': [
+    'lib/src/microinteractions/copy_button.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'CountBadge': [
+    'lib/src/microinteractions/count_badge.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'ExpandingSearch': [
+    'lib/src/microinteractions/expanding_search.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'StatusButton': [
+    'lib/src/microinteractions/status_button.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'SwipeActionTile': [
+    'lib/src/microinteractions/swipe_action_tile.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'HoldToConfirm': [
+    'lib/src/microinteractions/hold_to_confirm.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'CrtScreen': [
+    'lib/src/digital/crt_screen.dart',
+    'lib/src/core/clock.dart',
+    'lib/src/core/motion.dart',
+    'lib/src/core/shading.dart',
+    'shaders/crt_screen.frag',
+  ],
+  'HalftonePicture': [
+    'lib/src/digital/halftone_picture.dart',
+    'lib/src/core/clock.dart',
+    'lib/src/core/motion.dart',
+    'lib/src/core/shading.dart',
+    'shaders/halftone_picture.frag',
+  ],
+  'Kaleidoscope': [
+    'lib/src/digital/kaleidoscope.dart',
+    'lib/src/core/clock.dart',
+    'lib/src/core/motion.dart',
+    'lib/src/core/shading.dart',
+    'shaders/kaleidoscope.frag',
+  ],
+  'GlitchBurst': [
+    'lib/src/digital/glitch_burst.dart',
+    'lib/src/core/motion.dart',
+    'lib/src/core/shading.dart',
+  ],
+  'FlowLines': [
+    'lib/src/generative/flow_lines.dart',
+    'lib/src/core/motion.dart',
+    'lib/src/core/noise.dart',
+  ],
+  'LivingContours': [
+    'lib/src/generative/living_contours.dart',
+    'lib/src/core/clock.dart',
+    'lib/src/core/motion.dart',
+    'lib/src/core/noise.dart',
+  ],
+  'TurningTiles': [
+    'lib/src/generative/turning_tiles.dart',
+    'lib/src/core/clock.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'PrizeWheel': ['lib/src/gaming/prize_wheel.dart', 'lib/src/core/motion.dart'],
+  'TreasureChest': [
+    'lib/src/gaming/treasure_chest.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'LevelBar': ['lib/src/gaming/level_bar.dart', 'lib/src/core/motion.dart'],
+  'Leaderboard': [
+    'lib/src/gaming/leaderboard.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'FormatBar': ['lib/src/writing/format_bar.dart', 'lib/src/core/motion.dart'],
+  'SaveIndicator': [
+    'lib/src/writing/save_indicator.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'CorrectableText': [
+    'lib/src/writing/correctable_text.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'CharacterBudget': [
+    'lib/src/writing/character_budget.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'FocusParagraphs': [
+    'lib/src/writing/focus_paragraphs.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'StampCard': [
+    'lib/src/achievements/stamp_card.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'BookTower': [
+    'lib/src/achievements/book_tower.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'DotGlobe': [
+    'lib/src/dimension/dot_globe.dart',
+    'lib/src/core/clock.dart',
+    'lib/src/core/motion.dart',
+    'lib/src/core/noise.dart',
+    'lib/src/core/particles.dart',
+    'lib/src/core/space.dart',
+  ],
+  'KnotRibbon': [
+    'lib/src/dimension/knot_ribbon.dart',
+    'lib/src/core/clock.dart',
+    'lib/src/core/motion.dart',
+    'lib/src/core/space.dart',
+  ],
+  'BlockField': [
+    'lib/src/dimension/block_field.dart',
+    'lib/src/core/clock.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'CartFlight': [
+    'lib/src/commerce/cart_flight.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'PriceDrop': ['lib/src/commerce/price_drop.dart', 'lib/src/core/motion.dart'],
+  'CouponTear': [
+    'lib/src/commerce/coupon_tear.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'ParcelTracker': [
+    'lib/src/commerce/parcel_tracker.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'ColorwayPicker': [
+    'lib/src/commerce/colorway_picker.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'PressReveal': [
+    'lib/src/publishing/press_reveal.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'UnlockText': [
+    'lib/src/publishing/unlock_text.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'ReceiptPrint': [
+    'lib/src/publishing/receipt_print.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'MembershipCard': [
+    'lib/src/publishing/membership_card.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'PageCurl': ['lib/src/reading/page_curl.dart', 'lib/src/core/motion.dart'],
+  'BookOpen': ['lib/src/reading/book_open.dart', 'lib/src/core/motion.dart'],
+  'HighlightText': [
+    'lib/src/reading/highlight_text.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'ReadAlongText': [
+    'lib/src/reading/read_along_text.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'ReflowText': [
+    'lib/src/reading/reflow_text.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'ChapterScrubber': [
+    'lib/src/reading/chapter_scrubber.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'InkReveal': ['lib/src/paper/ink_reveal.dart', 'lib/src/core/motion.dart'],
+  'WaxSeal': ['lib/src/paper/wax_seal.dart', 'lib/src/core/motion.dart'],
+  'LetterUnfold': [
+    'lib/src/paper/letter_unfold.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'Flourish': ['lib/src/paper/flourish.dart', 'lib/src/core/motion.dart'],
+  'StaggeredEntrance': [
+    'lib/src/authentication/staggered_entrance.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'AuthModeMorph': [
+    'lib/src/authentication/auth_mode_morph.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'TraceField': [
+    'lib/src/authentication/trace_field.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'PasswordRevealField': [
+    'lib/src/authentication/password_reveal_field.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'ValidationFeedback': [
+    'lib/src/authentication/validation_feedback.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'PasswordStrengthMeter': [
+    'lib/src/authentication/password_strength_meter.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'OtpInput': [
+    'lib/src/authentication/otp_input.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'VerificationIndicator': [
+    'lib/src/authentication/verification_indicator.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'SocialLoginRow': [
+    'lib/src/authentication/social_login_row.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'EnvelopeSend': [
+    'lib/src/authentication/envelope_send.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'OnboardingPager': [
+    'lib/src/authentication/onboarding_pager.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'AuroraBackground': [
+    'lib/src/authentication/aurora_background.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'FingerprintScan': [
+    'lib/src/security/fingerprint_scan.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'FaceScanRing': [
+    'lib/src/security/face_scan_ring.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'PadlockMorph': [
+    'lib/src/security/padlock_morph.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'SpoilerVeil': [
+    'lib/src/security/spoiler_veil.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'FlipCard': ['lib/src/advanced/flip_card.dart', 'lib/src/core/motion.dart'],
+  'TiltParallaxCard': [
+    'lib/src/advanced/tilt_parallax_card.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'ParticleField': [
+    'lib/src/advanced/particle_field.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'ConfettiBurst': [
+    'lib/src/advanced/confetti_burst.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'ShapeMorph': [
+    'lib/src/advanced/shape_morph.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'MagneticButton': [
+    'lib/src/advanced/magnetic_button.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'TextReveal': [
+    'lib/src/advanced/text_reveal.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'LiquidSwipe': [
+    'lib/src/advanced/liquid_swipe.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'GlassPanel': [
+    'lib/src/advanced/glass_panel.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'DotField': ['lib/src/advanced/dot_field.dart', 'lib/src/core/motion.dart'],
+  'StackedScrollCards': [
+    'lib/src/advanced/stacked_scroll_cards.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'RevealOnScroll': [
+    'lib/src/advanced/reveal_on_scroll.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'SpringTrail': [
+    'lib/src/advanced/spring_trail.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'TopicBubbles': [
+    'lib/src/discovery/topic_bubbles.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'FilterGrid': [
+    'lib/src/discovery/filter_grid.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'LightPainting': [
+    'lib/src/touch/light_painting.dart',
+    'lib/src/core/clock.dart',
+    'lib/src/core/motion.dart',
+    'lib/src/core/particles.dart',
+  ],
+  'ElasticPicture': [
+    'lib/src/touch/elastic_picture.dart',
+    'lib/src/core/clock.dart',
+    'lib/src/core/motion.dart',
+    'lib/src/core/shading.dart',
+  ],
+  'StringHarp': [
+    'lib/src/touch/string_harp.dart',
+    'lib/src/core/clock.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'VoiceOrb': ['lib/src/assistant/voice_orb.dart', 'lib/src/core/motion.dart'],
+  'StreamingText': [
+    'lib/src/assistant/streaming_text.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'AgentSteps': [
+    'lib/src/assistant/agent_steps.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'TypingBubble': [
+    'lib/src/messaging/typing_bubble.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'VoiceRecorder': [
+    'lib/src/messaging/voice_recorder.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'ReactionPicker': [
+    'lib/src/messaging/reaction_picker.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'DeliveryTicks': [
+    'lib/src/messaging/delivery_ticks.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'StoryPlayer': [
+    'lib/src/messaging/story_player.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'RouteTrace': ['lib/src/travel/route_trace.dart', 'lib/src/core/motion.dart'],
+  'MapPin': ['lib/src/travel/map_pin.dart', 'lib/src/core/motion.dart'],
+  'MarkerCluster': [
+    'lib/src/travel/marker_cluster.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'SplitFlap': ['lib/src/travel/split_flap.dart', 'lib/src/core/motion.dart'],
+  'CompassDial': [
+    'lib/src/travel/compass_dial.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'IrisShutter': [
+    'lib/src/scenes/iris_shutter.dart',
+    'lib/src/core/changeover.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'TileTurn': [
+    'lib/src/scenes/tile_turn.dart',
+    'lib/src/core/changeover.dart',
+    'lib/src/core/motion.dart',
+    'lib/src/core/shading.dart',
+  ],
+  'BurnThrough': [
+    'lib/src/scenes/burn_through.dart',
+    'lib/src/core/changeover.dart',
+    'lib/src/core/motion.dart',
+    'lib/src/core/shading.dart',
+    'shaders/burn_through.frag',
+  ],
+  'MorphingBottomBar': [
+    'lib/src/navigation/morphing_bottom_bar.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'LiquidNavBar': [
+    'lib/src/navigation/liquid_nav_bar.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'FloatingDock': [
+    'lib/src/navigation/floating_dock.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'RadialMenu': [
+    'lib/src/navigation/radial_menu.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'PerspectiveDrawer': [
+    'lib/src/navigation/perspective_drawer.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'ElasticTabBar': [
+    'lib/src/navigation/elastic_tab_bar.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'SharedAxisRoute': [
+    'lib/src/navigation/shared_axis_route.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'CircularRevealRoute': [
+    'lib/src/navigation/circular_reveal_route.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'ContainerMorph': [
+    'lib/src/navigation/container_morph.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'ArcHero': ['lib/src/navigation/arc_hero.dart', 'lib/src/core/motion.dart'],
+  'DragDismissRoute': [
+    'lib/src/navigation/drag_dismiss_route.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'EffectPageView': [
+    'lib/src/navigation/page_effects.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'BreathingBloom': [
+    'lib/src/wellness/breathing_bloom.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'WaterFill': ['lib/src/wellness/water_fill.dart', 'lib/src/core/motion.dart'],
+  'PulseTrace': [
+    'lib/src/wellness/pulse_trace.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'NorthernLights': [
+    'lib/src/backdrops/northern_lights.dart',
+    'lib/src/core/clock.dart',
+    'lib/src/core/motion.dart',
+    'lib/src/core/shading.dart',
+    'shaders/northern_lights.frag',
+  ],
+  'SilkGradient': [
+    'lib/src/backdrops/silk_gradient.dart',
+    'lib/src/core/clock.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'LightShafts': [
+    'lib/src/backdrops/light_shafts.dart',
+    'lib/src/core/clock.dart',
+    'lib/src/core/motion.dart',
+    'lib/src/core/noise.dart',
+    'lib/src/core/particles.dart',
+    'lib/src/core/shading.dart',
+    'shaders/light_shafts.frag',
+  ],
+  'SkeletonShimmer': [
+    'lib/src/loading/skeleton_shimmer.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'WaveProgress': [
+    'lib/src/loading/wave_progress.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'LiquidRefresh': [
+    'lib/src/loading/liquid_refresh.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'GooeyLoader': [
+    'lib/src/loading/gooey_loader.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'FlowProgressBar': [
+    'lib/src/loading/flow_progress_bar.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'FoldingCalendar': [
+    'lib/src/productivity/folding_calendar.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'SpringReorder': [
+    'lib/src/productivity/spring_reorder.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'FocusDial': [
+    'lib/src/productivity/focus_dial.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'StreakFlame': [
+    'lib/src/productivity/streak_flame.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'RibbonBookmark': [
+    'lib/src/collections/ribbon_bookmark.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'CoverFan': [
+    'lib/src/collections/cover_fan.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'FolderDrop': [
+    'lib/src/collections/folder_drop.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'BookShelf': [
+    'lib/src/collections/book_shelf.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'StretchToggle': [
+    'lib/src/settings/stretch_toggle.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'DayNightToggle': [
+    'lib/src/settings/day_night_toggle.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'InkCheckbox': [
+    'lib/src/settings/ink_checkbox.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'TravelRadioGroup': [
+    'lib/src/settings/travel_radio_group.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'ExpandableTile': [
+    'lib/src/settings/expandable_tile.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'UnfoldDropdown': [
+    'lib/src/settings/unfold_dropdown.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'BalloonSlider': [
+    'lib/src/settings/balloon_slider.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'NotificationBell': [
+    'lib/src/settings/notification_bell.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'showSpringDialog': [
+    'lib/src/settings/spring_dialog.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'showElasticSheet': [
+    'lib/src/settings/elastic_sheet.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'ToastStack': [
+    'lib/src/settings/toast_stack.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'EmptyState': [
+    'lib/src/settings/empty_state.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'ConnectionErrorState': [
+    'lib/src/settings/connection_error_state.dart',
+    'lib/src/core/motion.dart',
+  ],
+  'SuccessTakeover': [
+    'lib/src/settings/success_takeover.dart',
+    'lib/src/core/motion.dart',
   ],
 };

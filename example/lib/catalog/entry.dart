@@ -183,6 +183,72 @@ enum MotionCategory {
     'Letters, seals, ink and ornament',
     Color(0xFF7A2E2E),
     Color(0xFFEFE6D6),
+  ),
+  generative(
+    'Generative art',
+    'Patterns grown from rules',
+    Color(0xFFD9431E),
+    Color(0xFFEFEBE1),
+  ),
+  fluid(
+    'Fluid and ripples',
+    'Water, ink and liquid metal',
+    Color(0xFF5FD0C5),
+    Color(0xFF0A2229),
+  ),
+  particles(
+    'Particles',
+    'Swarms, dust and points that take shape',
+    Color(0xFFFFB454),
+    Color(0xFF14151F),
+  ),
+  backdrops(
+    'Cinematic backdrops',
+    'Skies, light and colour to set behind a screen',
+    Color(0xFF8FE3B0),
+    Color(0xFF0B1620),
+  ),
+  dimension(
+    'Depth and 3D',
+    'Solids, globes and blocks with real perspective',
+    Color(0xFF2B50E0),
+    Color(0xFFE4E8F2),
+  ),
+  kinetic(
+    'Kinetic type',
+    'Words that move as shapes',
+    Color(0xFFC8202F),
+    Color(0xFFF3EFE6),
+  ),
+  light(
+    'Light and energy',
+    'Beams, sparks and foil',
+    Color(0xFFFF9D5C),
+    Color(0xFF110F16),
+  ),
+  touch(
+    'Touch art',
+    'Pictures that answer to fingers',
+    Color(0xFF4FC3D9),
+    Color(0xFF101722),
+  ),
+  scenes(
+    'Scene changes',
+    'Ways from one screen to the next',
+    Color(0xFFB4532A),
+    Color(0xFFEDE6DC),
+  ),
+  digital(
+    'Screen and optics',
+    'Tubes, print dots, mirrors and glitches',
+    Color(0xFF9BE38C),
+    Color(0xFF0E1411),
+  ),
+  compositions(
+    'Compositions',
+    'Complete pieces with a beginning and an end',
+    Color(0xFFF2C14E),
+    Color(0xFF0F1016),
   );
 
   const MotionCategory(this.label, this.blurb, this.accent, this.stage);
@@ -197,10 +263,10 @@ enum MotionCategory {
   final Color stage;
 
   /// Categories about light and glow are staged in the dark in both themes.
-  bool get alwaysDark => switch (this) {
-    advanced || media || gaming || assistant => true,
-    _ => false,
-  };
+  bool get alwaysDark => stage.computeLuminance() < 0.2;
+
+  /// Whether this belongs to the motion graphics half of the library.
+  bool get isArt => index >= generative.index;
 
   Color backdrop(Brightness brightness) =>
       brightness == Brightness.light || alwaysDark
@@ -412,6 +478,10 @@ class MotionEntry {
   final List<String> keywords;
 
   String get sourcePath => 'lib/src/${category.name}/$file.dart';
+
+  /// Whether the piece can fill the whole screen.
+  bool get immersive => category.isArt && fullBleed;
+
   String get gifPath => 'docs/assets/animations/${category.name}/$id.gif';
 
   String fullCode(KnobValues k) => [

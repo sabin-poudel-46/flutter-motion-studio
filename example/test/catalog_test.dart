@@ -39,7 +39,7 @@ Future<int> fingerprint(WidgetTester tester, GlobalKey key) async {
 }
 
 void main() {
-  setUpAll(loadFonts);
+  setUpAll(prepare);
 
   /// Mounts [entry], runs [body], unmounts it and lets pending work finish.
   Future<void> stage(
@@ -100,7 +100,7 @@ void main() {
     final timeline = RegExp(
       r'AnimationController[ (.]|createTicker|extends \w*Route\b|'
       r'extends PageRouteBuilder|RawDialogRoute|PageController|ScrollController|'
-      r'ScrollPosition|SliverPersistentHeaderDelegate|TabController|Hero\(',
+      r'ScrollPosition|SliverPersistentHeaderDelegate|with SceneClock|TabController|Hero\(',
     );
     for (final e in catalog) {
       final source = File('../${e.sourcePath}').readAsStringSync();
@@ -121,7 +121,9 @@ void main() {
         expect(
           i.startsWith('dart:') ||
               i.startsWith('package:flutter/') ||
-              i == '../core/motion.dart',
+              i.startsWith('../core/') ||
+              // Compositions are made of other components.
+              e.category == MotionCategory.compositions,
           isTrue,
           reason: '${e.sourcePath} imports $i',
         );

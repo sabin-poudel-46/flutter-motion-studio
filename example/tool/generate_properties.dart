@@ -42,6 +42,15 @@ void main() {
     }
     out.writeln('  ],');
   }
+  out.writeln('};\n');
+  out.writeln(
+    '/// Every file needed to copy a component out, its own first.\n'
+    'const componentFiles = <String, List<String>>{',
+  );
+  for (final match in entries) {
+    final files = _files(match[2]!);
+    out.writeln("  '${match[1]}': [${files.map((f) => "'$f'").join(', ')}],");
+  }
   if (_undocumented.isNotEmpty) {
     stderr.writeln('Undocumented: ${_undocumented.join(', ')}');
     exit(1);
@@ -51,6 +60,43 @@ void main() {
     ..writeAsStringSync(out.toString());
   Process.runSync('dart', ['format', target.path]);
   stdout.writeln('${entries.length} components written to ${target.path}');
+}
+
+/// Follows imports and shader names from a component's source.
+List<String> _files(String name) {
+  final start = Directory('../lib/src')
+      .listSync(recursive: true)
+      .whereType<File>()
+      .firstWhere((f) => f.path.endsWith('/$name.dart'));
+  final found = <String>{};
+  void visit(File file) {
+    final path = file.path.replaceFirst('../', '');
+    if (!found.add(path)) return;
+    final source = file.readAsStringSync();
+    for (final m in RegExp(
+      "import '(\\.\\.?/[^']+|\\w+\\.dart)'",
+    ).allMatches(source)) {
+      visit(File.fromUri(file.absolute.uri.resolve(m[1]!)).relative);
+    }
+    if (path.contains('/core/')) return;
+    for (final m in RegExp("'(\\w+)'").allMatches(source)) {
+      final shader = 'shaders/${m[1]}.frag';
+      if (File('../$shader').existsSync()) found.add(shader);
+    }
+  }
+
+  visit(start);
+  final own = found.first;
+  final rest = found.skip(1).toList()..sort();
+  return [own, ...rest];
+}
+
+extension on File {
+  /// The same file, addressed from this folder.
+  File get relative {
+    final root = Directory('..').absolute.uri.resolve('.').normalizePath();
+    return File('../${uri.normalizePath().path.substring(root.path.length)}');
+  }
 }
 
 final _undocumented = <String>[];

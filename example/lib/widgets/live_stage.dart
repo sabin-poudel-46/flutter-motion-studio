@@ -116,6 +116,7 @@ class LiveStage extends StatefulWidget {
     required this.controller,
     this.radius = 28,
     this.autoplay = true,
+    this.size,
   });
 
   final MotionEntry entry;
@@ -123,6 +124,9 @@ class LiveStage extends StatefulWidget {
   final LiveStageController controller;
   final double radius;
   final bool autoplay;
+
+  /// Canvas size, when the stage is not the usual one.
+  final Size? size;
 
   @override
   State<LiveStage> createState() => _LiveStageState();
@@ -247,6 +251,7 @@ class _LiveStageState extends State<LiveStage> with TickerProviderStateMixin {
           touch: _script?.touch ?? _noTouch,
           canvasKey: _canvas,
           radius: widget.radius,
+          size: widget.size,
         ),
       ),
     );

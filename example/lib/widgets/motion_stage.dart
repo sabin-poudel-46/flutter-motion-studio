@@ -19,6 +19,7 @@ class MotionStage extends StatefulWidget {
     this.touch,
     this.canvasKey,
     this.radius = 28,
+    this.size,
   });
 
   final MotionEntry entry;
@@ -30,6 +31,9 @@ class MotionStage extends StatefulWidget {
   /// Identifies the design canvas for [MotionScript.stage].
   final GlobalKey? canvasKey;
   final double radius;
+
+  /// Canvas to design for instead of [stageSize]. Shown without scaling.
+  final Size? size;
 
   @override
   State<MotionStage> createState() => _MotionStageState();
@@ -67,8 +71,10 @@ class _MotionStageState extends State<MotionStage> {
     final theme = stageTheme(entry.category.accent, brightness);
     final media = MediaQuery.of(context);
 
+    final canvas = widget.size ?? stageSize;
+
     return AspectRatio(
-      aspectRatio: stageSize.aspectRatio,
+      aspectRatio: canvas.aspectRatio,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(widget.radius),
         child: ColoredBox(
@@ -76,10 +82,10 @@ class _MotionStageState extends State<MotionStage> {
           child: FittedBox(
             child: SizedBox.fromSize(
               key: widget.canvasKey,
-              size: stageSize,
+              size: canvas,
               child: MediaQuery(
                 data: media.copyWith(
-                  size: stageSize,
+                  size: canvas,
                   padding: EdgeInsets.zero,
                   viewPadding: EdgeInsets.zero,
                   viewInsets: EdgeInsets.zero,
