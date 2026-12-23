@@ -1,0 +1,139 @@
+// Renders the showcase app itself, headless, for the README and for review.
+//
+//   flutter test tool/take_screenshots.dart
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:motion_studio_showcase/main.dart';
+import 'package:motion_studio_showcase/screens/home_screen.dart';
+
+import 'harness.dart';
+
+const _desktop = Size(1280, 860);
+const _phone = Size(393, 852);
+
+void main() {
+  final out = Directory(env('OUT', '../docs/assets/screenshots'));
+  final only = env('ONLY');
+  setUpAll(loadFonts);
+
+  void shoot(
+    String name,
+    Size size, {
+    ThemeMode mode = ThemeMode.light,
+    Future<void> Function(WidgetTester tester)? before,
+  }) {
+    if (only.isNotEmpty && !name.contains(only)) return;
+    testWidgets(name, (tester) async {
+      debugDisableShadows = false;
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      tester.view
+        ..physicalSize = size
+        ..devicePixelRatio = 1
+        ..padding = size == _phone
+            ? const FakeViewPadding(top: 54, bottom: 24)
+            : FakeViewPadding.zero;
+      addTearDown(tester.view.reset);
+      final boundary = GlobalKey();
+      try {
+        await tester.pumpWidget(
+          RepaintBoundary(
+            key: boundary,
+            child: MotionStudioApp(initialMode: mode),
+          ),
+        );
+        for (var i = 0; i < 90; i++) {
+          await tester.pump(const Duration(milliseconds: 20));
+        }
+        await before?.call(tester);
+        final render =
+            boundary.currentContext!.findRenderObject()!
+                as RenderRepaintBoundary;
+        await tester.runAsync(() async {
+          final image = await render.toImage(pixelRatio: 2);
+          final png = await image.toByteData(format: ui.ImageByteFormat.png);
+          out.createSync(recursive: true);
+          File(
+            '${out.path}/$name.png',
+          ).writeAsBytesSync(png!.buffer.asUint8List());
+        });
+      } finally {
+        await tester.pumpWidget(const SizedBox());
+        await tester.pump(const Duration(seconds: 6));
+        debugDefaultTargetPlatformOverride = null;
+        debugDisableShadows = true;
+      }
+    });
+  }
+
+  Future<void> run(WidgetTester tester, int ms) async {
+    for (var t = 0; t < ms; t += 20) {
+      await tester.pump(const Duration(milliseconds: 20));
+    }
+  }
+
+  Future<void> scroll(WidgetTester tester, double by) async {
+    await tester.drag(
+      find.byType(CustomScrollView).first,
+      Offset(0, -by),
+      warnIfMissed: false,
+    );
+    await run(tester, 1600);
+  }
+
+  Future<void> open(WidgetTester tester, String query, int playFor) async {
+    await tester.enterText(find.byType(TextField).first, query);
+    await run(tester, 400);
+    await tester.drag(
+      find.byType(CustomScrollView).first,
+      const Offset(0, -420),
+    );
+    await run(tester, 800);
+    await tester.tap(find.byType(EntryCard).first);
+    await run(tester, playFor);
+  }
+
+  shoot('home-light', _desktop);
+  shoot('home-dark', _desktop, mode: ThemeMode.dark);
+  shoot('library-light', _desktop, before: (t) => scroll(t, 470));
+  shoot(
+    'library-dark',
+    _desktop,
+    mode: ThemeMode.dark,
+    before: (t) => scroll(t, 1500),
+  );
+  shoot('detail-light', _desktop, before: (t) => open(t, 'balloon', 1900));
+  shoot(
+    'detail-dark',
+    _desktop,
+    mode: ThemeMode.dark,
+    before: (t) => open(t, 'confetti', 2150),
+  );
+  shoot('phone-home', _phone);
+  shoot('phone-library', _phone, before: (t) => scroll(t, 620));
+  shoot('phone-detail', _phone, before: (t) => open(t, 'like button', 1700));
+  shoot(
+    'phone-code',
+    _phone,
+    mode: ThemeMode.dark,
+    before: (t) async {
+      await open(t, 'flip', 1500);
+      await t.drag(find.text('Tune it'), const Offset(0, -330));
+      await run(t, 1400);
+    },
+  );
+  shoot(
+    'phone-empty',
+    _phone,
+    before: (t) async {
+      await t.enterText(find.byType(TextField).first, 'zeppelin');
+      await run(t, 300);
+      await scroll(t, 420);
+      await run(t, 1200);
+    },
+  );
+}
