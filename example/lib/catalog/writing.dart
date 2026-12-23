@@ -379,7 +379,7 @@ Column(
         'Ink strength falls by a fixed share per paragraph of distance, and the scroll view brings the current one to a chosen height. Colour is animated, not opacity, so no layers are needed.',
     apis: [
       'TweenAnimationBuilder',
-      'Scrollable.ensureVisible',
+      'ScrollPosition.ensureVisible',
       'ScrollController',
     ],
     performance: 'Only paragraphs whose strength changes are repainted.',

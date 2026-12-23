@@ -640,6 +640,36 @@ void main() {
     });
   });
 
+  testWidgets('FocusParagraphs leaves the page around it alone', (
+    tester,
+  ) async {
+    final page = ScrollController();
+    addTearDown(page.dispose);
+    Widget at(int? i) => MaterialApp(
+      home: Scaffold(
+        body: ListView(
+          controller: page,
+          children: [
+            const SizedBox(height: 250),
+            FocusParagraphs(
+              paragraphs: [for (var i = 0; i < 20; i++) 'paragraph $i'],
+              current: i,
+              onFocus: (_) {},
+              height: 300,
+            ),
+            const SizedBox(height: 900),
+          ],
+        ),
+      ),
+    );
+    await tester.pumpWidget(at(null));
+    await tester.pumpWidget(at(5));
+    await tester.pumpAndSettle();
+    expect(page.offset, 0);
+    final window = tester.getRect(find.byType(FocusParagraphs));
+    expect(window.contains(tester.getCenter(find.text('paragraph 5'))), isTrue);
+  });
+
   group('collections', () {
     testWidgets('RibbonBookmark toggles, survives rapid taps and rests', (
       tester,

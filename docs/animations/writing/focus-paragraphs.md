@@ -52,7 +52,7 @@ Ink strength falls by a fixed share per paragraph of distance, and the scroll vi
 
 **Explicit.** Timeline-driven. A controller, ticker, route or scroll position runs it, and the component manages its lifecycle.
 
-Built with `TweenAnimationBuilder`, `Scrollable.ensureVisible`, `ScrollController`.
+Built with `TweenAnimationBuilder`, `ScrollPosition.ensureVisible`, `ScrollController`.
 
 ## Customization
 

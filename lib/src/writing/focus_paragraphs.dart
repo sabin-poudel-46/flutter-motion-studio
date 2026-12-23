@@ -74,9 +74,10 @@ class _FocusParagraphsState extends State<FocusParagraphs> {
   void _centre() {
     final at = widget.current;
     if (!mounted || at == null || at >= _keys.length) return;
-    final target = _keys[at].currentContext;
-    if (target == null) return;
-    Scrollable.ensureVisible(
+    final target = _keys[at].currentContext?.findRenderObject();
+    if (target == null || !_scroll.hasClients) return;
+    // Not Scrollable.ensureVisible, which also moves the page around us.
+    _scroll.position.ensureVisible(
       target,
       alignment: widget.anchor,
       duration: Motion.duration(context, widget.duration),
