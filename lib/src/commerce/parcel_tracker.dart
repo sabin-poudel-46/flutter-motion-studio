@@ -18,7 +18,7 @@ class ParcelTracker extends StatelessWidget {
     this.hopHeight = 26,
     this.duration = const Duration(milliseconds: 900),
     this.curve = Curves.easeInOutCubic,
-  }) : assert(stages.length > 1, 'A journey needs at least two stages');
+  });
 
   /// Names of the stages, in order.
   final List<String> stages;
@@ -49,6 +49,7 @@ class ParcelTracker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    assert(stages.length > 1, 'A journey needs at least two stages');
     final scheme = Theme.of(context).colorScheme;
     final target = current.clamp(0, stages.length - 1);
     return Semantics(

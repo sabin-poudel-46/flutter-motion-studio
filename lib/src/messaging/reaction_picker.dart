@@ -21,7 +21,7 @@ class ReactionPicker extends StatefulWidget {
     this.color,
     this.alignRight = false,
     this.duration = const Duration(milliseconds: 520),
-  }) : assert(reactions.length == labels.length, 'One label per reaction');
+  });
 
   /// The message being reacted to.
   final Widget child;
@@ -114,6 +114,10 @@ class _ReactionPickerState extends State<ReactionPicker>
 
   @override
   Widget build(BuildContext context) {
+    assert(
+      widget.reactions.length == widget.labels.length,
+      'One label per reaction',
+    );
     final scheme = Theme.of(context).colorScheme;
     final selected = widget.selected;
     return OverlayPortal(

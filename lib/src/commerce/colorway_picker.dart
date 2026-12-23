@@ -19,7 +19,7 @@ class ColorwayPicker extends StatefulWidget {
     this.tint = 0.72,
     this.duration = const Duration(milliseconds: 760),
     this.curve = MotionCurves.move,
-  }) : assert(colors.length > 0);
+  });
 
   /// Available colours.
   final List<Color> colors;
@@ -84,6 +84,7 @@ class _ColorwayPickerState extends State<ColorwayPicker>
 
   @override
   Widget build(BuildContext context) {
+    assert(widget.colors.isNotEmpty);
     final color = widget.colors[widget.index];
     return ClipRRect(
       borderRadius: BorderRadius.circular(widget.radius),

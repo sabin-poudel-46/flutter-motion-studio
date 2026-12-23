@@ -23,7 +23,7 @@ class LiquidNavBar extends StatefulWidget {
     this.iconColor,
     this.selectedIconColor,
     this.duration = const Duration(milliseconds: 720),
-  }) : assert(icons.length == labels.length);
+  });
 
   /// Destination icons.
   final List<IconData> icons;
@@ -114,6 +114,7 @@ class _LiquidNavBarState extends State<LiquidNavBar>
 
   @override
   Widget build(BuildContext context) {
+    assert(widget.icons.length == widget.labels.length);
     final scheme = Theme.of(context).colorScheme;
     final rise = widget.bubbleSize * 0.42;
     final off = widget.iconColor ?? scheme.onSurfaceVariant;

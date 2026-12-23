@@ -24,7 +24,7 @@ class RouteTrace extends StatelessWidget {
     this.duration = const Duration(milliseconds: 2600),
     this.curve = Curves.easeInOutCubic,
     this.semanticLabel = 'Route',
-  }) : assert(points.length > 1, 'A route needs at least two points');
+  });
 
   /// Waypoints as fractions of the box, from (0, 0) to (1, 1).
   final List<Offset> points;
@@ -80,6 +80,7 @@ class RouteTrace extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    assert(points.length > 1, 'A route needs at least two points');
     final color = this.color ?? Theme.of(context).colorScheme.primary;
     final target = progress.clamp(0.0, 1.0);
     return Semantics(

@@ -17,7 +17,7 @@ class LiquidSwipe extends StatefulWidget {
     this.edgePeek = 18,
     this.commitDistance = 0.32,
     this.semanticLabel = 'Next page',
-  }) : assert(pages.length > 1);
+  });
 
   /// Full-size pages. Give each its own background colour.
   final List<Widget> pages;
@@ -132,70 +132,73 @@ class _LiquidSwipeState extends State<LiquidSwipe>
   }
 
   @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, box) {
-      final size = box.biggest;
-      _width = size.width;
-      final next = widget.pages[(_index + 1) % widget.pages.length];
-      return GestureDetector(
-        onHorizontalDragStart: (_) {
-          if (!_committing) _progress.stop();
-        },
-        onHorizontalDragUpdate: (d) => _update(d, size),
-        onHorizontalDragEnd: _end,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            RepaintBoundary(child: widget.pages[_index]),
-            if (_hasNext)
-              AnimatedBuilder(
-                animation: Listenable.merge([_progress, _peek]),
-                child: ExcludeSemantics(child: RepaintBoundary(child: next)),
-                builder: (context, child) {
-                  final wave = _Wave(
-                    size: size,
-                    t: _progress.value.clamp(0, 1),
-                    y: _y * size.height,
-                    peek:
-                        widget.edgePeek *
-                        MotionCurves.spring.transform(_peek.value),
-                  );
-                  return Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      ClipPath(clipper: _WaveClipper(wave), child: child),
-                      Positioned(
-                        left: wave.crest + 2,
-                        top: wave.y - 24,
-                        width: 48,
-                        height: 48,
-                        child: Opacity(
-                          opacity: (1 - wave.t * 2.4).clamp(0, 1),
-                          child: Semantics(
-                            button: true,
-                            label: widget.semanticLabel,
-                            child: GestureDetector(
-                              behavior: HitTestBehavior.opaque,
-                              onTap: _committing
-                                  ? null
-                                  : () => _settle(true, 0),
-                              child: Icon(
-                                Icons.chevron_left_rounded,
-                                color: widget.handleColor,
+  Widget build(BuildContext context) {
+    assert(widget.pages.length > 1);
+    return LayoutBuilder(
+      builder: (context, box) {
+        final size = box.biggest;
+        _width = size.width;
+        final next = widget.pages[(_index + 1) % widget.pages.length];
+        return GestureDetector(
+          onHorizontalDragStart: (_) {
+            if (!_committing) _progress.stop();
+          },
+          onHorizontalDragUpdate: (d) => _update(d, size),
+          onHorizontalDragEnd: _end,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              RepaintBoundary(child: widget.pages[_index]),
+              if (_hasNext)
+                AnimatedBuilder(
+                  animation: Listenable.merge([_progress, _peek]),
+                  child: ExcludeSemantics(child: RepaintBoundary(child: next)),
+                  builder: (context, child) {
+                    final wave = _Wave(
+                      size: size,
+                      t: _progress.value.clamp(0, 1),
+                      y: _y * size.height,
+                      peek:
+                          widget.edgePeek *
+                          MotionCurves.spring.transform(_peek.value),
+                    );
+                    return Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        ClipPath(clipper: _WaveClipper(wave), child: child),
+                        Positioned(
+                          left: wave.crest + 2,
+                          top: wave.y - 24,
+                          width: 48,
+                          height: 48,
+                          child: Opacity(
+                            opacity: (1 - wave.t * 2.4).clamp(0, 1),
+                            child: Semantics(
+                              button: true,
+                              label: widget.semanticLabel,
+                              child: GestureDetector(
+                                behavior: HitTestBehavior.opaque,
+                                onTap: _committing
+                                    ? null
+                                    : () => _settle(true, 0),
+                                child: Icon(
+                                  Icons.chevron_left_rounded,
+                                  color: widget.handleColor,
+                                ),
                               ),
                             ),
                           ),
                         ),
-                      ),
-                    ],
-                  );
-                },
-              ),
-          ],
-        ),
-      );
-    },
-  );
+                      ],
+                    );
+                  },
+                ),
+            ],
+          ),
+        );
+      },
+    );
+  }
 }
 
 /// Geometry of the wave at one instant.

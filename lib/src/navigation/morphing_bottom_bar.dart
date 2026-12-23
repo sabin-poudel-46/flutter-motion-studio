@@ -40,7 +40,7 @@ class MorphingBottomBar extends StatelessWidget {
     this.radius = 24,
     this.padding = 8,
     this.selectedFlex = 2.1,
-  }) : assert(items.length > 1);
+  });
 
   /// Destinations in order.
   final List<MorphingBarItem> items;
@@ -86,6 +86,7 @@ class MorphingBottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    assert(items.length > 1);
     final scheme = Theme.of(context).colorScheme;
     final on = selectedColor ?? scheme.onPrimary;
     final off = unselectedColor ?? scheme.onSurfaceVariant;
