@@ -25,7 +25,7 @@ class TitleSequence extends StatefulWidget {
     this.speed = 1,
     this.replay,
     this.onArrived,
-  }) : assert(words.length > 0, 'there must be something to say');
+  });
 
   /// The words, one scene each. Short ones look best.
   final List<String> words;

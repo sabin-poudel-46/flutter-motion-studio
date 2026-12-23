@@ -172,7 +172,7 @@ ElasticPicture(
       RangeKnob('sustain', 'Sustain', 1900, min: 400, max: 5000, unit: ' ms'),
       RangeKnob('give', 'Give', 26, min: 8, max: 60, unit: ' px'),
     ],
-    state: 'int _last = 0;',
+    state: 'int _plucks = 0;',
     demo: (context, k) => Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       child: StringHarp(
@@ -183,12 +183,19 @@ ElasticPicture(
     ),
     code: (k) =>
         '''
-StringHarp(
-  strings: ${k.numCode('strings')},
-  sustain: ${k.msCode('sustain')},
-  give: ${k.numCode('give')},
-  // Play a note here.
-  onPluck: (string, force) => setState(() => _last = string),
+Column(
+  children: [
+    Expanded(
+      child: StringHarp(
+        strings: ${k.numCode('strings')},
+        sustain: ${k.msCode('sustain')},
+        give: ${k.numCode('give')},
+        // Play a note here.
+        onPluck: (string, force) => setState(() => _plucks++),
+      ),
+    ),
+    Text('\$_plucks notes'),
+  ],
 )''',
     script: (s) async {
       await s.wait(300);

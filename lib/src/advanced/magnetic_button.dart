@@ -58,6 +58,7 @@ class _MagneticButtonState extends State<MagneticButton> {
   bool _pressed = false;
 
   void _track(Offset local) {
+    if (!mounted) return;
     final size = context.size;
     if (size == null) return;
     final inside = (Offset.zero & size).contains(local);
@@ -67,11 +68,14 @@ class _MagneticButtonState extends State<MagneticButton> {
     });
   }
 
-  void _release() => setState(() {
-    _near = false;
-    _pressed = false;
-    _pull = Offset.zero;
-  });
+  void _release() {
+    if (!mounted) return;
+    setState(() {
+      _near = false;
+      _pressed = false;
+      _pull = Offset.zero;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {

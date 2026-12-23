@@ -268,9 +268,9 @@ Kaleidoscope(
         'The signal slips: bands tear, colours split and blocks go astray, then everything locks back into place.',
     approach:
         'The picture is captured once and put back together from bands, drawn three times in red, green and blue. Torn bands wrap round, so there is never a gap. Faults hold for 70 milliseconds, as a bad signal does, and arrive in one hard shock and a smaller second one.',
-    apis: ['OffsetLayer.toImageSync', 'ColorFilter.matrix', 'BlendMode.plus'],
+    apis: ['OffsetLayer.toImageSync', 'Canvas.saveLayer', 'BlendMode.plus'],
     performance:
-        'About ninety image draws per frame during a burst of under a second. Nothing at rest. No shader.',
+        'About ninety image draws in three layers per frame during a burst of under a second. Nothing at rest. No shader.',
     accessibility:
         'It moves the picture and never flashes it, but keep bursts rare. With reduced motion nothing happens, so do not let it be the only sign of an error.',
     keywords: ['error', 'rgb split', 'cyber', 'tear', 'distortion', 'noise'],

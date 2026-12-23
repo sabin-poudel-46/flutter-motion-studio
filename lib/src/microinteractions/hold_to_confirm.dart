@@ -87,6 +87,7 @@ class _HoldToConfirmState extends State<HoldToConfirm>
   }
 
   void _up() {
+    if (!mounted) return;
     if (!_held) return;
     setState(() => _held = false);
     _fill.reverse();

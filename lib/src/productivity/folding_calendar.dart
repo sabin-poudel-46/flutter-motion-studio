@@ -108,7 +108,23 @@ class _FoldingCalendarState extends State<FoldingCalendar>
 
   double get _travel => widget.rowHeight * math.max(1, _weeks - 1);
 
+  bool _leaving = false;
+
+  @override
+  void activate() {
+    super.activate();
+    _leaving = false;
+  }
+
+  @override
+  void deactivate() {
+    _leaving = true;
+    super.deactivate();
+  }
+
   void _release(double velocity) {
+    // A drag is also called off when the calendar is taken away under it.
+    if (_leaving) return;
     final v = velocity / _travel;
     final open = v.abs() > 0.8 ? v > 0 : _open.value > 0.5;
     if (open == widget.expanded) {

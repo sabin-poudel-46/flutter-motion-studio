@@ -97,15 +97,11 @@ class _GlitchPainter extends CapturePainter {
   @override
   bool get active => burst.value < 1;
 
-  static const _red = ColorFilter.matrix([
-    1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, //
-  ]);
-  static const _green = ColorFilter.matrix([
-    0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, //
-  ]);
-  static const _blue = ColorFilter.matrix([
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, //
-  ]);
+  static const _channels = [
+    Color(0xFFFF0000),
+    Color(0xFF00FF00),
+    Color(0xFF0000FF),
+  ];
 
   @override
   void paint(Canvas canvas, Size size, ui.Image image, double pixelRatio) {
@@ -131,23 +127,24 @@ class _GlitchPainter extends CapturePainter {
       for (var i = 1; i < n; i++) (i + (random.nextDouble() - 0.5) * 0.9) / n,
       1.0,
     ];
-    final layers = [
-      for (final f in const [_red, _green, _blue])
-        Paint()
-          ..colorFilter = f
-          ..blendMode = BlendMode.plus,
-    ];
+    final tears = <double>[], splits = <double>[];
     for (var i = 0; i < n; i++) {
-      final y0 = cuts[i] * size.height, y1 = cuts[i + 1] * size.height;
       final roll = random.nextDouble();
       final way = random.nextDouble() * 2 - 1;
       // Most bands barely move, a few tear a long way.
-      final tear = force * (roll > 0.62 ? way * size.width * 0.2 : way * 5);
-      final split =
-          config.split * force * (0.5 + random.nextDouble()) +
-          config.split * 0.25 * math.sin(t * math.pi) * config.intensity;
-      for (var layer = 0; layer < 3; layer++) {
-        final dx = tear + (layer - 1) * split;
+      tears.add(force * (roll > 0.62 ? way * size.width * 0.2 : way * 5));
+      splits.add(
+        config.split * force * (0.5 + random.nextDouble()) +
+            config.split * 0.25 * math.sin(t * math.pi) * config.intensity,
+      );
+    }
+    // Each channel is a layer of its own, tinted and then added to the others.
+    // A colour filter on an image that is itself added does not add in Impeller.
+    for (final (layer, tint) in _channels.indexed) {
+      canvas.saveLayer(box, Paint()..blendMode = BlendMode.plus);
+      for (var i = 0; i < n; i++) {
+        final y0 = cuts[i] * size.height, y1 = cuts[i + 1] * size.height;
+        final dx = tears[i] + (layer - 1) * splits[i];
         // Wraps round, so that a torn band never leaves a gap.
         for (final wrap in [0.0, -dx.sign * size.width]) {
           if (dx == 0 && wrap != 0) continue;
@@ -160,10 +157,18 @@ class _GlitchPainter extends CapturePainter {
               y1 * pixelRatio,
             ),
             Rect.fromLTRB(dx + wrap, y0, dx + wrap + size.width, y1),
-            layers[layer],
+            Paint(),
           );
         }
       }
+      canvas
+        ..drawRect(
+          box,
+          Paint()
+            ..color = tint
+            ..blendMode = BlendMode.modulate,
+        )
+        ..restore();
     }
     // Blocks of the picture that land somewhere else.
     final blocks = (9 * force).round();

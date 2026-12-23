@@ -58,6 +58,7 @@ class _GlassPanelState extends State<GlassPanel> {
   bool _touched = false;
 
   void _track(Offset local) {
+    if (!mounted) return;
     final size = context.size;
     if (size == null || size.isEmpty) return;
     setState(() {
@@ -69,10 +70,13 @@ class _GlassPanelState extends State<GlassPanel> {
     });
   }
 
-  void _rest() => setState(() {
-    _touched = false;
-    _light = _home;
-  });
+  void _rest() {
+    if (!mounted) return;
+    setState(() {
+      _touched = false;
+      _light = _home;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {

@@ -46,7 +46,7 @@ final List<MotionEntry> productivityEntries = [
     demo: (context, k) => Hold(
       (DateTime(2025, 5, 14), true),
       (context, v, set) => Sheet(
-        padding: const EdgeInsets.fromLTRB(14, 16, 14, 0),
+        padding: const EdgeInsets.fromLTRB(14, 13, 14, 0),
         child: FoldingCalendar(
           month: DateTime(2025, 5),
           selected: v.$1,

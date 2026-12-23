@@ -101,7 +101,7 @@ class _TilePainter extends CapturePainter {
       reach = math.max(reach, (corner - from).distance);
     }
     final spread = config.spread.clamp(0.0, 0.9);
-    final sheet = Paint()..filterQuality = FilterQuality.medium;
+    final sheet = Paint()..filterQuality = FilterQuality.low;
     // Raised tiles are drawn last, so they pass over those that lie flat.
     for (final raised in const [false, true]) {
       for (var row = 0; row < rows; row++) {

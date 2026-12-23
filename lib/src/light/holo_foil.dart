@@ -96,6 +96,7 @@ class _HoloFoilState extends State<HoloFoil>
   }
 
   void _touch(Offset? at) {
+    if (!mounted) return;
     final size = context.size;
     if (at == null || size == null || size.isEmpty) {
       _held = null;

@@ -61,6 +61,7 @@ class _DotFieldState extends State<DotField>
   Duration _last = Duration.zero;
 
   void _touch(Offset? position) {
+    if (!mounted) return;
     _sheet.touch = position;
     // The ticker sleeps whenever the sheet is flat.
     if (!_ticker.isActive && !Motion.reduced(context)) {

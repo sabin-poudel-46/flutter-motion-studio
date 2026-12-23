@@ -25,8 +25,9 @@ mixin SceneClock<T extends StatefulWidget> on State<T>
   /// Whether the scene still has something to do.
   bool get awake => true;
 
-  /// Whether the scene is standing still because motion is reduced.
-  bool get still => Motion.reduced(context);
+  /// Whether the scene is standing still, because motion is reduced or because
+  /// it has been removed. A finger that was down then goes on reporting.
+  bool get still => !mounted || Motion.reduced(context);
 
   /// Moves the scene on by [dt] seconds, already scaled and capped.
   void advance(double dt);
@@ -42,6 +43,7 @@ mixin SceneClock<T extends StatefulWidget> on State<T>
 
   /// Starts the clock if there is work to do. Call it after any change.
   void wake() {
+    if (!mounted) return;
     if (still) {
       _ticker?.stop();
       settle();
