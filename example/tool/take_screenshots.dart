@@ -14,6 +14,7 @@ import 'package:motion_studio_showcase/screens/home_screen.dart';
 import 'harness.dart';
 
 const _desktop = Size(1280, 860);
+const _tablet = Size(834, 1112);
 const _phone = Size(393, 852);
 
 void main() {
@@ -115,6 +116,13 @@ void main() {
   );
   shoot('phone-home', _phone);
   shoot('phone-library', _phone, before: (t) => scroll(t, 620));
+  Future<void> browse(WidgetTester tester) async {
+    await tester.tap(find.byTooltip('Browse categories'));
+    await run(tester, 900);
+  }
+
+  shoot('categories', _tablet, before: browse);
+  shoot('phone-categories', _phone, before: browse);
   shoot('phone-detail', _phone, before: (t) => open(t, 'like button', 1700));
   shoot(
     'phone-code',

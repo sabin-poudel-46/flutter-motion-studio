@@ -114,6 +114,29 @@ void main() {
       expect(expected, containsAll(shown(tester)));
     });
 
+    app(
+      'any category can be reached from the browse sheet',
+      (tester) async {
+        final last = categories.last;
+        await tester.tap(find.byTooltip('Browse categories'));
+        await run(tester, 700);
+        await tester.ensureVisible(find.text(last.blurb));
+        await run(tester, 100);
+        await tester.tap(find.text(last.blurb));
+        await run(tester, 900);
+        await tester.drag(
+          find.byType(CustomScrollView).first,
+          const Offset(0, -400),
+        );
+        await run(tester, 600);
+        expect(shown(tester), isNotEmpty);
+        for (final id in shown(tester)) {
+          expect(catalog.firstWhere((e) => e.id == id).category, last);
+        }
+      },
+      size: const Size(393, 852),
+    );
+
     app('opens a preview and returns', (tester) async {
       await search(tester, 'flip');
       await tester.tap(find.byType(EntryCard).first);

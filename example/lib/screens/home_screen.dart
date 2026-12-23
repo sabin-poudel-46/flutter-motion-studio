@@ -164,7 +164,7 @@ class _HomeScreenState extends State<HomeScreen> {
               else if (_filtered)
                 entries(results)
               else
-                for (final category in MotionCategory.values) ...[
+                for (final category in categories) ...[
                   SliverPadding(
                     padding: EdgeInsets.fromLTRB(
                       gutter,
@@ -373,28 +373,220 @@ class _FilterBar extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 10),
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              padding: EdgeInsets.symmetric(horizontal: gutter),
-              child: Row(
-                children: [
-                  for (final c in [null, ...MotionCategory.values])
-                    Padding(
-                      padding: const EdgeInsets.only(right: 6),
-                      child: FilterPill(
-                        label: c?.label ?? 'All',
-                        selected: c == category,
-                        color: c?.accent,
-                        count: count(c),
-                        onTap: () => onCategory(c == category ? null : c),
-                      ),
-                    ),
-                ],
-              ),
+            _CategoryStrip(
+              gutter: gutter,
+              selected: category,
+              count: count,
+              onSelected: onCategory,
             ),
           ],
         ),
       ),
+    );
+  }
+}
+
+/// One row of categories that shows when there is more to either side.
+class _CategoryStrip extends StatefulWidget {
+  const _CategoryStrip({
+    required this.gutter,
+    required this.selected,
+    required this.count,
+    required this.onSelected,
+  });
+
+  final double gutter;
+  final MotionCategory? selected;
+  final int Function(MotionCategory? c) count;
+  final ValueChanged<MotionCategory?> onSelected;
+
+  @override
+  State<_CategoryStrip> createState() => _CategoryStripState();
+}
+
+class _CategoryStripState extends State<_CategoryStrip> {
+  final Map<MotionCategory?, GlobalKey> _keys = {
+    for (final c in [null, ...categories]) c: GlobalKey(),
+  };
+  double _before = 0;
+  double _after = 1;
+
+  @override
+  void didUpdateWidget(_CategoryStrip oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.selected == widget.selected) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final pill = _keys[widget.selected]?.currentContext;
+      if (!mounted || pill == null) return;
+      final strip = Scrollable.of(pill).position;
+      strip.ensureVisible(
+        pill.findRenderObject()!,
+        alignment: 0.5,
+        duration: Motion.duration(context, const Duration(milliseconds: 420)),
+        curve: MotionCurves.move,
+      );
+    });
+  }
+
+  bool _measure(ScrollMetrics m) {
+    final before = (m.extentBefore / 40).clamp(0.0, 1.0);
+    final after = (m.extentAfter / 40).clamp(0.0, 1.0);
+    if (before != _before || after != _after) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        setState(() {
+          _before = before;
+          _after = after;
+        });
+      });
+    }
+    return false;
+  }
+
+  Future<void> _browse() async {
+    final picked = await showModalBottomSheet<(MotionCategory?,)>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
+      constraints: const BoxConstraints(maxWidth: 760),
+      builder: (context) =>
+          _CategorySheet(selected: widget.selected, count: widget.count),
+    );
+    if (picked != null) widget.onSelected(picked.$1);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final paper = Theme.of(context).scaffoldBackgroundColor;
+    Widget fade(AlignmentGeometry side, double amount) => Positioned.fill(
+      child: IgnorePointer(
+        child: Align(
+          alignment: side,
+          child: SizedBox(
+            width: 48,
+            height: double.infinity,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: side == Alignment.centerLeft
+                      ? Alignment.centerLeft
+                      : Alignment.centerRight,
+                  end: side == Alignment.centerLeft
+                      ? Alignment.centerRight
+                      : Alignment.centerLeft,
+                  colors: [
+                    paper.withValues(alpha: amount),
+                    paper.withValues(alpha: 0),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    return Row(
+      children: [
+        SizedBox(width: widget.gutter),
+        IconButton(
+          tooltip: 'Browse categories',
+          onPressed: _browse,
+          icon: const Icon(Icons.grid_view_rounded, size: 20),
+        ),
+        const SizedBox(width: 2),
+        Expanded(
+          child: Stack(
+            children: [
+              NotificationListener<ScrollMetricsNotification>(
+                onNotification: (n) => _measure(n.metrics),
+                child: NotificationListener<ScrollUpdateNotification>(
+                  onNotification: (n) => _measure(n.metrics),
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    padding: EdgeInsets.only(right: widget.gutter),
+                    child: Row(
+                      children: [
+                        for (final c in [null, ...categories])
+                          Padding(
+                            key: _keys[c],
+                            padding: const EdgeInsets.only(right: 6),
+                            child: FilterPill(
+                              label: c?.label ?? 'All',
+                              selected: c == widget.selected,
+                              color: c?.accent,
+                              count: widget.count(c),
+                              onTap: () => widget.onSelected(
+                                c == widget.selected ? null : c,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              fade(Alignment.centerLeft, _before),
+              fade(Alignment.centerRight, _after),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Every category at once, with what it is for.
+class _CategorySheet extends StatelessWidget {
+  const _CategorySheet({required this.selected, required this.count});
+  final MotionCategory? selected;
+  final int Function(MotionCategory? c) count;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return LayoutBuilder(
+      builder: (context, box) {
+        final columns = box.maxWidth >= 600 ? 2 : 1;
+        final width = (box.maxWidth - 32 - 12 * (columns - 1)) / columns;
+        return SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+          child: Wrap(
+            spacing: 12,
+            children: [
+              for (final c in categories)
+                SizedBox(
+                  width: width,
+                  child: ListTile(
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    selected: c == selected,
+                    selectedTileColor: theme.colorScheme.onSurface.withValues(
+                      alpha: 0.07,
+                    ),
+                    selectedColor: theme.colorScheme.onSurface,
+                    leading: SizedBox.square(
+                      dimension: 14,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: c.accent,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                    ),
+                    minLeadingWidth: 14,
+                    title: Text(c.label, style: theme.textTheme.titleMedium),
+                    subtitle: Text(c.blurb),
+                    trailing: Text('${count(c)}'),
+                    onTap: () => Navigator.pop(context, (c,)),
+                  ),
+                ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
