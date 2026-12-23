@@ -194,6 +194,12 @@ void main() {
         }, script: HurriedScript.new);
       });
 
+      // A controller first asked for in dispose() throws; only a component that
+      // was never used shows it.
+      testWidgets('disposal without ever being used', (tester) async {
+        await stage(tester, entry, (_, _) => tester.pump());
+      });
+
       testWidgets('disposal at any moment', (tester) async {
         for (final ms in const [20, 260, 700, 1100, 1700]) {
           await stage(tester, entry, (script, _) async {
