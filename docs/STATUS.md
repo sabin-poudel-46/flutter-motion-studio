@@ -1,0 +1,30 @@
+# Status
+
+## 0.1.0 checklist
+
+- [x] 77 components in seven categories, each in its own file
+- [x] Showcase: search, category, complexity and technique filters, live
+      controls, playback, code, light and dark
+- [x] A GIF and a documentation page for every component
+- [x] Component matrix: motion from start to rest, both themes, rapid
+      interruption, disposal mid-flight, reduced motion, controls at both
+      extremes, small and large screens, large text, labelled tap targets
+- [x] Every code sample compiled and mounted
+- [x] Every demo played to the end on an iPhone 17 Pro simulator (iOS 26.5)
+- [x] `flutter analyze` clean for the package and the example
+
+## Known limitations
+
+- **Tested on the iOS simulator only.** Android, web, macOS and physical devices
+  have not been run. The project folders for them are included.
+- **No frame-time measurements.** The performance notes describe how each
+  component is built. Profile on your own target devices.
+- **GIFs are headless renders** of the running component, not screen captures.
+  See [Recording](guides/recording.md).
+- **Not on pub.dev.** Install from GitHub for now.
+- **`ArcHero` leaves its duration to the route**, as `Hero` does, so reduced
+  motion has to be handled by the route you push.
+- **The showcase is in English**, and right-to-left layouts are untested.
+- **Pausing in the showcase uses `timeDilation`**, which slows the whole app,
+  including page transitions, until the preview closes.
+- **The repository is about 90 MB**, nearly all of it GIFs.
