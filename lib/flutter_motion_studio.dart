@@ -1,6 +1,8 @@
 /// Premium, dependency-free motion components for Flutter.
 library;
 
+export 'src/achievements/book_tower.dart';
+export 'src/achievements/stamp_card.dart';
 export 'src/advanced/confetti_burst.dart';
 export 'src/advanced/dot_field.dart';
 export 'src/advanced/flip_card.dart';
@@ -50,6 +52,9 @@ export 'src/community/star_rating.dart';
 export 'src/core/motion.dart';
 export 'src/discovery/filter_grid.dart';
 export 'src/discovery/topic_bubbles.dart';
+export 'src/feedback/connection_strip.dart';
+export 'src/feedback/notice_stack.dart';
+export 'src/feedback/plane_send.dart';
 export 'src/finance/budget_split.dart';
 export 'src/finance/coin_jar.dart';
 export 'src/finance/scan_frame.dart';
@@ -117,6 +122,10 @@ export 'src/profile/progress_ring.dart';
 export 'src/profile/read_more_text.dart';
 export 'src/profile/rolling_counter.dart';
 export 'src/profile/swipe_deck.dart';
+export 'src/publishing/membership_card.dart';
+export 'src/publishing/press_reveal.dart';
+export 'src/publishing/receipt_print.dart';
+export 'src/publishing/unlock_text.dart';
 export 'src/reading/book_open.dart';
 export 'src/reading/chapter_scrubber.dart';
 export 'src/reading/highlight_text.dart';
