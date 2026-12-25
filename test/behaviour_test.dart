@@ -2,10 +2,10 @@
 // The showcase's test suite covers the visual matrix for every component.
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'host.dart';
 

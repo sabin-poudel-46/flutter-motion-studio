@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../app/theme.dart';
 import 'demo_kit.dart';
@@ -27,10 +27,8 @@ final List<MotionEntry> achievementsEntries = [
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'One stamp for every day you read. It comes down with a thud, the card gives, and the ink dries.',
-    approach:
-        'Three overlapping stretches of one timeline: down, hold, away. The print appears at contact, never before. Angle and gaps in the ink come from the number of the place, so every stamp differs and stays the same.',
+    summary: 'One stamp for every day you read. It comes down with a thud, the card gives, and the ink dries.',
+    approach: 'Three overlapping stretches of one timeline: down, hold, away. The print appears at contact, never before. Angle and gaps in the ink come from the number of the place, so every stamp differs and stays the same.',
     apis: ['AnimationController', 'CustomPainter', 'Matrix4', 'Interval'],
     performance:
         'Stops after each stamp. Shadows are only on the card and the stamp.',
@@ -92,10 +90,8 @@ GestureDetector(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Everything you finished, in one pile. A new book drops on top and the tower wobbles under it.',
-    approach:
-        'The fall speeds up as a real one does. On landing, one decaying oscillation squeezes the pile and bends it, more towards the top. When the tower outgrows its space it is shown from further away.',
+    summary: 'Everything you finished, in one pile. A new book drops on top and the tower wobbles under it.',
+    approach: 'The fall speeds up as a real one does. On landing, one decaying oscillation squeezes the pile and bends it, more towards the top. When the tower outgrows its space it is shown from further away.',
     apis: ['AnimationController', 'SpringBuilder', 'Stack', 'Transform'],
     performance: 'Transforms only, and nothing runs between books.',
     accessibility: 'Announced as one item with the number of books.',

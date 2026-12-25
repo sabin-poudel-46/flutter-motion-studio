@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 import 'dart:ui' show lerpDouble;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -61,8 +61,7 @@ class FoldingCalendar extends StatefulWidget {
   State<FoldingCalendar> createState() => _FoldingCalendarState();
 }
 
-class _FoldingCalendarState extends State<FoldingCalendar>
-    with SingleTickerProviderStateMixin {
+class _FoldingCalendarState extends State<FoldingCalendar> with MotionTickers {
   late final AnimationController _open = AnimationController.unbounded(
     vsync: this,
     value: widget.expanded ? 1 : 0,

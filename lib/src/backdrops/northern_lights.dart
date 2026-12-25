@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../core/clock.dart';
+import '../core/motion.dart';
 import '../core/shading.dart';
 
 /// Curtains of northern light over a starry sky, mirrored in still water.
@@ -46,7 +47,7 @@ class NorthernLights extends StatefulWidget {
 }
 
 class _NorthernLightsState extends State<NorthernLights>
-    with SingleTickerProviderStateMixin, SceneClock {
+    with MotionTickers, SceneClock {
   @override
   bool get awake => widget.activity > 0;
 

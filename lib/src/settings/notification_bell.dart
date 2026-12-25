@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -51,7 +51,7 @@ class NotificationBell extends StatefulWidget {
 }
 
 class _NotificationBellState extends State<NotificationBell>
-    with SingleTickerProviderStateMixin {
+    with MotionTickers {
   late final AnimationController _ring = AnimationController(
     vsync: this,
     duration: widget.duration,

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../app/theme.dart';
 import 'demo_kit.dart';
@@ -16,15 +16,11 @@ final List<MotionEntry> collectionsEntries = [
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Tap the corner and a silk ribbon falls over the page, swings and comes to rest. Tap again and it slips back up.',
-    approach:
-        'A chain of nine joints. The ribbon is nudged as it falls and each joint is pulled by its neighbours, so the swing runs down the ribbon and dies away. A separate spring lets the length fall.',
+    summary: 'Tap the corner and a silk ribbon falls over the page, swings and comes to rest. Tap again and it slips back up.',
+    approach: 'A chain of nine joints. The ribbon is nudged as it falls and each joint is pulled by its neighbours, so the swing runs down the ribbon and dies away. A separate spring lets the length fall.',
     apis: ['Ticker', 'CustomPainter', 'Path', 'LinearGradient'],
-    performance:
-        'Fixed-step physics on nine numbers. The ticker stops once the ribbon hangs still.',
-    accessibility:
-        'A labelled toggle with a target of at least 48 px. With reduced motion the ribbon is simply there.',
+    performance: 'Fixed-step physics on nine numbers. The ticker stops once the ribbon hangs still.',
+    accessibility: 'A labelled toggle with a target of at least 48 px. With reduced motion the ribbon is simply there.',
     keywords: ['save', 'place', 'page', 'silk', 'marker'],
     hint: 'Tap the top right corner',
     knobs: const [
@@ -95,12 +91,10 @@ RibbonBookmark(
     technique: Technique.implicit,
     summary:
         'A slightly untidy pile of covers that opens like a hand of cards.',
-    approach:
-        'Every cover blends between two poses with one spring: askew about its own middle, or turned about a shared point below the pile. Moving the pivot along with the angle is what makes it a fan.',
+    approach: 'Every cover blends between two poses with one spring: askew about its own middle, or turned about a shared point below the pile. Moving the pivot along with the angle is what makes it a fan.',
     apis: ['SpringBuilder', 'Transform.rotate', 'Stack'],
     performance: 'Transforms over cached covers.',
-    accessibility:
-        'The closed pile is one button. Once open, each cover becomes a button of its own.',
+    accessibility: 'The closed pile is one button. Once open, each cover becomes a button of its own.',
     keywords: ['stack', 'reading list', 'cards', 'collage', 'playlist'],
     hint: 'Tap the pile',
     knobs: const [
@@ -185,10 +179,8 @@ CoverFan(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Add something and the folder leans open, catches it and nods shut. Take it out and the same thing happens backwards.',
-    approach:
-        'One timeline drives the front, the fall and the landing in overlapping stretches. The front turns in perspective about its lower edge. A removed item is kept until it has left.',
+    summary: 'Add something and the folder leans open, catches it and nods shut. Take it out and the same thing happens backwards.',
+    approach: 'One timeline drives the front, the fall and the landing in overlapping stretches. The front turns in perspective about its lower edge. A removed item is kept until it has left.',
     apis: ['AnimationController', 'Matrix4', 'SpringCurve', 'CustomPainter'],
     performance: 'Only the two newest items below the moving one are drawn.',
     accessibility: 'Announced as a folder with its number of items.',
@@ -276,15 +268,11 @@ Column(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.implicit,
-    summary:
-        'Books stand spine out. Touch one and it turns to face you while its neighbours shuffle along.',
-    approach:
-        'A quarter turn seen from the front is a spine that narrows by the cosine while the cover widens by the sine. Because those are real widths, the row lays itself out and the neighbours move without being told.',
+    summary: 'Books stand spine out. Touch one and it turns to face you while its neighbours shuffle along.',
+    approach: 'A quarter turn seen from the front is a spine that narrows by the cosine while the cover widens by the sine. Because those are real widths, the row lays itself out and the neighbours move without being told.',
     apis: ['SpringBuilder', 'OverflowBox', 'Matrix4', 'RotatedBox'],
-    performance:
-        'One short row is laid out per frame. For hundreds of books, split them over several shelves.',
-    accessibility:
-        'Every book is a button with its title and whether it is the one facing out.',
+    performance: 'One short row is laid out per frame. For hundreds of books, split them over several shelves.',
+    accessibility: 'Every book is a button with its title and whether it is the one facing out.',
     keywords: ['library', 'spine', 'row', 'browse', 'collection'],
     hint: 'Pick a book',
     knobs: const [

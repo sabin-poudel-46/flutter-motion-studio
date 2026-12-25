@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui' show ImageFilter;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -67,8 +67,7 @@ class TextReveal extends StatefulWidget {
   State<TextReveal> createState() => _TextRevealState();
 }
 
-class _TextRevealState extends State<TextReveal>
-    with SingleTickerProviderStateMixin {
+class _TextRevealState extends State<TextReveal> with MotionTickers {
   late final AnimationController _controller =
       AnimationController(vsync: this, duration: _total)
         ..addStatusListener((status) {

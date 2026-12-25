@@ -6,6 +6,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 
 import '../core/clock.dart';
+import '../core/motion.dart';
 import '../core/space.dart';
 
 /// A glossy tube tied into a mathematical knot.
@@ -55,7 +56,7 @@ class KnotRibbon extends StatefulWidget {
 }
 
 class _KnotRibbonState extends State<KnotRibbon>
-    with SingleTickerProviderStateMixin, SceneClock {
+    with MotionTickers, SceneClock {
   final Spin _spin = Spin(yaw: 0.3, pitch: 0.42);
   late (int, int) _from = (widget.windings, widget.loops);
   late (int, int) _to = _from;

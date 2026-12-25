@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -51,8 +51,7 @@ class FlipCard extends StatefulWidget {
   State<FlipCard> createState() => _FlipCardState();
 }
 
-class _FlipCardState extends State<FlipCard>
-    with SingleTickerProviderStateMixin {
+class _FlipCardState extends State<FlipCard> with MotionTickers {
   /// Rotation in half-turns. Even values show the front.
   late final AnimationController _turn = AnimationController.unbounded(
     vsync: this,

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'demo_kit.dart';
 import 'entry.dart';
@@ -15,14 +15,11 @@ final List<MotionEntry> settingsEntries = [
     category: _c,
     complexity: Complexity.simple,
     technique: Technique.implicit,
-    summary:
-        'The thumb widens under your finger, crosses the track and squashes slightly against the far side.',
-    approach:
-        'Position and press are independent springs. Overshoot past the end of the track is converted to squash, so the thumb bounces without ever leaving its track.',
+    summary: 'The thumb widens under your finger, crosses the track and squashes slightly against the far side.',
+    approach: 'Position and press are independent springs. Overshoot past the end of the track is converted to squash, so the thumb bounces without ever leaving its track.',
     apis: ['SpringSimulation', 'AnimatedContainer', 'AnimatedSwitcher'],
     performance: 'Two springs per toggle, both asleep at rest.',
-    accessibility:
-        'Exposed as a switch with on and off states. The touch target is 48 px tall even when the track is smaller, and icons back up the colour.',
+    accessibility: 'Exposed as a switch with on and off states. The touch target is 48 px tall even when the track is smaller, and icons back up the colour.',
     keywords: ['switch', 'toggle', 'on off'],
     hint: 'Tap or drag the switches',
     knobs: const [
@@ -101,20 +98,16 @@ StretchToggle(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'The sun dips toward the horizon and comes up as the moon. Clouds sink and stars pop in one by one.',
-    approach:
-        'A single painter draws sky, disc, craters, clouds and stars from one controller value. The disc follows a shallow arc and the craters roll in with it, which is why it reads as one body turning.',
+    summary: 'The sun dips toward the horizon and comes up as the moon. Clouds sink and stars pop in one by one.',
+    approach: 'A single painter draws sky, disc, craters, clouds and stars from one controller value. The disc follows a shallow arc and the craters roll in with it, which is why it reads as one body turning.',
     apis: [
       'CustomPainter',
       'AnimationController',
       'LinearGradient',
       'Canvas.clipRRect',
     ],
-    performance:
-        'About thirty simple shapes behind a RepaintBoundary, painted only during the transition.',
-    accessibility:
-        'A switch labelled Dark mode. Reduced motion changes the scene instantly.',
+    performance: 'About thirty simple shapes behind a RepaintBoundary, painted only during the transition.',
+    accessibility: 'A switch labelled Dark mode. Reduced motion changes the scene instantly.',
     curve: MotionCurves.move,
     curveName: 'MotionCurves.move',
     keywords: ['theme', 'dark mode', 'sun', 'moon', 'switch'],
@@ -157,14 +150,11 @@ DayNightToggle(
     category: _c,
     complexity: Complexity.simple,
     technique: Technique.implicit,
-    summary:
-        'Ink spreads from the centre, the tick is drawn in one stroke, and the label can be struck through.',
-    approach:
-        'TweenAnimationBuilder supplies one value and the painter reads it through three intervals: ink, tick and strike. A small sine dip gives the box a sense of being pressed.',
+    summary: 'Ink spreads from the centre, the tick is drawn in one stroke, and the label can be struck through.',
+    approach: 'TweenAnimationBuilder supplies one value and the painter reads it through three intervals: ink, tick and strike. A small sine dip gives the box a sense of being pressed.',
     apis: ['TweenAnimationBuilder', 'CustomPainter', 'PathMetric.extractPath'],
     performance: 'One small canvas per box. Long lists are fine.',
-    accessibility:
-        'Reports as a checkbox with its label, and the row is at least 48 px tall.',
+    accessibility: 'Reports as a checkbox with its label, and the row is at least 48 px tall.',
     keywords: ['todo', 'task', 'tick', 'strikethrough'],
     hint: 'Tick things off',
     knobs: const [
@@ -226,14 +216,11 @@ InkCheckbox(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.implicit,
-    summary:
-        'One dot for the whole group. It pours from the old choice to the new one like a droplet.',
-    approach:
-        'The dot has a leading and a trailing edge on different springs. Its width shrinks as its length grows, so it appears to keep the same volume.',
+    summary: 'One dot for the whole group. It pours from the old choice to the new one like a droplet.',
+    approach: 'The dot has a leading and a trailing edge on different springs. Its width shrinks as its length grows, so it appears to keep the same volume.',
     apis: ['SpringSimulation', 'Stack', 'Positioned', 'Semantics'],
     performance: 'Two springs for the group, however many options it has.',
-    accessibility:
-        'Options are marked as mutually exclusive and checked, with their hint read out. Row height grows with text scale.',
+    accessibility: 'Options are marked as mutually exclusive and checked, with their hint read out. Row height grows with text scale.',
     keywords: ['radio button', 'choice', 'droplet', 'selection'],
     hint: 'Pick another option',
     knobs: const [
@@ -308,10 +295,8 @@ TravelRadioGroup<String>(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.explicit,
-    summary:
-        'A settings row opens into its options. Rows drop in one by one and the chevron flattens on its way over.',
-    approach:
-        'A controller drives the height factor and a staggered interval per child. The chevron is painted, so instead of rotating it passes through a flat line.',
+    summary: 'A settings row opens into its options. Rows drop in one by one and the chevron flattens on its way over.',
+    approach: 'A controller drives the height factor and a staggered interval per child. The chevron is painted, so instead of rotating it passes through a flat line.',
     apis: [
       'AnimationController',
       'Align.heightFactor',
@@ -320,8 +305,7 @@ TravelRadioGroup<String>(
     ],
     performance:
         'Children are only built while the tile is at least partly open.',
-    accessibility:
-        'The header exposes an expanded state. Closed content is not in the tree at all.',
+    accessibility: 'The header exposes an expanded state. Closed content is not in the tree at all.',
     curve: MotionCurves.move,
     curveName: 'MotionCurves.move',
     keywords: ['accordion', 'disclosure', 'collapse', 'section'],
@@ -411,20 +395,16 @@ ExpandableTile(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'The menu swings down on a hinge from the field, and its options settle in after it.',
-    approach:
-        'OverlayPortal places the menu above everything while a CompositedTransformFollower keeps it attached to the field, even in a scroll view. A perspective rotation about the top edge supplies the hinge.',
+    summary: 'The menu swings down on a hinge from the field, and its options settle in after it.',
+    approach: 'OverlayPortal places the menu above everything while a CompositedTransformFollower keeps it attached to the field, even in a scroll view. A perspective rotation about the top edge supplies the hinge.',
     apis: [
       'OverlayPortal',
       'CompositedTransformFollower',
       'Matrix4.rotateX',
       'AnimationController',
     ],
-    performance:
-        'The overlay exists only while the menu is visible. Meant for short lists; use a sheet for more than about ten options.',
-    accessibility:
-        'The field reports expanded and collapsed. Options are buttons with a selected state, 48 px tall.',
+    performance: 'The overlay exists only while the menu is visible. Meant for short lists; use a sheet for more than about ten options.',
+    accessibility: 'The field reports expanded and collapsed. Options are buttons with a selected state, 48 px tall.',
     curve: SpringCurve(damping: 0.72),
     curveName: 'SpringCurve(damping: 0.72)',
     keywords: ['select', 'menu', 'picker', 'combobox'],
@@ -483,10 +463,8 @@ UnfoldDropdown<String>(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.implicit,
-    summary:
-        'A balloon inflates with the value and trails behind the drag as if it were on a string.',
-    approach:
-        'The thumb is exactly at the finger. The balloon has its own loose spring toward the same point, and the distance between the two becomes its tilt. No velocity tracking is needed.',
+    summary: 'A balloon inflates with the value and trails behind the drag as if it were on a string.',
+    approach: 'The thumb is exactly at the finger. The balloon has its own loose spring toward the same point, and the distance between the two becomes its tilt. No velocity tracking is needed.',
     apis: [
       'SpringSimulation',
       'CustomPainter',
@@ -495,8 +473,7 @@ UnfoldDropdown<String>(
     ],
     performance:
         'Rebuilds a small stack during a drag. The balloon is one path.',
-    accessibility:
-        'A semantic slider with increase and decrease actions and spoken values. The hit area is 48 px tall.',
+    accessibility: 'A semantic slider with increase and decrease actions and spoken values. The hit area is 48 px tall.',
     keywords: ['range', 'seek', 'value', 'tooltip'],
     hint: 'Drag the handle quickly',
     knobs: const [
@@ -557,15 +534,11 @@ BalloonSlider(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.explicit,
-    summary:
-        'The bell rings when the count goes up, with the clapper swinging a beat behind.',
-    approach:
-        'Bell and clapper are two pendulums with the same decay. Delaying the clapper by a few percent is enough to make the drawing read as a bell. The badge springs in and rolls its number.',
+    summary: 'The bell rings when the count goes up, with the clapper swinging a beat behind.',
+    approach: 'Bell and clapper are two pendulums with the same decay. Delaying the clapper by a few percent is enough to make the drawing read as a bell. The badge springs in and rolls its number.',
     apis: ['CustomPainter', 'AnimationController', 'AnimatedSwitcher'],
-    performance:
-        'Paints for about a second per ring, then stops. Counts that go down do not ring.',
-    accessibility:
-        'A live region announces the unread count. Reduced motion only updates the badge.',
+    performance: 'Paints for about a second per ring, then stops. Counts that go down do not ring.',
+    accessibility: 'A live region announces the unread count. Reduced motion only updates the badge.',
     keywords: ['alert', 'badge', 'ring', 'unread'],
     hint: 'Send a notification',
     knobs: const [
@@ -634,15 +607,11 @@ NotificationBell(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.explicit,
-    summary:
-        'A dialog springs out of the button that opened it while the page behind falls out of focus.',
-    approach:
-        'A RawDialogRoute whose transition starts at the anchor widget\'s position. Opening uses a spring; closing uses a short plain ease, because a dialog you dismissed should not ask for attention.',
+    summary: 'A dialog springs out of the button that opened it while the page behind falls out of focus.',
+    approach: 'A RawDialogRoute whose transition starts at the anchor widget\'s position. Opening uses a spring; closing uses a short plain ease, because a dialog you dismissed should not ask for attention.',
     apis: ['RawDialogRoute', 'BackdropFilter', 'SpringCurve'],
-    performance:
-        'The backdrop blur is the expensive part. Set barrierBlur to 0 on low-end devices.',
-    accessibility:
-        'Barrier label, focus trap and back handling come from the route. Reduced motion fades without blur or travel.',
+    performance: 'The backdrop blur is the expensive part. Set barrierBlur to 0 on low-end devices.',
+    accessibility: 'Barrier label, focus trap and back handling come from the route. Reduced motion fades without blur or travel.',
     curve: SpringCurve(damping: 0.62),
     curveName: 'SpringCurve(damping: 0.62)',
     keywords: ['alert', 'modal', 'popup', 'confirm'],
@@ -757,10 +726,8 @@ Builder(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'A bottom sheet that stretches when over-pulled, recoils, and leaves when flicked down.',
-    approach:
-        'The sheet position is an unbounded controller in units of its own height. Above rest, drag deltas shrink exponentially and the sheet is scaled from its base, so it stretches and never shows a gap underneath.',
+    summary: 'A bottom sheet that stretches when over-pulled, recoils, and leaves when flicked down.',
+    approach: 'The sheet position is an unbounded controller in units of its own height. Above rest, drag deltas shrink exponentially and the sheet is scaled from its base, so it stretches and never shows a gap underneath.',
     apis: [
       'PopupRoute',
       'SpringSimulation',
@@ -769,8 +736,7 @@ Builder(
     ],
     performance:
         'Moves by transform. Content is laid out once, when the sheet opens.',
-    accessibility:
-        'The barrier dismisses with a label and system back closes it. Reduced motion fades it in at rest.',
+    accessibility: 'The barrier dismisses with a label and system back closes it. Reduced motion fades it in at rest.',
     keywords: ['modal', 'drawer', 'rubber band', 'drag'],
     hint: 'Open it, then pull up and flick down',
     fullBleed: true,
@@ -881,20 +847,16 @@ FilledButton(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.implicit,
-    summary:
-        'New toasts push older ones back in depth, so a burst of messages never climbs over the content.',
-    approach:
-        'Depth is just the toast\'s index from the front. Slide, scale and opacity animate implicitly when that index changes. A toast that leaves stays in the list until its exit has finished.',
+    summary: 'New toasts push older ones back in depth, so a burst of messages never climbs over the content.',
+    approach: 'Depth is just the toast\'s index from the front. Slide, scale and opacity animate implicitly when that index changes. A toast that leaves stays in the list until its exit has finished.',
     apis: [
       'AnimatedSlide',
       'AnimatedScale',
       'TweenAnimationBuilder',
       'Dismissible',
     ],
-    performance:
-        'Three visible toasts at most by default. Timers are cancelled on dismissal and disposal.',
-    accessibility:
-        'Each toast is a live region. Give messages with an action a longer duration, or repeat the action elsewhere.',
+    performance: 'Three visible toasts at most by default. Timers are cancelled on dismissal and disposal.',
+    accessibility: 'Each toast is a live region. Give messages with an action a longer duration, or repeat the action elsewhere.',
     keywords: ['snackbar', 'notification', 'message', 'sonner'],
     hint: 'Send a few, then swipe one away',
     fullBleed: true,
@@ -975,15 +937,11 @@ ToastStack(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.explicit,
-    summary:
-        'A box drops in, its flaps fall open, and a few shapes drift out while the message rises.',
-    approach:
-        'An entrance controller handles the drop and the flaps; a second one loops the drift. The painter merges both, so the idle loop is already running when the entrance ends.',
+    summary: 'A box drops in, its flaps fall open, and a few shapes drift out while the message rises.',
+    approach: 'An entrance controller handles the drop and the flaps; a second one loops the drift. The painter merges both, so the idle loop is already running when the entrance ends.',
     apis: ['CustomPainter', 'Listenable.merge', 'AnimationController'],
-    performance:
-        'One small canvas behind a RepaintBoundary. The loop pauses when TickerMode is off, for example on a covered route.',
-    accessibility:
-        'The illustration is decorative and hidden from semantics; title and message are plain text. Reduced motion shows the open box, still.',
+    performance: 'One small canvas behind a RepaintBoundary. The loop pauses when TickerMode is off, for example on a covered route.',
+    accessibility: 'The illustration is decorative and hidden from semantics; title and message are plain text. Reduced motion shows the open box, still.',
     loops: true,
     keywords: ['placeholder', 'no data', 'illustration', 'box'],
     knobs: const [
@@ -1020,10 +978,8 @@ EmptyState(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'A plug hangs loose and sparks. Retry pushes it home and current runs down the cable; failure throws it back out.',
-    approach:
-        'One controller moves the plug, with an anticipating ease going in and a loose spring coming out. Another loops the bob, the sparks and the current. The cable is a curve that always ends at the plug.',
+    summary: 'A plug hangs loose and sparks. Retry pushes it home and current runs down the cable; failure throws it back out.',
+    approach: 'One controller moves the plug, with an anticipating ease going in and a loose spring coming out. Another loops the bob, the sparks and the current. The cable is a curve that always ends at the plug.',
     apis: [
       'CustomPainter',
       'AnimationController',
@@ -1031,8 +987,7 @@ EmptyState(
     ],
     performance:
         'Two cables and a few rounded rectangles per frame. No images.',
-    accessibility:
-        'Everything the drawing says is also in the text and the button label. Reduced motion shows only the two end states.',
+    accessibility: 'Everything the drawing says is also in the text and the button label. Reduced motion shows only the two end states.',
     loops: true,
     keywords: ['offline', 'network', 'retry', 'error'],
     hint: 'Try again',
@@ -1082,15 +1037,12 @@ ConnectionErrorState(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.explicit,
-    summary:
-        'Colour floods up from the button, a check is stamped in its centre and the details follow.',
-    approach:
-        'A circular clip grows from a chosen alignment to the farthest corner. Ring, check, echo and text are later intervals on the same controller, each starting before the previous one ends.',
+    summary: 'Colour floods up from the button, a check is stamped in its centre and the details follow.',
+    approach: 'A circular clip grows from a chosen alignment to the farthest corner. Ring, check, echo and text are later intervals on the same controller, each starting before the previous one ends.',
     apis: ['CustomClipper', 'AnimationController', 'Interval', 'PathMetric'],
     performance:
         'The overlay is not built until the first frame of the sequence.',
-    accessibility:
-        'The title is a live region and the content underneath is hidden from semantics once covered. Reduced motion shows the result at once.',
+    accessibility: 'The title is a live region and the content underneath is hidden from semantics once covered. Reduced motion shows the result at once.',
     curve: MotionCurves.move,
     curveName: 'MotionCurves.move',
     keywords: ['payment', 'confirmation', 'check', 'done'],

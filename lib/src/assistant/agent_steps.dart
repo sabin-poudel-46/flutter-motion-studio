@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -69,8 +69,7 @@ class AgentSteps extends StatefulWidget {
   State<AgentSteps> createState() => _AgentStepsState();
 }
 
-class _AgentStepsState extends State<AgentSteps>
-    with SingleTickerProviderStateMixin {
+class _AgentStepsState extends State<AgentSteps> with MotionTickers {
   late final AnimationController _spin = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1100),

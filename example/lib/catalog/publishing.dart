@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../app/theme.dart';
 import 'demo_kit.dart';
@@ -19,15 +19,12 @@ final List<MotionEntry> publishingEntries = [
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.implicit,
-    summary:
-        'A roller turns the draft into the finished page. It is exactly as far down as the work is.',
-    approach:
-        'Both pages are clipped at the same line, which a spring moves towards the real progress. Marks on the roller are placed by the distance it has rolled, so it never slips.',
+    summary: 'A roller turns the draft into the finished page. It is exactly as far down as the work is.',
+    approach: 'Both pages are clipped at the same line, which a spring moves towards the real progress. Marks on the roller are placed by the distance it has rolled, so it never slips.',
     apis: ['SpringBuilder', 'CustomClipper', 'CustomPainter', 'LinearGradient'],
     performance:
         'Two rectangular clips and one painter. Neither page is rebuilt.',
-    accessibility:
-        'Reports the percentage. Only the page that applies can be read out: the draft until it is done, then the result.',
+    accessibility: 'Reports the percentage. Only the page that applies can be read out: the draft until it is done, then the result.',
     keywords: ['publish', 'upload', 'progress', 'release', 'before after'],
     hint: 'Publish the draft',
     knobs: const [
@@ -68,10 +65,8 @@ GestureDetector(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.implicit,
-    summary:
-        'A chapter covered word by word. When access is confirmed the covers draw back in reading order.',
-    approach:
-        'Every hidden word has a cover of its own size from text layout. Letters under a cover are clipped away rather than painted over, so none show through a translucent colour.',
+    summary: 'A chapter covered word by word. When access is confirmed the covers draw back in reading order.',
+    approach: 'Every hidden word has a cover of its own size from text layout. Letters under a cover are clipped away rather than painted over, so none show through a translucent colour.',
     apis: [
       'TextPainter',
       'Path.combine',
@@ -80,8 +75,7 @@ GestureDetector(
     ],
     performance:
         'Text is laid out once. A frame is one clip and a few dozen boxes.',
-    accessibility:
-        'While locked, only the free part is read, followed by a note that the rest is locked.',
+    accessibility: 'While locked, only the free part is read, followed by a note that the rest is locked.',
     keywords: ['paywall', 'premium', 'chapter', 'redacted', 'teaser', 'access'],
     hint: 'Unlock the chapter',
     knobs: const [
@@ -118,10 +112,8 @@ GestureDetector(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.explicit,
-    summary:
-        'The receipt feeds out of its slot line by line, pausing at each the way small printers do.',
-    approach:
-        'The paper is finished from the start and sits above a clip. Its travel is cut into as many steps as there are lines, each with a run and a rest.',
+    summary: 'The receipt feeds out of its slot line by line, pausing at each the way small printers do.',
+    approach: 'The paper is finished from the start and sits above a clip. Its travel is cut into as many steps as there are lines, each with a run and a rest.',
     apis: [
       'AnimationController',
       'FractionalTranslation',
@@ -129,8 +121,7 @@ GestureDetector(
       'CustomPainter',
     ],
     performance: 'The paper is cached and only moved.',
-    accessibility:
-        'The lines can be read once it is printed. With reduced motion it is simply there.',
+    accessibility: 'The lines can be read once it is printed. With reduced motion it is simply there.',
     keywords: ['payment', 'invoice', 'purchase', 'checkout', 'order', 'total'],
     hint: 'Pay, then wait for the confirmation',
     knobs: const [
@@ -170,10 +161,8 @@ GestureDetector(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.implicit,
-    summary:
-        'Only an outline until the membership starts. Then colour pours in from the corner and light runs over it once.',
-    approach:
-        'The colour is clipped to a front that starts wavy and straightens as it arrives. Each line of text changes ink at the moment the colour passes beneath it.',
+    summary: 'Only an outline until the membership starts. Then colour pours in from the corner and light runs over it once.',
+    approach: 'The colour is clipped to a front that starts wavy and straightens as it arrives. Each line of text changes ink at the moment the colour passes beneath it.',
     apis: [
       'TweenAnimationBuilder',
       'CustomPainter',

@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -51,7 +51,7 @@ class ConnectionErrorState extends StatefulWidget {
 }
 
 class _ConnectionErrorStateState extends State<ConnectionErrorState>
-    with TickerProviderStateMixin {
+    with MotionTickers {
   late final AnimationController _plug = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 420),

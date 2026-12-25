@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -75,8 +75,7 @@ class BookTower extends StatefulWidget {
   State<BookTower> createState() => _BookTowerState();
 }
 
-class _BookTowerState extends State<BookTower>
-    with SingleTickerProviderStateMixin {
+class _BookTowerState extends State<BookTower> with MotionTickers {
   late final AnimationController _drop =
       AnimationController(vsync: this, duration: widget.duration, value: 1)
         ..addStatusListener((s) {

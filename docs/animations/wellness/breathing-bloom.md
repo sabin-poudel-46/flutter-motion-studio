@@ -19,7 +19,7 @@ Petals slide out from behind one another as you breathe in, wait with you, and f
 This sample is compiled and mounted by the test suite.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
 
 class Example extends StatefulWidget {

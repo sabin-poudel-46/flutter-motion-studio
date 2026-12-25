@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../app/theme.dart';
 import 'demo_kit.dart';
@@ -23,14 +23,11 @@ final List<MotionEntry> writingEntries = [
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.implicit,
-    summary:
-        'Switches that sit side by side melt into one shape when both are on. Aa turns the bar over to paragraph styles.',
-    approach:
-        'Each switch has a value between off and on, and the corners it shares with a neighbour are squared by the smaller of the two. The letters Aa redraw themselves as a cross, using the legs of the capital.',
+    summary: 'Switches that sit side by side melt into one shape when both are on. Aa turns the bar over to paragraph styles.',
+    approach: 'Each switch has a value between off and on, and the corners it shares with a neighbour are squared by the smaller of the two. The letters Aa redraw themselves as a cross, using the legs of the capital.',
     apis: ['ValuesBuilder', 'SpringBuilder', 'CustomPainter', 'AnimatedSize'],
     performance: 'One painter behind all the switches.',
-    accessibility:
-        'Switches report on and off by name, and every target is 48 px. The style button names the current style.',
+    accessibility: 'Switches report on and off by name, and every target is 48 px. The style button names the current style.',
     keywords: ['toolbar', 'editor', 'rich text', 'bold', 'italic', 'markdown'],
     hint: 'Switch some on, then tap Aa',
     knobs: const [
@@ -146,10 +143,8 @@ FormatBar(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.explicit,
-    summary:
-        'A quiet line that says where your words are. One ring opens, closes, breaks into dashes or asks for attention.',
-    approach:
-        'All states are drawn by the same painter, which blends from the last state to the next. When saving ends the ring completes its turn before it closes, so there is no jump.',
+    summary: 'A quiet line that says where your words are. One ring opens, closes, breaks into dashes or asks for attention.',
+    approach: 'All states are drawn by the same painter, which blends from the last state to the next. When saving ends the ring completes its turn before it closes, so there is no jump.',
     apis: [
       'AnimationController',
       'CustomPainter',
@@ -157,8 +152,7 @@ FormatBar(
       'AnimatedSwitcher',
     ],
     performance: 'Turns only while saving; otherwise nothing runs.',
-    accessibility:
-        'The label is a live region, so changes are announced without moving focus. State is never shown by colour alone.',
+    accessibility: 'The label is a live region, so changes are announced without moving focus. State is never shown by colour alone.',
     keywords: ['autosave', 'sync', 'offline', 'draft', 'status', 'cloud'],
     hint: 'Choose a state',
     knobs: const [
@@ -238,15 +232,11 @@ SaveIndicator(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Accept a correction and only that word is swapped. The rest of the line makes room for it.',
-    approach:
-        'Old and new text are compared word by word from both ends. Words they share move from their old place to the new one; the middle is exchanged, the old word sinking as the new one rises.',
+    summary: 'Accept a correction and only that word is swapped. The rest of the line makes room for it.',
+    approach: 'Old and new text are compared word by word from both ends. Words they share move from their old place to the new one; the middle is exchanged, the old word sinking as the new one rises.',
     apis: ['TextPainter', 'AnimationController', 'CustomPainter'],
-    performance:
-        'One layout per change. Fading uses a layer the size of a single word for a few frames.',
-    accessibility:
-        'Read as one text. Each issue is offered as a named action, so it can be reviewed without hitting a small word.',
+    performance: 'One layout per change. Fading uses a layer the size of a single word for a few frames.',
+    accessibility: 'Read as one text. Each issue is offered as a named action, so it can be reviewed without hitting a small word.',
     keywords: ['spelling', 'grammar', 'proofreading', 'typo', 'edit', 'diff'],
     hint: 'Tap an underlined word',
     knobs: const [
@@ -292,14 +282,11 @@ CorrectableText(
     category: _c,
     complexity: Complexity.simple,
     technique: Technique.implicit,
-    summary:
-        'A small ring that fills as you write. When room runs short it grows and counts; past the limit it shakes its head.',
-    approach:
-        'Fill, size and shake are three springs with new targets for each character. Going over alternates the target from side to side, so fast typing shakes harder.',
+    summary: 'A small ring that fills as you write. When room runs short it grows and counts; past the limit it shakes its head.',
+    approach: 'Fill, size and shake are three springs with new targets for each character. Going over alternates the target from side to side, so fast typing shakes harder.',
     apis: ['SpringBuilder', 'TweenAnimationBuilder', 'CustomPainter'],
     performance: 'A single small painter.',
-    accessibility:
-        'Says how many characters are left, and only announces it once room runs short.',
+    accessibility: 'Says how many characters are left, and only announces it once room runs short.',
     keywords: ['limit', 'counter', 'composer', 'post', 'length', 'ring'],
     hint: 'Keep typing',
     knobs: const [
@@ -373,18 +360,15 @@ Column(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.explicit,
-    summary:
-        'Pick a paragraph and the others step back, further the further away they are. The page glides so your place stays put.',
-    approach:
-        'Ink strength falls by a fixed share per paragraph of distance, and the scroll view brings the current one to a chosen height. Colour is animated, not opacity, so no layers are needed.',
+    summary: 'Pick a paragraph and the others step back, further the further away they are. The page glides so your place stays put.',
+    approach: 'Ink strength falls by a fixed share per paragraph of distance, and the scroll view brings the current one to a chosen height. Colour is animated, not opacity, so no layers are needed.',
     apis: [
       'TweenAnimationBuilder',
       'ScrollPosition.ensureVisible',
       'ScrollController',
     ],
     performance: 'Only paragraphs whose strength changes are repainted.',
-    accessibility:
-        'Paragraphs are buttons that report which one is selected. Dimming never hides text from a screen reader.',
+    accessibility: 'Paragraphs are buttons that report which one is selected. Dimming never hides text from a screen reader.',
     keywords: ['distraction free', 'typewriter', 'dim', 'editor', 'zen'],
     hint: 'Tap a paragraph, tap it again to leave',
     knobs: const [

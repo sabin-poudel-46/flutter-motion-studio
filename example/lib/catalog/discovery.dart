@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'demo_kit.dart';
 import 'entry.dart';
@@ -34,15 +34,11 @@ final List<MotionEntry> discoveryEntries = [
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Pick what you like to read. A chosen bubble swells and shoulders the others aside.',
-    approach:
-        'A small physics simulation. Every bubble is drawn to the middle, overlaps are pushed apart evenly, and sizes run on springs. The resting layout is solved before the first frame, so nothing jumps on arrival.',
+    summary: 'Pick what you like to read. A chosen bubble swells and shoulders the others aside.',
+    approach: 'A small physics simulation. Every bubble is drawn to the middle, overlaps are pushed apart evenly, and sizes run on springs. The resting layout is solved before the first frame, so nothing jumps on arrival.',
     apis: ['Ticker', 'Stack', 'LayoutBuilder', 'CustomPainter'],
-    performance:
-        'Every pair is compared, which suits up to about thirty topics. The ticker stops when the huddle settles.',
-    accessibility:
-        'Each bubble is a button that reports whether it is chosen. With reduced motion the new layout appears at once.',
+    performance: 'Every pair is compared, which suits up to about thirty topics. The ticker stops when the huddle settles.',
+    accessibility: 'Each bubble is a button that reports whether it is chosen. With reduced motion the new layout appears at once.',
     keywords: ['genre', 'interests', 'onboarding', 'tags', 'physics', 'chips'],
     hint: 'Choose some topics',
     knobs: const [
@@ -108,15 +104,11 @@ TopicBubbles(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.implicit,
-    summary:
-        'Change the filter and covers that no longer fit shrink away while the rest slide together.',
-    approach:
-        'Every item keeps its identity and a spring for its place. Hidden items shrink where they stood; one that comes back later appears in its new place instead of flying in from the old one.',
+    summary: 'Change the filter and covers that no longer fit shrink away while the rest slide together.',
+    approach: 'Every item keeps its identity and a spring for its place. Hidden items shrink where they stood; one that comes back later appears in its new place instead of flying in from the old one.',
     apis: ['SpringOffsetBuilder', 'SpringBuilder', 'Stack', 'LayoutBuilder'],
-    performance:
-        'Items move by transform and are removed once hidden. Meant for a screenful, not an endless list.',
-    accessibility:
-        'Hidden items leave the semantics tree at once. Tiles keep their own labels.',
+    performance: 'Items move by transform and are removed once hidden. Meant for a screenful, not an endless list.',
+    accessibility: 'Hidden items leave the semantics tree at once. Tiles keep their own labels.',
     keywords: ['sort', 'category', 'rearrange', 'layout', 'search results'],
     hint: 'Try the filters',
     knobs: const [

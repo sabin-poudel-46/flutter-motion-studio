@@ -5,9 +5,9 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:motion_studio_showcase/main.dart';
 import 'package:motion_studio_showcase/screens/home_screen.dart';
 
@@ -64,9 +64,8 @@ void main() {
           final image = await render.toImage(pixelRatio: 2);
           final png = await image.toByteData(format: ui.ImageByteFormat.png);
           out.createSync(recursive: true);
-          File(
-            '${out.path}/$name.png',
-          ).writeAsBytesSync(png!.buffer.asUint8List());
+          File('${out.path}/$name.png')
+              .writeAsBytesSync(png!.buffer.asUint8List());
         });
       } finally {
         await tester.pumpWidget(const SizedBox());

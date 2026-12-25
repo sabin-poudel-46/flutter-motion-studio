@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../app/theme.dart';
 import 'demo_kit.dart';
@@ -37,15 +37,11 @@ final List<MotionEntry> backdropsEntries = [
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Curtains of green and violet light fold across the stars and shimmer in a still lake.',
-    approach:
-        'Four curtains hang from rails that fold slowly. Each is sharp along its hem and fades upwards, from one colour into the other. Fine rays are laid along the fold instead of straight across, so they bunch up at the turns. The lake looks up the same sky, squeezed and shivering.',
+    summary: 'Curtains of green and violet light fold across the stars and shimmer in a still lake.',
+    approach: 'Four curtains hang from rails that fold slowly. Each is sharp along its hem and fades upwards, from one colour into the other. Fine rays are laid along the fold instead of straight across, so they bunch up at the turns. The lake looks up the same sky, squeezed and shivering.',
     apis: ['FragmentShader', 'Ticker', 'ShaderCanvas'],
-    performance:
-        'One full-area shader pass without textures. It runs while visible: lower activity slows it, zero stops the clock. Without shaders, a still sky with a band of light is drawn.',
-    accessibility:
-        'Decorative. Changes are slow and never flash. With reduced motion the sky is still.',
+    performance: 'One full-area shader pass without textures. It runs while visible: lower activity slows it, zero stops the clock. Without shaders, a still sky with a band of light is drawn.',
+    accessibility: 'Decorative. Changes are slow and never flash. With reduced motion the sky is still.',
     keywords: [
       'aurora',
       'sky',
@@ -89,15 +85,11 @@ NorthernLights(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Nine colours pinned to a loose cloth that folds in slow water. New colours dye it gradually, and a finger pulls at it.',
-    approach:
-        'Colours sit on the knots of a grid. Between them they are eased and mixed as light, which avoids both visible seams and grey middles. Knots drift, those on the rim only along it, and a travelling wave bends the mesh and lights its folds.',
+    summary: 'Nine colours pinned to a loose cloth that folds in slow water. New colours dye it gradually, and a finger pulls at it.',
+    approach: 'Colours sit on the knots of a grid. Between them they are eased and mixed as light, which avoids both visible seams and grey middles. Knots drift, those on the rim only along it, and a travelling wave bends the mesh and lights its folds.',
     apis: ['Canvas.drawVertices', 'Vertices.raw', 'Ticker', 'Listener'],
-    performance:
-        'One mesh of 729 points per frame and no shader or blur, so it is safe at full screen on slow devices. The clock stops when speed or drift is zero.',
-    accessibility:
-        'Check the contrast of text against the lightest colour. With reduced motion the cloth is still and new colours appear at once.',
+    performance: 'One mesh of 729 points per frame and no shader or blur, so it is safe at full screen on slow devices. The clock stops when speed or drift is zero.',
+    accessibility: 'Check the contrast of text against the lightest colour. With reduced motion the cloth is still and new colours appear at once.',
     keywords: ['mesh gradient', 'background', 'hero', 'onboarding', 'fluid'],
     hint: 'Pull at the cloth, or change its colours',
     fullBleed: true,
@@ -202,15 +194,11 @@ SilkGradient(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Sun falls through a canopy in slowly shifting shafts, and dust lights up as it drifts across.',
-    approach:
-        'Brightness depends mostly on the angle to the light: two rows of gaps slide past each other like leaves on different branches. It is drawn with coverage equal to its brightness, so it can lie over any picture. Dust drifts in smooth noise and flashes as it turns.',
+    summary: 'Sun falls through a canopy in slowly shifting shafts, and dust lights up as it drifts across.',
+    approach: 'Brightness depends mostly on the angle to the light: two rows of gaps slide past each other like leaves on different branches. It is drawn with coverage equal to its brightness, so it can lie over any picture. Dust drifts in smooth noise and flashes as it turns.',
     apis: ['FragmentShader', 'Canvas.drawRawAtlas', 'Ticker'],
-    performance:
-        'One light shader pass and one draw call for the dust. The picture below is not repainted. Runs while visible. Without shaders, one soft pool of light is drawn.',
-    accessibility:
-        'Decorative and does not take touches. With reduced motion the light is still.',
+    performance: 'One light shader pass and one draw call for the dust. The picture below is not repainted. Runs while visible. Without shaders, one soft pool of light is drawn.',
+    accessibility: 'Decorative and does not take touches. With reduced motion the light is still.',
     keywords: ['god rays', 'sunbeam', 'forest', 'volumetric', 'dust', 'shader'],
     fullBleed: true,
     loops: true,

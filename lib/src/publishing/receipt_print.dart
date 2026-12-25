@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -74,8 +74,7 @@ class ReceiptPrint extends StatefulWidget {
   State<ReceiptPrint> createState() => _ReceiptPrintState();
 }
 
-class _ReceiptPrintState extends State<ReceiptPrint>
-    with SingleTickerProviderStateMixin {
+class _ReceiptPrintState extends State<ReceiptPrint> with MotionTickers {
   late final AnimationController _feed =
       AnimationController(vsync: this, value: widget.printed ? 1 : 0)
         ..addStatusListener((s) {

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 
 import '../core/clock.dart';
+import '../core/motion.dart';
 import '../core/noise.dart';
 import '../core/particles.dart';
 
@@ -49,8 +50,7 @@ class Fireflies extends StatefulWidget {
   State<Fireflies> createState() => _FirefliesState();
 }
 
-class _FirefliesState extends State<Fireflies>
-    with SingleTickerProviderStateMixin, SceneClock {
+class _FirefliesState extends State<Fireflies> with MotionTickers, SceneClock {
   final SmoothNoise _noise = SmoothNoise(21);
   late ParticlePool _halo, _core;
   late List<double> _phase, _rate, _depth, _flash;

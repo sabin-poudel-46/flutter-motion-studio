@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -66,7 +66,7 @@ class CouponTear extends StatefulWidget {
   State<CouponTear> createState() => _CouponTearState();
 }
 
-class _CouponTearState extends State<CouponTear> with TickerProviderStateMixin {
+class _CouponTearState extends State<CouponTear> with MotionTickers {
   // 0 is attached, 1 is the moment the last fibre gives.
   late final AnimationController _pull = AnimationController(
     vsync: this,

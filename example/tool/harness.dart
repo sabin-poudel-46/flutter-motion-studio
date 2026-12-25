@@ -1,10 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:motion_studio_showcase/app/theme.dart';
 import 'package:motion_studio_showcase/catalog/entry.dart';
 import 'package:motion_studio_showcase/catalog/motion_script.dart';
@@ -68,6 +68,9 @@ class StageHost extends StatelessWidget {
     this.brightness = Brightness.light,
     this.size = stageSize,
     this.reduceMotion = false,
+    this.paused = false,
+    this.speed = 1,
+    this.direction = TextDirection.ltr,
   });
 
   final MotionEntry entry;
@@ -78,6 +81,9 @@ class StageHost extends StatelessWidget {
   final Brightness brightness;
   final Size size;
   final bool reduceMotion;
+  final bool paused;
+  final double speed;
+  final TextDirection direction;
 
   @override
   Widget build(BuildContext context) => MaterialApp(
@@ -85,19 +91,23 @@ class StageHost extends StatelessWidget {
     theme: showcaseTheme(brightness),
     builder: (context, child) => MediaQuery(
       data: MediaQuery.of(context).copyWith(disableAnimations: reduceMotion),
-      child: child!,
+      child: Directionality(textDirection: direction, child: child!),
     ),
     home: Center(
       child: SizedBox.fromSize(
         size: size,
         child: RepaintBoundary(
           key: boundaryKey,
-          child: MotionStage(
-            entry: entry,
-            knobs: knobs ?? KnobValues(entry.knobs),
-            touch: script?.touch,
-            canvasKey: canvasKey,
-            radius: 0,
+          child: MotionScope(
+            paused: paused,
+            speed: speed,
+            child: MotionStage(
+              entry: entry,
+              knobs: knobs ?? KnobValues(entry.knobs),
+              touch: script?.touch,
+              canvasKey: canvasKey,
+              radius: 0,
+            ),
           ),
         ),
       ),

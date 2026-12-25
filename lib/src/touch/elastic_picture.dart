@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart';
 
 import '../core/clock.dart';
+import '../core/motion.dart';
 import '../core/shading.dart';
 
 /// Makes its child stretch like a rubber sheet.
@@ -52,7 +53,7 @@ class _Grip {
 }
 
 class _ElasticPictureState extends State<ElasticPicture>
-    with SingleTickerProviderStateMixin, SceneClock {
+    with MotionTickers, SceneClock {
   static const cells = 18, side = cells + 1, count = side * side;
 
   /// Displacement of every knot and its speed, in logical pixels.

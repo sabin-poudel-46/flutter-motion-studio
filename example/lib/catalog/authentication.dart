@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'demo_kit.dart';
 import 'entry.dart';
@@ -15,15 +15,11 @@ final List<MotionEntry> authenticationEntries = [
     category: _c,
     complexity: Complexity.simple,
     technique: Technique.explicit,
-    summary:
-        'Form rows rise into place one after another, so a sign-in screen assembles itself in reading order.',
-    approach:
-        'One AnimationController covers the whole sequence. Each row reads it through an Interval offset by the stagger, then applies a fade, a short rise and a slight scale. The easing starts fast and settles slowly, which keeps the last row from feeling late.',
+    summary: 'Form rows rise into place one after another, so a sign-in screen assembles itself in reading order.',
+    approach: 'One AnimationController covers the whole sequence. Each row reads it through an Interval offset by the stagger, then applies a fade, a short rise and a slight scale. The easing starts fast and settles slowly, which keeps the last row from feeling late.',
     apis: ['AnimationController', 'Interval', 'FadeTransition', 'Transform'],
-    performance:
-        'One ticker regardless of row count. Children are passed through untouched, so only transforms and opacity change per frame.',
-    accessibility:
-        'With reduced motion the rows only fade; nothing travels. Focus order follows the column from the first frame.',
+    performance: 'One ticker regardless of row count. Children are passed through untouched, so only transforms and opacity change per frame.',
+    accessibility: 'With reduced motion the rows only fade; nothing travels. Focus order follows the column from the first frame.',
     replayOnTune: true,
     curve: MotionCurves.enter,
     curveName: 'MotionCurves.enter',
@@ -101,20 +97,16 @@ StaggeredEntrance(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.implicit,
-    summary:
-        'One form reshapes between sign-in and sign-up. Shared fields stay put, so typed text survives the switch.',
-    approach:
-        'Extra fields live in the tree at all times and unfold through a height factor driven by TweenAnimationBuilder. The selector thumb, button label and fields share one duration and curve, so the whole form reads as a single movement.',
+    summary: 'One form reshapes between sign-in and sign-up. Shared fields stay put, so typed text survives the switch.',
+    approach: 'Extra fields live in the tree at all times and unfold through a height factor driven by TweenAnimationBuilder. The selector thumb, button label and fields share one duration and curve, so the whole form reads as a single movement.',
     apis: [
       'TweenAnimationBuilder',
       'AnimatedAlign',
       'AnimatedSwitcher',
       'Align.heightFactor',
     ],
-    performance:
-        'The unfold relayouts the form while it runs, about half a second. Keep heavy widgets outside the field slots.',
-    accessibility:
-        'Collapsed fields leave the focus and semantics trees. Both modes are exposed as buttons with a selected state.',
+    performance: 'The unfold relayouts the form while it runs, about half a second. Keep heavy widgets outside the field slots.',
+    accessibility: 'Collapsed fields leave the focus and semantics trees. Both modes are exposed as buttons with a selected state.',
     curve: MotionCurves.move,
     curveName: 'MotionCurves.move',
     keywords: ['register', 'sign up', 'segmented'],
@@ -181,20 +173,16 @@ AuthModeMorph(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.explicit,
-    summary:
-        'The label lifts into a notch, and the focus stroke leaves it in both directions to meet on the far side.',
-    approach:
-        'A CustomPainter builds the outline as one open path that begins and ends at the notch. PathMetric extracts equal lengths from both ends, so the two strokes always meet exactly opposite the label whatever the field size.',
+    summary: 'The label lifts into a notch, and the focus stroke leaves it in both directions to meet on the far side.',
+    approach: 'A CustomPainter builds the outline as one open path that begins and ends at the notch. PathMetric extracts equal lengths from both ends, so the two strokes always meet exactly opposite the label whatever the field size.',
     apis: [
       'CustomPainter',
       'PathMetric.extractPath',
       'AnimationController',
       'FocusNode',
     ],
-    performance:
-        'The painter listens to the controllers directly. Focusing repaints the outline without rebuilding the text field.',
-    accessibility:
-        'The floating label is hidden from semantics and supplied to the field itself, so it is announced once. Reduced motion switches states instantly.',
+    performance: 'The painter listens to the controllers directly. Focusing repaints the outline without rebuilding the text field.',
+    accessibility: 'The floating label is hidden from semantics and supplied to the field itself, so it is announced once. Reduced motion switches states instantly.',
     curve: MotionCurves.move,
     curveName: 'MotionCurves.move',
     keywords: ['email', 'input', 'outline', 'floating label'],
@@ -255,19 +243,15 @@ TraceField(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'The eye opens and the bullets decode into letters from left to right, with an accent on the character being revealed.',
-    approach:
-        'A TextEditingController subclass overrides buildTextSpan and renders the first part of the text plainly and the rest as bullets. Bullets take as many code units as the glyph they hide, which keeps the caret and selection correct.',
+    summary: 'The eye opens and the bullets decode into letters from left to right, with an accent on the character being revealed.',
+    approach: 'A TextEditingController subclass overrides buildTextSpan and renders the first part of the text plainly and the rest as bullets. Bullets take as many code units as the glyph they hide, which keeps the caret and selection correct.',
     apis: [
       'TextEditingController.buildTextSpan',
       'AnimationController',
       'CustomPainter',
     ],
-    performance:
-        'Only the text spans change per frame. Passwords are short, so the span list stays tiny.',
-    accessibility:
-        'At rest the field is a real secure field with obscureText on, so screen readers and the platform treat it as one. The toggle has a tooltip and swaps its label.',
+    performance: 'Only the text spans change per frame. Passwords are short, so the span list stays tiny.',
+    accessibility: 'At rest the field is a real secure field with obscureText on, so screen readers and the platform treat it as one. The toggle has a tooltip and swaps its label.',
     keywords: ['show password', 'eye', 'visibility', 'obscure'],
     hint: 'Tap the eye',
     knobs: const [
@@ -309,20 +293,16 @@ PasswordRevealField(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.explicit,
-    summary:
-        'Wraps any input. Errors shake it and slide the reason out from underneath; success settles a green outline.',
-    approach:
-        'The shake is a decaying sine driven by one controller. Outline, halo and message use implicit widgets keyed on the status. An attempt counter lets the same error shake again on every submit.',
+    summary: 'Wraps any input. Errors shake it and slide the reason out from underneath; success settles a green outline.',
+    approach: 'The shake is a decaying sine driven by one controller. Outline, halo and message use implicit widgets keyed on the status. An attempt counter lets the same error shake again on every submit.',
     apis: [
       'AnimationController',
       'AnimatedContainer',
       'AnimatedSize',
       'AnimatedSwitcher',
     ],
-    performance:
-        'The shake is a translation around a cached child. Layout only changes when the message opens or closes.',
-    accessibility:
-        'The message is a live region with an icon, so the result never depends on colour or movement. Reduced motion drops the shake and keeps the message.',
+    performance: 'The shake is a translation around a cached child. Layout only changes when the message opens or closes.',
+    accessibility: 'The message is a live region with an icon, so the result never depends on colour or movement. Reduced motion drops the shake and keeps the message.',
     keywords: ['error', 'shake', 'form', 'invalid'],
     hint: 'Press Continue twice',
     knobs: const [
@@ -365,9 +345,8 @@ String? _message;''',
                     controller: controller,
                     decoration: InputDecoration(
                       filled: true,
-                      fillColor: Theme.of(
-                        context,
-                      ).colorScheme.onSurface.withValues(alpha: 0.055),
+                      fillColor: Theme.of(context).colorScheme.onSurface
+                          .withValues(alpha: 0.055),
                       contentPadding: const EdgeInsets.all(17),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(14),
@@ -421,15 +400,11 @@ ValidationFeedback(
     category: _c,
     complexity: Complexity.simple,
     technique: Technique.implicit,
-    summary:
-        'Segments fill and change colour as rules are met, while the checklist ticks itself off below.',
-    approach:
-        'A stateless widget scores the password on every build. Each segment animates its own width factor, and later segments take slightly longer, so a pasted password sweeps across.',
+    summary: 'Segments fill and change colour as rules are met, while the checklist ticks itself off below.',
+    approach: 'A stateless widget scores the password on every build. Each segment animates its own width factor, and later segments take slightly longer, so a pasted password sweeps across.',
     apis: ['TweenAnimationBuilder', 'AnimatedContainer', 'AnimatedSwitcher'],
-    performance:
-        'Rules run once per keystroke. Keep them cheap; do network checks elsewhere.',
-    accessibility:
-        'The bar announces its verdict as a live region, and each rule exposes a checked state.',
+    performance: 'Rules run once per keystroke. Keep them cheap; do network checks elsewhere.',
+    accessibility: 'The bar announces its verdict as a live region, and each rule exposes a checked state.',
     curve: MotionCurves.enter,
     curveName: 'MotionCurves.enter',
     keywords: ['security', 'rules', 'signup'],
@@ -453,9 +428,8 @@ ValidationFeedback(
               decoration: InputDecoration(
                 hintText: 'New password',
                 filled: true,
-                fillColor: Theme.of(
-                  context,
-                ).colorScheme.onSurface.withValues(alpha: 0.055),
+                fillColor: Theme.of(context).colorScheme.onSurface
+                    .withValues(alpha: 0.055),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(14),
                   borderSide: BorderSide.none,
@@ -500,20 +474,16 @@ Column(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Digits spring into cells, a correct code sends a wave down the row, and a wrong one shakes it.',
-    approach:
-        'A transparent TextField covers the cells and handles all input. The cells are a pure rendering of its text. A second controller plays the result: a phase-shifted hop for success, a decaying sine for failure.',
+    summary: 'Digits spring into cells, a correct code sends a wave down the row, and a wrong one shakes it.',
+    approach: 'A transparent TextField covers the cells and handles all input. The cells are a pure rendering of its text. A second controller plays the result: a phase-shifted hop for success, a decaying sine for failure.',
     apis: [
       'AnimationController',
       'TextField',
       'AnimatedContainer',
       'SpringSimulation',
     ],
-    performance:
-        'Springs run only in the cell that changed. The caret controller stops as soon as the field loses focus.',
-    accessibility:
-        'Assistive technology sees one labelled field, not six. Paste and SMS autofill work because the input is a real text field.',
+    performance: 'Springs run only in the cell that changed. The caret controller stops as soon as the field loses focus.',
+    accessibility: 'Assistive technology sees one labelled field, not six. Paste and SMS autofill work because the input is a real text field.',
     keywords: ['verification', 'pin', 'sms', '2fa', 'code'],
     hint: 'Tap and type any six digits. 424242 is accepted',
     knobs: const [
@@ -585,15 +555,11 @@ OtpInput(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'A spinner that becomes its own answer: the arc closes, the ring fills like an iris, and the mark is drawn.',
-    approach:
-        'When the phase resolves, the spin controller stops where it is and a second controller extends that same arc to a full ring. Fill, mark and burst are overlapping intervals of one timeline, so there is no visible hand-off.',
+    summary: 'A spinner that becomes its own answer: the arc closes, the ring fills like an iris, and the mark is drawn.',
+    approach: 'When the phase resolves, the spin controller stops where it is and a second controller extends that same arc to a full ring. Fill, mark and burst are overlapping intervals of one timeline, so there is no visible hand-off.',
     apis: ['CustomPainter', 'AnimationController', 'PathMetric', 'Interval'],
-    performance:
-        'Everything is painted in one CustomPaint behind a RepaintBoundary. The spin ticker stops when the result arrives.',
-    accessibility:
-        'A live region announces verifying, verified or failed. Success and failure differ in shape as well as colour.',
+    performance: 'Everything is painted in one CustomPaint behind a RepaintBoundary. The spin ticker stops when the result arrives.',
+    accessibility: 'A live region announces verifying, verified or failed. Success and failure differ in shape as well as colour.',
     keywords: ['spinner', 'success', 'failure', 'check'],
     hint: 'Pick an outcome',
     knobs: const [
@@ -660,20 +626,16 @@ VerificationIndicator(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.implicit,
-    summary:
-        'The provider you tap grows to claim the whole row and states what is happening. The others step aside.',
-    approach:
-        'Buttons are AnimatedPositioned inside a Stack, with positions computed from the selected index. The chosen button is painted last so it can sweep over its neighbours, and its label fades in once there is room.',
+    summary: 'The provider you tap grows to claim the whole row and states what is happening. The others step aside.',
+    approach: 'Buttons are AnimatedPositioned inside a Stack, with positions computed from the selected index. The chosen button is painted last so it can sweep over its neighbours, and its label fades in once there is room.',
     apis: [
       'AnimatedPositioned',
       'AnimatedContainer',
       'AnimatedSize',
       'LayoutBuilder',
     ],
-    performance:
-        'Three or four implicitly animated boxes. Nothing runs while the row is at rest.',
-    accessibility:
-        'Each button is announced by provider name. Hidden providers stop accepting taps. Tapping the open pill cancels.',
+    performance: 'Three or four implicitly animated boxes. Nothing runs while the row is at rest.',
+    accessibility: 'Each button is announced by provider name. Hidden providers stop accepting taps. Tapping the open pill cancels.',
     curve: MotionCurves.move,
     curveName: 'MotionCurves.move',
     keywords: ['oauth', 'provider', 'google', 'apple'],
@@ -758,15 +720,11 @@ SocialLoginRow(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'A reset form folds into an envelope, the flap closes, and it flies off to make room for the confirmation.',
-    approach:
-        'One controller, seven intervals: fold, appear, close, crouch, fly, clear, arrive. The crouch before take-off is what gives the envelope weight. The envelope itself is drawn, so it takes your brand colour.',
+    summary: 'A reset form folds into an envelope, the flap closes, and it flies off to make room for the confirmation.',
+    approach: 'One controller, seven intervals: fold, appear, close, crouch, fly, clear, arrive. The crouch before take-off is what gives the envelope weight. The envelope itself is drawn, so it takes your brand colour.',
     apis: ['AnimationController', 'Interval', 'CustomPainter', 'Transform'],
-    performance:
-        'The form is scaled, not resized, so it never relayouts mid-flight. Opacity layers exist only while they are partly transparent.',
-    accessibility:
-        'Reduced motion swaps straight to the confirmation, which is a live region either way. The form leaves the focus tree as soon as it is sent.',
+    performance: 'The form is scaled, not resized, so it never relayouts mid-flight. Opacity layers exist only while they are partly transparent.',
+    accessibility: 'Reduced motion swaps straight to the confirmation, which is a live region either way. The form leaves the focus tree as soon as it is sent.',
     keywords: ['forgot password', 'magic link', 'email', 'reset'],
     hint: 'Send the link',
     knobs: const [
@@ -857,20 +815,16 @@ EnvelopeSend(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.explicit,
-    summary:
-        'Illustrations come apart in depth as you swipe, while background, dots and copy blend between pages.',
-    approach:
-        'Everything is a function of PageController.page. Each layer multiplies the page offset by its own depth, so the illustration separates under the finger and reassembles when the page lands.',
+    summary: 'Illustrations come apart in depth as you swipe, while background, dots and copy blend between pages.',
+    approach: 'Everything is a function of PageController.page. Each layer multiplies the page offset by its own depth, so the illustration separates under the finger and reassembles when the page lands.',
     apis: [
       'PageController',
       'AnimatedBuilder',
       'Transform.translate',
       'Color.lerp',
     ],
-    performance:
-        'Only the visible pages listen to the controller. Give complex artwork a RepaintBoundary before passing it as a layer.',
-    accessibility:
-        'Reduced motion removes the parallax and spin and jumps between pages from the button. The copy is ordinary text in reading order.',
+    performance: 'Only the visible pages listen to the controller. Give complex artwork a RepaintBoundary before passing it as a layer.',
+    accessibility: 'Reduced motion removes the parallax and spin and jumps between pages from the button. The copy is ordinary text in reading order.',
     keywords: ['intro', 'walkthrough', 'illustration', 'pager'],
     hint: 'Swipe sideways or press Next',
     fullBleed: true,
@@ -993,15 +947,11 @@ OnboardingPager(
     category: _c,
     complexity: Complexity.simple,
     technique: Technique.explicit,
-    summary:
-        'Soft coloured lights drift behind a sign-in screen in a loop with no visible seam.',
-    approach:
-        'Each colour is a radial gradient whose centre follows a closed Lissajous path. Whole-number frequencies guarantee that the last frame equals the first.',
+    summary: 'Soft coloured lights drift behind a sign-in screen in a loop with no visible seam.',
+    approach: 'Each colour is a radial gradient whose centre follows a closed Lissajous path. Whole-number frequencies guarantee that the last frame equals the first.',
     apis: ['CustomPainter', 'RadialGradient', 'AnimationController.repeat'],
-    performance:
-        'Gradients only, with no blur filter, so cost scales with area and not with a kernel. It sits behind its own RepaintBoundary.',
-    accessibility:
-        'Reduced motion freezes the field at a composed frame. Check text contrast against your lightest light colour.',
+    performance: 'Gradients only, with no blur filter, so cost scales with area and not with a kernel. It sits behind its own RepaintBoundary.',
+    accessibility: 'Reduced motion freezes the field at a composed frame. Check text contrast against your lightest light colour.',
     loops: true,
     fullBleed: true,
     keywords: ['gradient', 'mesh', 'backdrop'],

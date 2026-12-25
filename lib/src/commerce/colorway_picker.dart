@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -55,8 +55,7 @@ class ColorwayPicker extends StatefulWidget {
   State<ColorwayPicker> createState() => _ColorwayPickerState();
 }
 
-class _ColorwayPickerState extends State<ColorwayPicker>
-    with SingleTickerProviderStateMixin {
+class _ColorwayPickerState extends State<ColorwayPicker> with MotionTickers {
   late final AnimationController _flood = AnimationController(
     vsync: this,
     duration: widget.duration,

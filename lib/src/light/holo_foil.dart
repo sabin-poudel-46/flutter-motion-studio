@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 
 import '../core/clock.dart';
+import '../core/motion.dart';
 import '../core/shading.dart';
 
 /// Stamping of a [HoloFoil].
@@ -59,8 +60,7 @@ class HoloFoil extends StatefulWidget {
   State<HoloFoil> createState() => _HoloFoilState();
 }
 
-class _HoloFoilState extends State<HoloFoil>
-    with SingleTickerProviderStateMixin, SceneClock {
+class _HoloFoilState extends State<HoloFoil> with MotionTickers, SceneClock {
   Offset _lean = Offset.zero, _speed = Offset.zero;
   Offset? _held;
   double _idle = 1;

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -52,8 +52,7 @@ class HoldToConfirm extends StatefulWidget {
   State<HoldToConfirm> createState() => _HoldToConfirmState();
 }
 
-class _HoldToConfirmState extends State<HoldToConfirm>
-    with SingleTickerProviderStateMixin {
+class _HoldToConfirmState extends State<HoldToConfirm> with MotionTickers {
   late final AnimationController _fill = AnimationController(
     vsync: this,
     duration: widget.holdDuration,

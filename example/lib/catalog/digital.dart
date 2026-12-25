@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../app/theme.dart';
 import 'demo_kit.dart';
@@ -16,15 +16,11 @@ final List<MotionEntry> digitalEntries = [
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Puts any screen on curved glass with scan lines and stray colour. Switched off, the picture collapses to a dot.',
-    approach:
-        'The position is bent before the picture is read, so everything lies on the bulge. Red and blue miss each other towards the corners, bright parts bleed, and scan lines swell where the picture is bright. Switching off squeezes the picture to a line, then a point, and it gets brighter as it shrinks.',
+    summary: 'Puts any screen on curved glass with scan lines and stray colour. Switched off, the picture collapses to a dot.',
+    approach: 'The position is bent before the picture is read, so everything lies on the bulge. Red and blue miss each other towards the corners, bright parts bleed, and scan lines swell where the picture is bright. Switching off squeezes the picture to a line, then a point, and it gets brighter as it shrinks.',
     apis: ['FragmentShader', 'OffsetLayer.toImageSync', 'Ticker'],
-    performance:
-        'One shader pass with eleven reads of the picture per pixel, for as long as it is on. Set live only when the child moves, as it is then captured every frame. Without shaders, a flat picture with scan lines is drawn.',
-    accessibility:
-        'Fine text suffers: use it for display type and pictures. Grain is faint and nothing flashes. With reduced motion the picture is still and switches at once.',
+    performance: 'One shader pass with eleven reads of the picture per pixel, for as long as it is on. Set live only when the child moves, as it is then captured every frame. Without shaders, a flat picture with scan lines is drawn.',
+    accessibility: 'Fine text suffers: use it for display type and pictures. Grain is faint and nothing flashes. With reduced motion the picture is still and switches at once.',
     keywords: [
       'retro',
       'tv',
@@ -105,15 +101,11 @@ GestureDetector(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'A picture breaks up into dots of four inks, like an old comic. Hold a glass over it to see the original.',
-    approach:
-        'The picture is split into cyan, magenta, yellow and black. Each ink has its own screen at the angle printers use, with dots as large as that spot needs, and the plates miss each other a little. Inks are multiplied onto the paper, slightly impure, as real ones are.',
+    summary: 'A picture breaks up into dots of four inks, like an old comic. Hold a glass over it to see the original.',
+    approach: 'The picture is split into cyan, magenta, yellow and black. Each ink has its own screen at the angle printers use, with dots as large as that spot needs, and the plates miss each other a little. Inks are multiplied onto the paper, slightly impure, as real ones are.',
     apis: ['FragmentShader', 'OffsetLayer.toImageSync', 'Listener', 'Ticker'],
-    performance:
-        'One shader pass with 17 reads per pixel, painted only while something changes. A finished print costs nothing. Without shaders the picture is tinted like paper.',
-    accessibility:
-        'The child keeps its semantics. With reduced motion the print appears at once and the glass follows the finger directly.',
+    performance: 'One shader pass with 17 reads per pixel, painted only while something changes. A finished print costs nothing. Without shaders the picture is tinted like paper.',
+    accessibility: 'The child keeps its semantics. With reduced motion the print appears at once and the glass follows the finger directly.',
     keywords: ['comic', 'cmyk', 'dots', 'print', 'pop art', 'shader', 'loupe'],
     hint: 'Hold a finger on the picture',
     fullBleed: true,
@@ -203,15 +195,11 @@ GestureDetector(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Any picture becomes a turning rosette of mirrored pieces. Drag to turn the tube.',
-    approach:
-        'Every point is folded back into one wedge between two mirrors, and a third mirror repeats the pattern outwards. The picture behind turns and wanders by itself, so the figure never quite repeats. Mirrors are slightly uneven, which makes the facets visible.',
+    summary: 'Any picture becomes a turning rosette of mirrored pieces. Drag to turn the tube.',
+    approach: 'Every point is folded back into one wedge between two mirrors, and a third mirror repeats the pattern outwards. The picture behind turns and wanders by itself, so the figure never quite repeats. Mirrors are slightly uneven, which makes the facets visible.',
     apis: ['FragmentShader', 'OffsetLayer.toImageSync', 'GestureDetector'],
-    performance:
-        'One read of the picture per pixel, at any number of mirrors. Runs while visible unless speed is zero. Without shaders the wedges are drawn one by one.',
-    accessibility:
-        'Decorative. Exclude the child from semantics if it says nothing. With reduced motion it only turns with the finger.',
+    performance: 'One read of the picture per pixel, at any number of mirrors. Runs while visible unless speed is zero. Without shaders the wedges are drawn one by one.',
+    accessibility: 'Decorative. Exclude the child from semantics if it says nothing. With reduced motion it only turns with the finger.',
     keywords: ['mandala', 'mirror', 'symmetry', 'pattern', 'shader', 'rosette'],
     hint: 'Turn the tube',
     fullBleed: true,
@@ -264,15 +252,11 @@ Kaleidoscope(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'The signal slips: bands tear, colours split and blocks go astray, then everything locks back into place.',
-    approach:
-        'The picture is captured once and put back together from bands, drawn three times in red, green and blue. Torn bands wrap round, so there is never a gap. Faults hold for 70 milliseconds, as a bad signal does, and arrive in one hard shock and a smaller second one.',
+    summary: 'The signal slips: bands tear, colours split and blocks go astray, then everything locks back into place.',
+    approach: 'The picture is captured once and put back together from bands, drawn three times in red, green and blue. Torn bands wrap round, so there is never a gap. Faults hold for 70 milliseconds, as a bad signal does, and arrive in one hard shock and a smaller second one.',
     apis: ['OffsetLayer.toImageSync', 'Canvas.saveLayer', 'BlendMode.plus'],
-    performance:
-        'About ninety image draws in three layers per frame during a burst of under a second. Nothing at rest. No shader.',
-    accessibility:
-        'It moves the picture and never flashes it, but keep bursts rare. With reduced motion nothing happens, so do not let it be the only sign of an error.',
+    performance: 'About ninety image draws in three layers per frame during a burst of under a second. Nothing at rest. No shader.',
+    accessibility: 'It moves the picture and never flashes it, but keep bursts rare. With reduced motion nothing happens, so do not let it be the only sign of an error.',
     keywords: ['error', 'rgb split', 'cyber', 'tear', 'distortion', 'noise'],
     hint: 'Tap to disturb the signal',
     fullBleed: true,

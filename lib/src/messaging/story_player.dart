@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -58,8 +58,7 @@ class StoryPlayer extends StatefulWidget {
   State<StoryPlayer> createState() => _StoryPlayerState();
 }
 
-class _StoryPlayerState extends State<StoryPlayer>
-    with SingleTickerProviderStateMixin {
+class _StoryPlayerState extends State<StoryPlayer> with MotionTickers {
   late final AnimationController _time =
       AnimationController(vsync: this, duration: widget.storyDuration)
         ..addStatusListener((s) {

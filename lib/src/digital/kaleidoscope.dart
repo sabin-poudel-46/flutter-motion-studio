@@ -5,6 +5,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 
 import '../core/clock.dart';
+import '../core/motion.dart';
 import '../core/shading.dart';
 
 /// Looks at its child through a tube of mirrors.
@@ -46,7 +47,7 @@ class Kaleidoscope extends StatefulWidget {
 }
 
 class _KaleidoscopeState extends State<Kaleidoscope>
-    with SingleTickerProviderStateMixin, SceneClock {
+    with MotionTickers, SceneClock {
   double _turn = 0.4, _rate = 0;
   Offset _look = const Offset(0.5, 0.5), _drift = Offset.zero;
   bool _held = false;

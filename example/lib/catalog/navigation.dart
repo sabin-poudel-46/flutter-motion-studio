@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'demo_kit.dart';
 import 'entry.dart';
@@ -17,20 +17,16 @@ final List<MotionEntry> navigationEntries = [
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.implicit,
-    summary:
-        'The selection pill stretches toward the tab you tapped, then its tail catches up.',
-    approach:
-        'The left and right edges of the pill are separate springs. Whichever edge leads the move gets the stiffer one, and that difference in timing is the stretch. Slots resize on a third spring to make room for the label.',
+    summary: 'The selection pill stretches toward the tab you tapped, then its tail catches up.',
+    approach: 'The left and right edges of the pill are separate springs. Whichever edge leads the move gets the stiffer one, and that difference in timing is the stretch. Slots resize on a third spring to make room for the label.',
     apis: [
       'SpringSimulation',
       'Positioned',
       'TweenAnimationBuilder',
       'LayoutBuilder',
     ],
-    performance:
-        'A handful of positioned boxes, with no clipping layers beyond the labels. Nothing ticks at rest.',
-    accessibility:
-        'Every destination is a labelled button with a selected state, including those showing only an icon.',
+    performance: 'A handful of positioned boxes, with no clipping layers beyond the labels. Nothing ticks at rest.',
+    accessibility: 'Every destination is a labelled button with a selected state, including those showing only an icon.',
     keywords: ['tab bar', 'pill', 'indicator', 'bottom nav'],
     hint: 'Tap through the tabs',
     fullBleed: true,
@@ -99,15 +95,11 @@ MorphingBottomBar(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'The bubble sinks through the bar, the dip slides across, and it surfaces holding the new icon.',
-    approach:
-        'One controller runs two functions: horizontal travel of the dip and vertical dive of the bubble. The dip becomes shallower while the bubble is under, so the surface looks as if it closes and reopens.',
+    summary: 'The bubble sinks through the bar, the dip slides across, and it surfaces holding the new icon.',
+    approach: 'One controller runs two functions: horizontal travel of the dip and vertical dive of the bubble. The dip becomes shallower while the bubble is under, so the surface looks as if it closes and reopens.',
     apis: ['CustomPainter', 'Path.cubicTo', 'AnimationController'],
-    performance:
-        'One path and one circle per frame. A tap during travel starts the next move from the current position.',
-    accessibility:
-        'Destinations are labelled buttons with selected states. Reduced motion moves the bubble instantly.',
+    performance: 'One path and one circle per frame. A tap during travel starts the next move from the current position.',
+    accessibility: 'Destinations are labelled buttons with selected states. Reduced motion moves the bubble instantly.',
     keywords: ['curved', 'tab bar', 'bubble', 'notch'],
     hint: 'Tap an icon',
     fullBleed: true,
@@ -169,20 +161,16 @@ LiquidNavBar(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.implicit,
-    summary:
-        'Icons swell under your finger as you slide along the dock. Release to choose.',
-    approach:
-        'Tile scale is a Gaussian of its distance from the finger, so the bulge moves continuously instead of stepping from tile to tile. A spring fades the whole effect in and out.',
+    summary: 'Icons swell under your finger as you slide along the dock. Release to choose.',
+    approach: 'Tile scale is a Gaussian of its distance from the finger, so the bulge moves continuously instead of stepping from tile to tile. A spring fades the whole effect in and out.',
     apis: [
       'GestureDetector',
       'MouseRegion',
       'SpringSimulation',
       'Transform.scale',
     ],
-    performance:
-        'Rebuilds a short row on pointer moves. Tiles scale by transform; only their widths affect layout.',
-    accessibility:
-        'Each tile is a labelled button that works with a single activation. Reduced motion disables the swell and keeps the label bubble.',
+    performance: 'Rebuilds a short row on pointer moves. Tiles scale by transform; only their widths affect layout.',
+    accessibility: 'Each tile is a labelled button that works with a single activation. Reduced motion disables the swell and keeps the label bubble.',
     keywords: ['macos', 'magnify', 'floating', 'hover'],
     hint: 'Slide across the dock',
     fullBleed: true,
@@ -275,10 +263,8 @@ FloatingDock(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.explicit,
-    summary:
-        'A floating button deals its actions out along an arc, each one unwinding as it arrives.',
-    approach:
-        'Actions share one controller through staggered intervals. Opening uses a spring, closing a plain ease in reverse order, so the last one out is the first one home.',
+    summary: 'A floating button deals its actions out along an arc, each one unwinding as it arrives.',
+    approach: 'Actions share one controller through staggered intervals. Opening uses a spring, closing a plain ease in reverse order, so the last one out is the first one home.',
     apis: [
       'AnimationController',
       'Offset.fromDirection',
@@ -286,8 +272,7 @@ FloatingDock(
       'Transform',
     ],
     performance: 'One ticker. Actions are transformed, never laid out again.',
-    accessibility:
-        'Actions carry tooltips and leave the semantics tree while closed. The main button states whether it opens or closes the menu.',
+    accessibility: 'Actions carry tooltips and leave the semantics tree while closed. The main button states whether it opens or closes the menu.',
     curve: SpringCurve(damping: 0.58),
     curveName: 'SpringCurve(damping: 0.58)',
     keywords: ['fab', 'speed dial', 'floating action button'],
@@ -348,20 +333,16 @@ RadialMenu(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'The page swings back into the screen to uncover the menu, following your finger the whole way.',
-    approach:
-        'An unbounded controller holds the open fraction. Drags write to it directly and releases hand their velocity to a spring. Page transform and menu stagger are both derived from that single number.',
+    summary: 'The page swings back into the screen to uncover the menu, following your finger the whole way.',
+    approach: 'An unbounded controller holds the open fraction. Drags write to it directly and releases hand their velocity to a spring. Page transform and menu stagger are both derived from that single number.',
     apis: [
       'Matrix4',
       'AnimationController.unbounded',
       'SpringSimulation',
       'GestureDetector',
     ],
-    performance:
-        'The page sits in a RepaintBoundary and is moved as a texture, so its complexity does not matter.',
-    accessibility:
-        'The closed menu is excluded from focus and semantics. While open, the page absorbs input and a tap on it closes the drawer.',
+    performance: 'The page sits in a RepaintBoundary and is moved as a texture, so its complexity does not matter.',
+    accessibility: 'The closed menu is excluded from focus and semantics. While open, the page absorbs input and a tap on it closes the drawer.',
     keywords: ['side menu', 'hamburger', '3d', 'sidebar'],
     hint: 'Drag from the left edge',
     fullBleed: true,
@@ -456,20 +437,16 @@ PerspectiveDrawer(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.explicit,
-    summary:
-        'The underline stretches across both tabs like elastic, thins out, then snaps to its new width.',
-    approach:
-        'The indicator edges read TabController.animation through two different intervals, one leaving early and one arriving late. Because the source is the controller, it stays glued to a TabBarView during a swipe.',
+    summary: 'The underline stretches across both tabs like elastic, thins out, then snaps to its new width.',
+    approach: 'The indicator edges read TabController.animation through two different intervals, one leaving early and one arriving late. Because the source is the controller, it stays glued to a TabBarView during a swipe.',
     apis: [
       'TabController.animation',
       'AnimatedBuilder',
       'Interval',
       'TextPainter',
     ],
-    performance:
-        'Label widths are measured on build. Per-frame work is one positioned box and a colour blend per label.',
-    accessibility:
-        'Tabs are buttons with a selected state. With reduced motion the underline slides without stretching.',
+    performance: 'Label widths are measured on build. Per-frame work is one positioned box and a colour blend per label.',
+    accessibility: 'Tabs are buttons with a selected state. With reduced motion the underline slides without stretching.',
     keywords: ['tab bar', 'underline', 'indicator', 'swipe'],
     hint: 'Tap a tab or swipe the page',
     fullBleed: true,
@@ -547,15 +524,11 @@ Column(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.explicit,
-    summary:
-        'Fade, slide and scale page transitions in which both pages move together along one axis.',
-    approach:
-        'A PageRouteBuilder uses the primary animation for the arriving page and the secondary one for the page being covered. The old content is gone by 35%, so two pages of text never overlap legibly.',
+    summary: 'Fade, slide and scale page transitions in which both pages move together along one axis.',
+    approach: 'A PageRouteBuilder uses the primary animation for the arriving page and the secondary one for the page being covered. The old content is gone by 35%, so two pages of text never overlap legibly.',
     apis: ['PageRouteBuilder', 'secondaryAnimation', 'Transform', 'Opacity'],
-    performance:
-        'Transform and opacity only. Fading a very complex page costs a full-screen layer for a few hundred milliseconds.',
-    accessibility:
-        'Reduced motion keeps the fade and removes the travel. System back and route semantics behave normally.',
+    performance: 'Transform and opacity only. Fading a very complex page costs a full-screen layer for a few hundred milliseconds.',
+    accessibility: 'Reduced motion keeps the fade and removes the travel. System back and route semantics behave normally.',
     curve: MotionCurves.move,
     curveName: 'MotionCurves.move',
     keywords: ['page transition', 'fade', 'slide', 'scale', 'material'],
@@ -605,13 +578,10 @@ FilledButton(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.explicit,
-    summary:
-        'The next page opens as a circle from the button you pressed, washed in that button\'s colour.',
-    approach:
-        'A CustomClipper grows a circle from the origin to the farthest corner, computed for the actual page size. A colour overlay starts opaque and clears as the circle passes, which ties the page to its trigger.',
+    summary: 'The next page opens as a circle from the button you pressed, washed in that button\'s colour.',
+    approach: 'A CustomClipper grows a circle from the origin to the farthest corner, computed for the actual page size. A colour overlay starts opaque and clears as the circle passes, which ties the page to its trigger.',
     apis: ['PageRouteBuilder', 'CustomClipper', 'ClipPath'],
-    performance:
-        'The clip is dropped once the page is fully open. Clipping a page is moderately expensive, so keep the duration short.',
+    performance: 'The clip is dropped once the page is fully open. Clipping a page is moderately expensive, so keep the duration short.',
     accessibility: 'Falls back to a plain fade under reduced motion.',
     curve: MotionCurves.move,
     curveName: 'MotionCurves.move',
@@ -665,15 +635,11 @@ Builder(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'A card becomes the page it links to. Bounds, corners and colour move as one surface.',
-    approach:
-        'A transparent PageRoute draws a Material whose rectangle runs from the card to the full screen. Both contents are laid out at their final size and scaled to the moving width, so text never re-wraps mid-transition.',
+    summary: 'A card becomes the page it links to. Bounds, corners and colour move as one surface.',
+    approach: 'A transparent PageRoute draws a Material whose rectangle runs from the card to the full screen. Both contents are laid out at their final size and scaled to the moving width, so text never re-wraps mid-transition.',
     apis: ['PageRoute', 'Rect.lerp', 'OverflowBox', 'Material'],
-    performance:
-        'The card content is dropped once the page has faded in. The page is built once and only scaled.',
-    accessibility:
-        'The card is a normal ink-well button. System back reverses the transform.',
+    performance: 'The card content is dropped once the page has faded in. The page is built once and only scaled.',
+    accessibility: 'The card is a normal ink-well button. System back reverses the transform.',
     curve: MotionCurves.move,
     curveName: 'MotionCurves.move',
     keywords: ['shared element', 'open container', 'card', 'detail'],
@@ -755,15 +721,12 @@ ContainerMorph(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.explicit,
-    summary:
-        'A shared element that travels on an arc, lifts off the page at the midpoint and lands softly.',
-    approach:
-        'Wraps Hero with an eased MaterialRectArcTween and a flight shuttle that blends the corner radii of both ends and raises a shadow in proportion to the height of the arc.',
+    summary: 'A shared element that travels on an arc, lifts off the page at the midpoint and lands softly.',
+    approach: 'Wraps Hero with an eased MaterialRectArcTween and a flight shuttle that blends the corner radii of both ends and raises a shadow in proportion to the height of the arc.',
     apis: ['Hero', 'MaterialRectArcTween', 'flightShuttleBuilder'],
     performance:
         'One child in flight on the overlay, the same as a plain Hero.',
-    accessibility:
-        'Hero semantics are unchanged. The route decides the duration, so use a fade route where motion is reduced.',
+    accessibility: 'Hero semantics are unchanged. The route decides the duration, so use a fade route where motion is reduced.',
     curve: MotionCurves.move,
     curveName: 'MotionCurves.move',
     keywords: ['shared element', 'transition', 'image'],
@@ -874,15 +837,11 @@ ArcHero(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Pull a page down to shrink it and see what is behind. Let go early and it springs back; keep going and it leaves.',
-    approach:
-        'The route is translucent and draws its own dim. Two unbounded controllers track the drag; scale, corner radius and dim are all functions of its distance. Past the threshold the route pops from wherever the page is.',
+    summary: 'Pull a page down to shrink it and see what is behind. Let go early and it springs back; keep going and it leaves.',
+    approach: 'The route is translucent and draws its own dim. Two unbounded controllers track the drag; scale, corner radius and dim are all functions of its distance. Past the threshold the route pops from wherever the page is.',
     apis: ['PageRoute', 'SpringSimulation', 'GestureDetector', 'Listener'],
-    performance:
-        'The page moves as one layer. The previous route stays alive underneath, which is the cost of being able to peek at it.',
-    accessibility:
-        'The gesture is an addition. Keep a visible back or close button on the page, as the demo does.',
+    performance: 'The page moves as one layer. The previous route stays alive underneath, which is the cost of being able to peek at it.',
+    accessibility: 'The gesture is an addition. Keep a visible back or close button on the page, as the demo does.',
     keywords: ['interactive back', 'swipe back', 'modal', 'gesture', 'pull'],
     hint: 'Open it, then pull it down',
     fullBleed: true,
@@ -933,15 +892,11 @@ FilledButton(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Swipe between pages as faces of a cube, as sinking layers, or as records in a rack.',
-    approach:
-        'A normal PageView supplies the physics. Each page reads its distance from centre and turns it into a perspective matrix. The cube hinges on the shared edge and shades faces as they turn away.',
+    summary: 'Swipe between pages as faces of a cube, as sinking layers, or as records in a rack.',
+    approach: 'A normal PageView supplies the physics. Each page reads its distance from centre and turns it into a perspective matrix. The cube hinges on the shared edge and shades faces as they turn away.',
     apis: ['PageView', 'PageController', 'Matrix4.rotateY', 'AnimatedBuilder'],
-    performance:
-        'Pages are repaint boundaries, so turning them only recomposites. Two pages are visible at a time, three in the carousel.',
-    accessibility:
-        'Reduced motion falls back to a plain PageView, with the same scroll semantics.',
+    performance: 'Pages are repaint boundaries, so turning them only recomposites. Two pages are visible at a time, three in the carousel.',
+    accessibility: 'Reduced motion falls back to a plain PageView, with the same scroll semantics.',
     keywords: ['cube', 'carousel', 'depth', 'gesture', 'pager', '3d'],
     hint: 'Swipe sideways',
     fullBleed: true,

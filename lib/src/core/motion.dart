@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/physics.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
@@ -11,9 +14,16 @@ abstract final class Motion {
   static bool reduced(BuildContext context) =>
       MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
-  /// Returns [duration], or [Duration.zero] when reduced motion is requested.
-  static Duration duration(BuildContext context, Duration duration) =>
-      reduced(context) ? Duration.zero : duration;
+  /// Returns [duration] at the speed of the surrounding [MotionScope], or
+  /// [Duration.zero] when reduced motion is requested.
+  ///
+  /// Meant for Flutter's own implicit widgets, such as `AnimatedOpacity`. A
+  /// controller driven by [MotionTickers] is scaled already.
+  static Duration duration(BuildContext context, Duration duration) {
+    if (reduced(context)) return Duration.zero;
+    final speed = MotionScope.speedOf(context);
+    return speed == 1 ? duration : duration * (1 / speed);
+  }
 
   /// Runs [controller] toward [target], or jumps there under reduced motion.
   static void drive(
@@ -74,6 +84,262 @@ abstract final class Motion {
     } else if (!controller.isAnimating) {
       controller.repeat(reverse: reverse);
     }
+  }
+}
+
+/// Playback controls for every component below it.
+///
+/// Pauses, resumes, slows, speeds up or delays the animations of [child] without
+/// a controller for each of them:
+///
+/// ```dart
+/// MotionScope(
+///   paused: !_playing,
+///   speed: 0.5,
+///   child: const Daybreak(),
+/// )
+/// ```
+///
+/// Scopes nest: speeds multiply, and a paused scope pauses everything inside it.
+/// Your own widgets take part when their state mixes in [MotionTickers].
+///
+/// Routes, dialogs and overlays are built outside the scope they are opened
+/// from, so they are not affected. `FocusDial` and `VoiceRecorder` measure real
+/// time, and ignore [speed].
+class MotionScope extends StatefulWidget {
+  /// Creates a scope around [child].
+  const MotionScope({
+    super.key,
+    this.paused = false,
+    this.speed = 1,
+    this.delay = Duration.zero,
+    this.reduceMotion = false,
+    required this.child,
+  }) : assert(speed > 0, 'speed must be above 0. Use paused to stop.');
+
+  /// Whether animations hold still. They carry on from the same moment.
+  ///
+  /// Short transitions made with Flutter's own implicit widgets hold as well,
+  /// but may be over by the time they are shown again.
+  final bool paused;
+
+  /// Playback rate. 0.5 takes twice as long and 2 half as long.
+  final double speed;
+
+  /// How long to hold everything still when the scope is first shown.
+  ///
+  /// Ignored under reduced motion. Changing it later has no effect.
+  final Duration delay;
+
+  /// Asks for less motion here even if the platform does not.
+  ///
+  /// It cannot overrule a person who asked for less motion.
+  final bool reduceMotion;
+
+  /// The part of the app to control.
+  final Widget child;
+
+  /// Playback rate at [context], 1 without a scope.
+  static double speedOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_ScopeData>()?.speed ?? 1;
+
+  /// Whether a scope around [context] is holding its animations still.
+  static bool pausedOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_ScopeData>()?.paused ?? false;
+
+  @override
+  State<MotionScope> createState() => _MotionScopeState();
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties
+      ..add(FlagProperty('paused', value: paused, ifTrue: 'paused'))
+      ..add(DoubleProperty('speed', speed, defaultValue: 1.0))
+      ..add(DiagnosticsProperty('delay', delay, defaultValue: Duration.zero));
+  }
+}
+
+class _MotionScopeState extends State<MotionScope> {
+  Timer? _delay;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.delay > Duration.zero) {
+      _delay = Timer(widget.delay, () => setState(() => _delay = null));
+    }
+  }
+
+  @override
+  void dispose() {
+    _delay?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final reduce = widget.reduceMotion || Motion.reduced(context);
+    final paused =
+        widget.paused ||
+        (_delay != null && !reduce) ||
+        MotionScope.pausedOf(context);
+    return MediaQuery(
+      data: (MediaQuery.maybeOf(context) ?? const MediaQueryData()).copyWith(
+        disableAnimations: reduce,
+      ),
+      child: _ScopeData(
+        paused: paused,
+        speed: widget.speed * MotionScope.speedOf(context),
+        child: TickerMode(enabled: !paused, child: widget.child),
+      ),
+    );
+  }
+}
+
+class _ScopeData extends InheritedWidget {
+  const _ScopeData({
+    required this.paused,
+    required this.speed,
+    required super.child,
+  });
+
+  final bool paused;
+  final double speed;
+
+  @override
+  bool updateShouldNotify(_ScopeData old) =>
+      old.paused != paused || old.speed != speed;
+}
+
+/// Ticker provider that follows the surrounding [MotionScope].
+///
+/// Use it instead of [TickerProviderStateMixin]. It allows any number of
+/// tickers, and without a scope it behaves the same.
+mixin MotionTickers<T extends StatefulWidget> on State<T>
+    implements TickerProvider {
+  final Set<_ScopedTicker> _tickers = {};
+  ValueListenable<TickerModeData>? _mode;
+  double _speed = 1;
+  bool _paused = false;
+
+  @override
+  Ticker createTicker(TickerCallback onTick) {
+    if (_mode == null) _findMode();
+    final ticker = _ScopedTicker(onTick, this);
+    _tickers.add(ticker);
+    _follow(ticker);
+    return ticker;
+  }
+
+  void _follow(Ticker ticker) {
+    final mode = _mode!.value;
+    ticker
+      ..muted = !mode.enabled
+      ..forceFrames = mode.forceFrames;
+  }
+
+  void _followAll() => _tickers.forEach(_follow);
+
+  void _findMode() {
+    final mode = TickerMode.getValuesNotifier(context);
+    if (mode == _mode) return;
+    _mode?.removeListener(_followAll);
+    _mode = mode..addListener(_followAll);
+  }
+
+  @override
+  void activate() {
+    super.activate();
+    // It may have moved to a place with another TickerMode.
+    _findMode();
+    _followAll();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _speed = MotionScope.speedOf(context);
+    final paused = MotionScope.pausedOf(context);
+    if (_paused && !paused) {
+      for (final ticker in _tickers) {
+        ticker._resumed = true;
+      }
+    }
+    _paused = paused;
+  }
+
+  @override
+  void dispose() {
+    assert(
+      _tickers.every((ticker) => !ticker.isActive),
+      '$this was disposed with an active ticker. Dispose its controllers and '
+      'tickers before calling super.dispose().',
+    );
+    _mode?.removeListener(_followAll);
+    _mode = null;
+    super.dispose();
+  }
+}
+
+/// Reports the time that has passed in the scope instead of on the clock.
+class _ScopedTicker extends Ticker {
+  factory _ScopedTicker(TickerCallback onTick, MotionTickers owner) {
+    late final _ScopedTicker ticker;
+    return ticker = _ScopedTicker._(
+      (elapsed) => ticker._relay(elapsed, onTick),
+      owner,
+    );
+  }
+
+  _ScopedTicker._(super.onTick, this._owner);
+
+  final MotionTickers _owner;
+  Duration _clock = Duration.zero;
+  double _micros = 0;
+  int _run = 0;
+
+  /// Set when a pause ends, to leave out the time it took.
+  bool _resumed = false;
+
+  @override
+  TickerFuture start() {
+    _run++;
+    _clock = Duration.zero;
+    _micros = 0;
+    return super.start();
+  }
+
+  void _relay(Duration elapsed, TickerCallback onTick) {
+    final passed = _resumed ? 0 : (elapsed - _clock).inMicroseconds;
+    _resumed = false;
+    _clock = elapsed;
+    // Above normal speed a frame is told in steps. Simulations cap the length of
+    // a step, and would otherwise never go faster than that.
+    final speed = _owner._speed;
+    final steps = speed <= 1 ? 1 : speed.ceil();
+    final run = _run;
+    for (var i = 0; i < steps; i++) {
+      _micros += passed * speed / steps;
+      onTick(Duration(microseconds: _micros.round()));
+      // The callback may have stopped, restarted or disposed this ticker.
+      if (!isActive || run != _run) return;
+    }
+  }
+
+  @override
+  void absorbTicker(Ticker originalTicker) {
+    if (originalTicker is _ScopedTicker) {
+      _clock = originalTicker._clock;
+      _micros = originalTicker._micros;
+    }
+    super.absorbTicker(originalTicker);
+  }
+
+  @override
+  void dispose() {
+    _owner._tickers.remove(this);
+    super.dispose();
   }
 }
 
@@ -151,8 +417,11 @@ class SpringCurve extends Curve {
 }
 
 /// Signature for [SpringOffsetBuilder.builder].
-typedef OffsetWidgetBuilder =
-    Widget Function(BuildContext context, Offset value, Widget? child);
+typedef OffsetWidgetBuilder = Widget Function(
+  BuildContext context,
+  Offset value,
+  Widget? child,
+);
 
 /// Implicitly animates a number with a real spring.
 ///
@@ -192,8 +461,7 @@ class SpringBuilder extends StatefulWidget {
   State<SpringBuilder> createState() => _SpringBuilderState();
 }
 
-class _SpringBuilderState extends State<SpringBuilder>
-    with SingleTickerProviderStateMixin {
+class _SpringBuilderState extends State<SpringBuilder> with MotionTickers {
   late final AnimationController _controller = AnimationController.unbounded(
     vsync: this,
     value: widget.from ?? widget.value,
@@ -368,8 +636,7 @@ class ValuesBuilder extends StatefulWidget {
   State<ValuesBuilder> createState() => _ValuesBuilderState();
 }
 
-class _ValuesBuilderState extends State<ValuesBuilder>
-    with SingleTickerProviderStateMixin {
+class _ValuesBuilderState extends State<ValuesBuilder> with MotionTickers {
   late final AnimationController _controller = AnimationController(
     vsync: this,
     duration: widget.duration,

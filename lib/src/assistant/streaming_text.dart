@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -48,8 +48,7 @@ class StreamingText extends StatefulWidget {
   State<StreamingText> createState() => _StreamingTextState();
 }
 
-class _StreamingTextState extends State<StreamingText>
-    with SingleTickerProviderStateMixin {
+class _StreamingTextState extends State<StreamingText> with MotionTickers {
   late final Ticker _ticker;
   List<String> _words = [];
   // Moment each word was let in, in seconds.

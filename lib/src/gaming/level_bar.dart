@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -51,7 +51,7 @@ class LevelBar extends StatefulWidget {
   State<LevelBar> createState() => _LevelBarState();
 }
 
-class _LevelBarState extends State<LevelBar> with TickerProviderStateMixin {
+class _LevelBarState extends State<LevelBar> with MotionTickers {
   // Runs along the total, so several levels are one continuous movement.
   late final AnimationController _total = AnimationController.unbounded(
     vsync: this,

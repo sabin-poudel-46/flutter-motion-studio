@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart';
 
 import '../core/clock.dart';
+import '../core/motion.dart';
 import '../core/noise.dart';
 
 /// A glass ball full of small lightning that reaches for your finger.
@@ -49,7 +50,7 @@ class PlasmaGlobe extends StatefulWidget {
 }
 
 class _PlasmaGlobeState extends State<PlasmaGlobe>
-    with SingleTickerProviderStateMixin, SceneClock {
+    with MotionTickers, SceneClock {
   final SmoothNoise _noise = SmoothNoise(33);
   final Map<int, Offset> _fingers = {};
   late List<Offset> _ends;

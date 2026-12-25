@@ -58,8 +58,7 @@ class Disintegrate extends StatefulWidget {
   State<Disintegrate> createState() => _DisintegrateState();
 }
 
-class _DisintegrateState extends State<Disintegrate>
-    with SingleTickerProviderStateMixin {
+class _DisintegrateState extends State<Disintegrate> with MotionTickers {
   late final AnimationController _wind;
 
   @override

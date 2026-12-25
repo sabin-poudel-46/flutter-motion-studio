@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -52,9 +52,9 @@ class InkCheckbox extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final fill = color ?? scheme.primary;
     final enabled = onChanged != null;
-    final style = DefaultTextStyle.of(
-      context,
-    ).style.copyWith(fontSize: 16, color: scheme.onSurface).merge(labelStyle);
+    final style = DefaultTextStyle.of(context).style
+        .copyWith(fontSize: 16, color: scheme.onSurface)
+        .merge(labelStyle);
     return Semantics(
       checked: value,
       enabled: enabled,

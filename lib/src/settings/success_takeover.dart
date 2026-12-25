@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -57,8 +57,7 @@ class SuccessTakeover extends StatefulWidget {
   State<SuccessTakeover> createState() => _SuccessTakeoverState();
 }
 
-class _SuccessTakeoverState extends State<SuccessTakeover>
-    with SingleTickerProviderStateMixin {
+class _SuccessTakeoverState extends State<SuccessTakeover> with MotionTickers {
   late final AnimationController _controller =
       AnimationController(
         vsync: this,

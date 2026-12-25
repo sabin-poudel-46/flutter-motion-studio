@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -60,8 +60,7 @@ class ReactionPicker extends StatefulWidget {
   State<ReactionPicker> createState() => _ReactionPickerState();
 }
 
-class _ReactionPickerState extends State<ReactionPicker>
-    with SingleTickerProviderStateMixin {
+class _ReactionPickerState extends State<ReactionPicker> with MotionTickers {
   final OverlayPortalController _portal = OverlayPortalController();
   final LayerLink _link = LayerLink();
   final GlobalKey _bar = GlobalKey();

@@ -4,6 +4,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 
 import '../core/clock.dart';
+import '../core/motion.dart';
 import '../core/noise.dart';
 import '../core/particles.dart';
 import '../core/space.dart';
@@ -82,8 +83,7 @@ class DotGlobe extends StatefulWidget {
   State<DotGlobe> createState() => _DotGlobeState();
 }
 
-class _DotGlobeState extends State<DotGlobe>
-    with SingleTickerProviderStateMixin, SceneClock {
+class _DotGlobeState extends State<DotGlobe> with MotionTickers, SceneClock {
   late final Spin _spin = Spin(yaw: 0.6, pitch: widget.tilt);
   late ParticlePool _dots;
   late List<bool> _land;

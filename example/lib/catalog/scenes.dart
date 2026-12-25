@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../app/theme.dart';
 import 'demo_kit.dart';
@@ -68,13 +68,10 @@ final List<MotionEntry> scenesEntries = [
     technique: Technique.explicit,
     summary:
         'Blades of a camera iris swing shut on one scene and open on the next.',
-    approach:
-        'The opening is a polygon that shrinks and turns. Each blade is the area beyond one of its edges, so they always meet exactly, down to a point. Every blade catches the light at its own angle, and the scene behind draws in and settles like a lens.',
+    approach: 'The opening is a polygon that shrinks and turns. Each blade is the area beyond one of its edges, so they always meet exactly, down to a point. Every blade catches the light at its own angle, and the scene behind draws in and settles like a lens.',
     apis: ['CustomPainter', 'LinearGradient', 'AnimationController'],
-    performance:
-        'One gradient fill per blade. Scenes are not captured or repainted by it, and nothing runs at rest.',
-    accessibility:
-        'The old scene leaves the semantics at once. With reduced motion scenes are swapped.',
+    performance: 'One gradient fill per blade. Scenes are not captured or repainted by it, and nothing runs at rest.',
+    accessibility: 'The old scene leaves the semantics at once. With reduced motion scenes are swapped.',
     keywords: ['camera', 'aperture', 'transition', 'photo', 'reveal', 'wipe'],
     hint: 'Go to the next place',
     fullBleed: true,
@@ -125,15 +122,11 @@ $_childCode
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'A picture turns over tile by tile, in a wave from where you touched, with the next picture on the back.',
-    approach:
-        'Both scenes are captured once and cut into tiles. A tile turns about an axis square to the direction the wave comes from, rises a little and darkens as it stands on edge. Standing tiles are drawn after flat ones, so they pass over them.',
+    summary: 'A picture turns over tile by tile, in a wave from where you touched, with the next picture on the back.',
+    approach: 'Both scenes are captured once and cut into tiles. A tile turns about an axis square to the direction the wave comes from, rises a little and darkens as it stands on edge. Standing tiles are drawn after flat ones, so they pass over them.',
     apis: ['OffsetLayer.toImageSync', 'Canvas.drawImageRect', 'Matrix4'],
-    performance:
-        'One image draw per tile: about 50 at the default size on a phone card, 80 full screen. Nothing runs at rest.',
-    accessibility:
-        'The old scene leaves the semantics at once. With reduced motion scenes are swapped.',
+    performance: 'One image draw per tile: about 50 at the default size on a phone card, 80 full screen. Nothing runs at rest.',
+    accessibility: 'The old scene leaves the semantics at once. With reduced motion scenes are swapped.',
     keywords: ['mosaic', 'flip', 'grid', 'transition', 'board', 'reveal'],
     hint: 'Go to the next place',
     fullBleed: true,
@@ -181,15 +174,11 @@ $_childCode
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'The old scene burns away like paper: it browns, chars and glows along a ragged edge, and the new one lies behind.',
-    approach:
-        'Noise says how thin the paper is, so the hole spreads unevenly from one point. Everything follows from the distance the fire still has to go: shimmer, scorch, char, a thin line of flame. Just behind it, the new scene is lit by the glow.',
+    summary: 'The old scene burns away like paper: it browns, chars and glows along a ragged edge, and the new one lies behind.',
+    approach: 'Noise says how thin the paper is, so the hole spreads unevenly from one point. Everything follows from the distance the fire still has to go: shimmer, scorch, char, a thin line of flame. Just behind it, the new scene is lit by the glow.',
     apis: ['FragmentShader', 'OffsetLayer.toImageSync', 'AnimationController'],
-    performance:
-        'One shader pass over the old scene, captured once. Nothing runs at rest. Without shaders, a glowing round hole opens instead.',
-    accessibility:
-        'The old scene leaves the semantics at once. With reduced motion scenes are swapped.',
+    performance: 'One shader pass over the old scene, captured once. Nothing runs at rest. Without shaders, a glowing round hole opens instead.',
+    accessibility: 'The old scene leaves the semantics at once. With reduced motion scenes are swapped.',
     keywords: ['fire', 'paper', 'dissolve', 'transition', 'shader', 'ember'],
     hint: 'Go to the next place',
     fullBleed: true,

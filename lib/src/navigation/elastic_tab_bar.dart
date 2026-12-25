@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -54,9 +54,8 @@ class ElasticTabBar extends StatelessWidget {
     final on = selectedColor ?? scheme.onSurface;
     final off = unselectedColor ?? scheme.onSurfaceVariant;
     final animation = controller.animation!;
-    final style = DefaultTextStyle.of(
-      context,
-    ).style.copyWith(fontSize: fontSize, fontWeight: FontWeight.w600);
+    final style = DefaultTextStyle.of(context).style
+        .copyWith(fontSize: fontSize, fontWeight: FontWeight.w600);
     final scaler = MediaQuery.textScalerOf(context);
     final widths = [
       for (final tab in tabs)

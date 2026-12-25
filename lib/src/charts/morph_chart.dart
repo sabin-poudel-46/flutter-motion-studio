@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -83,9 +83,8 @@ class MorphChart extends StatelessWidget {
     final base = DefaultTextStyle.of(context).style;
     return Semantics(
       label: semanticLabel,
-      value: [
-        for (final (i, v) in values.indexed) '${labels[i]} ${write(v)}',
-      ].join(', '),
+      value: [for (final (i, v) in values.indexed) '${labels[i]} ${write(v)}']
+          .join(', '),
       child: ExcludeSemantics(
         child: ValuesBuilder(
           values: [...values, top],

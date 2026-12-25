@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -61,7 +61,7 @@ class PerspectiveDrawer extends StatefulWidget {
 }
 
 class _PerspectiveDrawerState extends State<PerspectiveDrawer>
-    with SingleTickerProviderStateMixin {
+    with MotionTickers {
   late final AnimationController _controller = AnimationController.unbounded(
     vsync: this,
     value: widget.isOpen ? 1 : 0,

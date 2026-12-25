@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -52,8 +52,7 @@ class AvatarReveal extends StatefulWidget {
   State<AvatarReveal> createState() => _AvatarRevealState();
 }
 
-class _AvatarRevealState extends State<AvatarReveal>
-    with SingleTickerProviderStateMixin {
+class _AvatarRevealState extends State<AvatarReveal> with MotionTickers {
   late final AnimationController _controller =
       AnimationController(vsync: this, duration: widget.duration)
         ..addStatusListener((status) {

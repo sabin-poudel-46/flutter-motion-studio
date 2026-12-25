@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart';
 
 import '../core/clock.dart';
+import '../core/motion.dart';
 import '../core/noise.dart';
 import '../core/particles.dart';
 
@@ -129,7 +130,7 @@ class ParticleFigure extends StatefulWidget {
 }
 
 class _ParticleFigureState extends State<ParticleFigure>
-    with SingleTickerProviderStateMixin, SceneClock {
+    with MotionTickers, SceneClock {
   late ParticlePool _pool = ParticlePool(widget.count);
   late Float32List _tx, _ty, _lag;
   final SmoothNoise _noise = SmoothNoise(4);

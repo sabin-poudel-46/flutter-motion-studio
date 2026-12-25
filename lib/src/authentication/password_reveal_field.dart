@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -103,7 +103,7 @@ class PasswordRevealField extends StatefulWidget {
 }
 
 class _PasswordRevealFieldState extends State<PasswordRevealField>
-    with SingleTickerProviderStateMixin {
+    with MotionTickers {
   PasswordRevealController? _own;
   late final AnimationController _controller =
       AnimationController(vsync: this, duration: widget.duration)

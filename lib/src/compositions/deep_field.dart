@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart';
 
 import '../core/clock.dart';
+import '../core/motion.dart';
 import '../core/shading.dart';
 
 /// A flight through the stars that ends at a ringed planet.
@@ -63,7 +64,7 @@ class DeepField extends StatefulWidget {
 }
 
 class _DeepFieldState extends State<DeepField>
-    with SingleTickerProviderStateMixin, SceneClock, StoryClock {
+    with MotionTickers, SceneClock, StoryClock {
   Offset _look = Offset.zero, _goal = Offset.zero;
   bool _held = false;
 

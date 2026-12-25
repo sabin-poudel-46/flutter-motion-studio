@@ -8,7 +8,7 @@ import 'motion.dart';
 /// or key. Both stay mounted meanwhile, and the new one keeps its state when the
 /// old one goes. A change of mind half way replaces the child that is arriving.
 abstract class ChangeoverState<W extends StatefulWidget> extends State<W>
-    with SingleTickerProviderStateMixin {
+    with MotionTickers {
   /// Runs from 0 to 1 during a change and rests at 1.
   late final AnimationController change;
 

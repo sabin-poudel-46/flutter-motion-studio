@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'demo_kit.dart';
 import 'entry.dart';
@@ -15,14 +15,11 @@ final List<MotionEntry> learningEntries = [
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.implicit,
-    summary:
-        'A right answer hops and fills with colour. A wrong one shakes its head first, then the right one lights up.',
-    approach:
-        'Every answer runs the same tween with a different reading of it. After a mistake the correct answer starts later, so the two reactions are understood one after the other. Colour spreads from the point where the mark is drawn.',
+    summary: 'A right answer hops and fills with colour. A wrong one shakes its head first, then the right one lights up.',
+    approach: 'Every answer runs the same tween with a different reading of it. After a mistake the correct answer starts later, so the two reactions are understood one after the other. Colour spreads from the point where the mark is drawn.',
     apis: ['TweenAnimationBuilder', 'CustomPainter', 'PathMetric', 'Interval'],
     performance: 'Each option repaints only during its reaction.',
-    accessibility:
-        'Results are announced as Correct answer or Wrong, and shown with a tick or a cross as well as colour.',
+    accessibility: 'Results are announced as Correct answer or Wrong, and shown with a tick or a cross as well as colour.',
     keywords: ['answer', 'test', 'multiple choice', 'trivia', 'exam'],
     hint: 'Pick an answer',
     knobs: const [
@@ -101,14 +98,11 @@ QuizChoices(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.implicit,
-    summary:
-        'Tap a word and it flies up into the sentence. Tap it again and it returns to the gap it left.',
-    approach:
-        'Tiles are measured, then both areas are laid out by the same wrapping rule. Every tile keeps one identity and one spring, so removing a word from the middle makes the rest close up while it flies home. Rapid taps simply give the springs new targets.',
+    summary: 'Tap a word and it flies up into the sentence. Tap it again and it returns to the gap it left.',
+    approach: 'Tiles are measured, then both areas are laid out by the same wrapping rule. Every tile keeps one identity and one spring, so removing a word from the middle makes the rest close up while it flies home. Rapid taps simply give the springs new targets.',
     apis: ['SpringOffsetBuilder', 'TextPainter', 'Stack', 'LayoutBuilder'],
     performance: 'Moves by transform. Words are measured only on layout.',
-    accessibility:
-        'Tiles say whether they are in the sentence or the bank. No dragging needed.',
+    accessibility: 'Tiles say whether they are in the sentence or the bank. No dragging needed.',
     keywords: ['language', 'sentence', 'tiles', 'translate', 'drag'],
     hint: 'Build the sentence',
     knobs: const [
@@ -194,20 +188,16 @@ WordBank(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'A pen shows how each stroke is written. Then you trace it, and ink flows only while you follow.',
-    approach:
-        'Strokes are ordinary paths in a unit square. The finger is matched to the nearest point slightly ahead of the ink, so you can wander a little but cannot jump to the end or write backwards. Lifting keeps your progress and shows where to continue.',
+    summary: 'A pen shows how each stroke is written. Then you trace it, and ink flows only while you follow.',
+    approach: 'Strokes are ordinary paths in a unit square. The finger is matched to the nearest point slightly ahead of the ink, so you can wander a little but cannot jump to the end or write backwards. Lifting keeps your progress and shows where to continue.',
     apis: [
       'PathMetric',
       'GestureDetector',
       'CustomPainter',
       'AnimationController',
     ],
-    performance:
-        'Matching checks about 25 points per move. One painter in a RepaintBoundary.',
-    accessibility:
-        'Announces the stroke number. A double tap completes a stroke for people who cannot trace.',
+    performance: 'Matching checks about 25 points per move. One painter in a RepaintBoundary.',
+    accessibility: 'Announces the stroke number. A double tap completes a stroke for people who cannot trace.',
     keywords: [
       'handwriting',
       'alphabet',
@@ -312,10 +302,8 @@ StrokeGuide(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.explicit,
-    summary:
-        'Colour runs along a winding trail to the next lesson, which pops open the moment it arrives.',
-    approach:
-        'Position along the trail is a single number, and both the path and the nodes are functions of it. The next lesson does not unlock on a timer of its own: it waits for the paint. Going several steps at once works the same way.',
+    summary: 'Colour runs along a winding trail to the next lesson, which pops open the moment it arrives.',
+    approach: 'Position along the trail is a single number, and both the path and the nodes are functions of it. The next lesson does not unlock on a timer of its own: it waits for the paint. Going several steps at once works the same way.',
     apis: ['AnimationController', 'CustomPainter', 'SpringCurve', 'Interval'],
     performance:
         'Nodes rebuild while the trail is moving and are still otherwise.',

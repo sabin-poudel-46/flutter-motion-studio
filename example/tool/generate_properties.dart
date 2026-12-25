@@ -5,12 +5,13 @@
 import 'dart:io';
 
 void main() {
-  final catalog = Directory(
-    'lib/catalog',
-  ).listSync().whereType<File>().map((f) => f.readAsStringSync()).join('\n');
-  final entries = RegExp(
-    r"component: '(\w+)',\s+file: '(\w+)',",
-  ).allMatches(catalog);
+  final catalog = Directory('lib/catalog')
+      .listSync()
+      .whereType<File>()
+      .map((f) => f.readAsStringSync())
+      .join('\n');
+  final entries = RegExp(r"component: '(\w+)',\s+file: '(\w+)',")
+      .allMatches(catalog);
   final sources = {
     for (final file in Directory(
       '../lib/src',

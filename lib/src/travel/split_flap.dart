@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -63,8 +63,7 @@ class SplitFlap extends StatefulWidget {
   State<SplitFlap> createState() => _SplitFlapState();
 }
 
-class _SplitFlapState extends State<SplitFlap>
-    with SingleTickerProviderStateMixin {
+class _SplitFlapState extends State<SplitFlap> with MotionTickers {
   static const _reel = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:-.'";
 
   late final AnimationController _time = AnimationController(vsync: this)

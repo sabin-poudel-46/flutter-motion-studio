@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -50,8 +50,7 @@ class EnvelopeSend extends StatefulWidget {
   State<EnvelopeSend> createState() => _EnvelopeSendState();
 }
 
-class _EnvelopeSendState extends State<EnvelopeSend>
-    with SingleTickerProviderStateMixin {
+class _EnvelopeSendState extends State<EnvelopeSend> with MotionTickers {
   late final AnimationController _controller =
       AnimationController(
         vsync: this,

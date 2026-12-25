@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -83,8 +83,7 @@ class BreathingBloom extends StatefulWidget {
   State<BreathingBloom> createState() => _BreathingBloomState();
 }
 
-class _BreathingBloomState extends State<BreathingBloom>
-    with TickerProviderStateMixin {
+class _BreathingBloomState extends State<BreathingBloom> with MotionTickers {
   late final AnimationController _cycle = AnimationController(
     vsync: this,
     duration: _total,
@@ -214,9 +213,8 @@ class _BreathingBloomState extends State<BreathingBloom>
                   label,
                   key: ValueKey(label),
                   textAlign: TextAlign.center,
-                  textScaler: MediaQuery.textScalerOf(
-                    context,
-                  ).clamp(maxScaleFactor: 1.2),
+                  textScaler: MediaQuery.textScalerOf(context)
+                      .clamp(maxScaleFactor: 1.2),
                   style: TextStyle(
                     fontSize: widget.size * 0.066,
                     height: 1.2,

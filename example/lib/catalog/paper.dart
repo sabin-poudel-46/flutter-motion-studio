@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../app/theme.dart';
 import 'demo_kit.dart';
@@ -16,15 +16,11 @@ final List<MotionEntry> paperEntries = [
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.implicit,
-    summary:
-        'A picture soaks into the paper from a few drops with uneven edges, until they meet.',
-    approach:
-        'The clip is made of blobs whose outline is a circle plus three waves. Each spreads fast, slows as the paper drinks, then grows together with the others to the edge. A seed fixes where they fall.',
+    summary: 'A picture soaks into the paper from a few drops with uneven edges, until they meet.',
+    approach: 'The clip is made of blobs whose outline is a circle plus three waves. Each spreads fast, slows as the paper drinks, then grows together with the others to the edge. A seed fixes where they fall.',
     apis: ['CustomClipper', 'TweenAnimationBuilder', 'Path.quadraticBezierTo'],
-    performance:
-        'One path clip over a cached child, and none at all once it is fully shown.',
-    accessibility:
-        'Hidden content is out of reach until revealed. With reduced motion it appears at once.',
+    performance: 'One path clip over a cached child, and none at all once it is fully shown.',
+    accessibility: 'Hidden content is out of reach until revealed. With reduced motion it appears at once.',
     keywords: ['wash', 'watercolour', 'mask', 'blot', 'transition', 'splash'],
     hint: 'Tap the picture',
     knobs: const [
@@ -94,14 +90,11 @@ GestureDetector(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Wax pours and spreads, a brass seal comes down and leaves its print. Tap the finished seal and it cracks in two.',
-    approach:
-        'Sealing is one timeline of three overlapping acts. Breaking clips the same wax twice along one jagged line and lets the halves turn and fall apart, so the crack always fits.',
+    summary: 'Wax pours and spreads, a brass seal comes down and leaves its print. Tap the finished seal and it cracks in two.',
+    approach: 'Sealing is one timeline of three overlapping acts. Breaking clips the same wax twice along one jagged line and lets the halves turn and fall apart, so the crack always fits.',
     apis: ['AnimationController', 'CustomClipper', 'RadialGradient', 'Path'],
     performance: 'Small painters. At rest nothing runs.',
-    accessibility:
-        'A labelled toggle. With reduced motion the seal is whole or gone without the steps between.',
+    accessibility: 'A labelled toggle. With reduced motion the seal is whole or gone without the steps between.',
     keywords: ['letter', 'finish', 'certificate', 'emblem', 'break', 'confirm'],
     hint: 'Seal it, then break it',
     knobs: const [
@@ -158,20 +151,16 @@ WaxSeal(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.implicit,
-    summary:
-        'A letter folded in three opens at the top, then at the bottom, and lies flat.',
-    approach:
-        'The page is shown through three windows, the outer two hinged on the middle one. Past a right angle a panel shows its blank back. When everything is flat the panels give way to the plain page.',
+    summary: 'A letter folded in three opens at the top, then at the bottom, and lies flat.',
+    approach: 'The page is shown through three windows, the outer two hinged on the middle one. Past a right angle a panel shows its blank back. When everything is flat the panels give way to the plain page.',
     apis: [
       'Matrix4.rotateX',
       'OverflowBox',
       'ClipRect',
       'TweenAnimationBuilder',
     ],
-    performance:
-        'While folding, the page is built three times. Keep it light, and avoid text fields inside.',
-    accessibility:
-        'A button that reports whether it is open. The text can be read only once it is.',
+    performance: 'While folding, the page is built three times. Keep it light, and avoid text fields inside.',
+    accessibility: 'A button that reports whether it is open. The text can be read only once it is.',
     keywords: ['paper', 'fold', 'invitation', 'open', 'note', '3d'],
     hint: 'Tap the letter',
     knobs: const [
@@ -230,10 +219,8 @@ LetterUnfold(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.implicit,
-    summary:
-        'An ornament for the end of a chapter, drawn from the middle outwards with a broad pen. Three designs.',
-    approach:
-        'A single curve is walked with its tangent, and an outline is built around it that swells in the middle and on the way down, like a nib. The left half is the right one mirrored.',
+    summary: 'An ornament for the end of a chapter, drawn from the middle outwards with a broad pen. Three designs.',
+    approach: 'A single curve is walked with its tangent, and an outline is built around it that swells in the middle and on the way down, like a nib. The left half is the right one mirrored.',
     apis: ['PathMetric', 'Tangent', 'CustomPainter', 'TweenAnimationBuilder'],
     performance: 'One filled path, mirrored. Still once drawn.',
     accessibility: 'Purely decorative and hidden from screen readers.',

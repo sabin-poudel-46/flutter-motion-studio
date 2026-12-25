@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'demo_kit.dart';
 import 'entry.dart';
@@ -15,20 +15,16 @@ final List<MotionEntry> loadingEntries = [
     category: _c,
     complexity: Complexity.simple,
     technique: Technique.explicit,
-    summary:
-        'One band of light crosses the whole placeholder, then the skeleton dissolves into the real content.',
-    approach:
-        'A ShaderMask lays a single moving gradient over the entire group, so every shape is lit by the same light. When loading ends, the same widget cross-fades to its child and stops its ticker.',
+    summary: 'One band of light crosses the whole placeholder, then the skeleton dissolves into the real content.',
+    approach: 'A ShaderMask lays a single moving gradient over the entire group, so every shape is lit by the same light. When loading ends, the same widget cross-fades to its child and stops its ticker.',
     apis: [
       'ShaderMask',
       'LinearGradient',
       'AnimationController',
       'AnimatedSwitcher',
     ],
-    performance:
-        'One mask and one ticker per group, not per box. Wrap a screenful, not each row.',
-    accessibility:
-        'The group announces Loading once and its boxes are hidden. Reduced motion shows a still placeholder.',
+    performance: 'One mask and one ticker per group, not per box. Wrap a screenful, not each row.',
+    accessibility: 'The group announces Loading once and its boxes are hidden. Reduced motion shows a still placeholder.',
     loops: true,
     keywords: ['placeholder', 'loading', 'shimmer'],
     hint: 'Load the content',
@@ -173,20 +169,16 @@ SkeletonShimmer(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Liquid fills a round vessel. It gets choppy while the level moves, and the number changes colour at the waterline.',
-    approach:
-        'Two sine surfaces at different phases are used as clip paths. The label is painted twice, once dry and once inside the liquid clip, which is what splits its colour exactly at the wave.',
+    summary: 'Liquid fills a round vessel. It gets choppy while the level moves, and the number changes colour at the waterline.',
+    approach: 'Two sine surfaces at different phases are used as clip paths. The label is painted twice, once dry and once inside the liquid clip, which is what splits its colour exactly at the wave.',
     apis: [
       'CustomClipper',
       'AnimationController',
       'Listenable.merge',
       'ClipOval',
     ],
-    performance:
-        'Two clipped fills of 48 segments each, isolated by a RepaintBoundary. Avoid dozens on one screen.',
-    accessibility:
-        'Reports the target percentage. Reduced motion stops the waves and jumps to the level.',
+    performance: 'Two clipped fills of 48 segments each, isolated by a RepaintBoundary. Avoid dozens on one screen.',
+    accessibility: 'Reports the target percentage. Reduced motion stops the waves and jumps to the level.',
     loops: true,
     keywords: ['liquid', 'water', 'percent', 'fill'],
     hint: 'Pour some in',
@@ -253,20 +245,16 @@ WaveProgress(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Pulling stretches a drop from the top edge until it breaks off and becomes the spinner.',
-    approach:
-        'Scroll notifications give the overscroll distance, which shapes the neck of the drop. On release past the threshold a controller holds the list open, and the held gap and the shrinking overscroll are blended so the list never jumps.',
+    summary: 'Pulling stretches a drop from the top edge until it breaks off and becomes the spinner.',
+    approach: 'Scroll notifications give the overscroll distance, which shapes the neck of the drop. On release past the threshold a controller holds the list open, and the held gap and the shrinking overscroll are blended so the list never jumps.',
     apis: [
       'ScrollNotification',
       'BouncingScrollPhysics',
       'CustomPainter',
       'ValueNotifier',
     ],
-    performance:
-        'The painter listens to a notifier, so pulling does not rebuild the list.',
-    accessibility:
-        'Announces refreshing as a live region. A gesture alone is not discoverable, so offer a refresh button too.',
+    performance: 'The painter listens to a notifier, so pulling does not rebuild the list.',
+    accessibility: 'Announces refreshing as a live region. A gesture alone is not discoverable, so offer a refresh button too.',
     keywords: ['refresh indicator', 'drop', 'reload', 'list'],
     hint: 'Pull the list down',
     fullBleed: true,
@@ -340,13 +328,10 @@ LiquidRefresh(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Drops orbit a centre, merging and splitting like mercury in a loop with no seam.',
-    approach:
-        'Every pair of nearby drops is joined by a neck of two Bézier curves that leave each circle along its tangent and narrow as the drops part. The usual blur-and-threshold trick looks pixelated on Impeller, which blurs at reduced resolution; real outlines stay sharp everywhere.',
+    summary: 'Drops orbit a centre, merging and splitting like mercury in a loop with no seam.',
+    approach: 'Every pair of nearby drops is joined by a neck of two Bézier curves that leave each circle along its tangent and narrow as the drops part. The usual blur-and-threshold trick looks pixelated on Impeller, which blurs at reduced resolution; real outlines stay sharp everywhere.',
     apis: ['CustomPainter', 'Path.cubicTo', 'AnimationController.repeat'],
-    performance:
-        'One path fill per frame inside a RepaintBoundary, with no blur and no offscreen layer. Work grows with the square of the drop count, which only matters far beyond six.',
+    performance: 'One path fill per frame inside a RepaintBoundary, with no blur and no offscreen layer. Work grows with the square of the drop count, which only matters far beyond six.',
     accessibility: 'Labelled Loading. Reduced motion holds a still frame.',
     loops: true,
     keywords: ['metaball', 'spinner', 'blob', 'mercury'],
@@ -380,15 +365,11 @@ GooeyLoader(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.explicit,
-    summary:
-        'Stripes run through the bar while work is under way, a label rides its tip, and it turns green when finished.',
-    approach:
-        'The fill and colour are implicit tweens. A controller moves the stripes and is stopped at 100%, so movement always means that something is still happening.',
+    summary: 'Stripes run through the bar while work is under way, a label rides its tip, and it turns green when finished.',
+    approach: 'The fill and colour are implicit tweens. A controller moves the stripes and is stopped at 100%, so movement always means that something is still happening.',
     apis: ['TweenAnimationBuilder', 'CustomPainter', 'AnimationController'],
-    performance:
-        'Stripes are painted inside a RepaintBoundary, so the label and layout are untouched between updates.',
-    accessibility:
-        'Reports a label and percentage. Reduced motion stops the stripes and jumps to each value.',
+    performance: 'Stripes are painted inside a RepaintBoundary, so the label and layout are untouched between updates.',
+    accessibility: 'Reports a label and percentage. Reduced motion stops the stripes and jumps to each value.',
     loops: true,
     curve: MotionCurves.move,
     curveName: 'MotionCurves.move',

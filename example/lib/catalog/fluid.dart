@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'demo_kit.dart';
 import 'entry.dart';
@@ -25,15 +25,11 @@ final List<MotionEntry> fluidEntries = [
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Lays water over any widget. Each touch sends out rings that bend what is underneath.',
-    approach:
-        'The child is captured as a picture and drawn through a fragment shader. Each ring is a packet of waves whose slope moves the point that is looked up, slightly less for red and more for blue, as water does. The slope also decides where light catches.',
+    summary: 'Lays water over any widget. Each touch sends out rings that bend what is underneath.',
+    approach: 'The child is captured as a picture and drawn through a fragment shader. Each ring is a packet of waves whose slope moves the point that is looked up, slightly less for red and more for blue, as water does. The slope also decides where light catches.',
     apis: ['FragmentShader', 'OffsetLayer.toImageSync', 'Listener', 'Ticker'],
-    performance:
-        'Costs nothing until touched: the child is then painted as usual. While rings are out, one shader pass over the child, plus a fresh capture per frame if moving is set.',
-    accessibility:
-        'The child keeps its gestures and semantics. With reduced motion touches make no rings.',
+    performance: 'Costs nothing until touched: the child is then painted as usual. While rings are out, one shader pass over the child, plus a fresh capture per frame if moving is set.',
+    accessibility: 'The child keeps its gestures and semantics. With reduced motion touches make no rings.',
     keywords: ['refraction', 'pond', 'distortion', 'shader', 'touch', 'wave'],
     hint: 'Tap or draw on the water',
     fullBleed: true,
@@ -92,15 +88,11 @@ WaterRipple(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Drops of ink fall into still water, open into curls and fold through one another.',
-    approach:
-        'Each drop is a soft cloud whose coordinates are bent by noise, which is itself bent by noise, so it folds into sheets like a real plume. Inks subtract light according to their thickness, the way pigments do, which keeps overlaps deep instead of milky.',
+    summary: 'Drops of ink fall into still water, open into curls and fold through one another.',
+    approach: 'Each drop is a soft cloud whose coordinates are bent by noise, which is itself bent by noise, so it folds into sheets like a real plume. Inks subtract light according to their thickness, the way pigments do, which keeps overlaps deep instead of milky.',
     apis: ['FragmentShader', 'Ticker', 'Listener', 'BlendMode.multiply'],
-    performance:
-        'One full-area shader pass with up to seven drops. Pixels far from a drop are skipped. The clock stops when the water is clear. Without shaders, soft round clouds are drawn instead.',
-    accessibility:
-        'Decorative: put labelled content in child. With reduced motion drops appear open and still.',
+    performance: 'One full-area shader pass with up to seven drops. Pixels far from a drop are skipped. The clock stops when the water is clear. Without shaders, soft round clouds are drawn instead.',
+    accessibility: 'Decorative: put labelled content in child. With reduced motion drops appear open and still.',
     keywords: ['smoke', 'plume', 'dye', 'shader', 'watercolour', 'drop'],
     hint: 'Tap to let a drop fall',
     fullBleed: true,
@@ -146,15 +138,11 @@ InkWater(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Beads of mercury circle, merge and pull apart. Hold a finger down and they pour together under it.',
-    approach:
-        'The beads form one field. Its inverse happens to describe an exact sphere around a single bead, so shading needs no guesswork and joins stay smooth. The surface reflects a studio made of a few gradients: a bright ceiling, two soft boxes and a dark horizon.',
+    summary: 'Beads of mercury circle, merge and pull apart. Hold a finger down and they pour together under it.',
+    approach: 'The beads form one field. Its inverse happens to describe an exact sphere around a single bead, so shading needs no guesswork and joins stay smooth. The surface reflects a studio made of a few gradients: a bright ceiling, two soft boxes and a dark horizon.',
     apis: ['FragmentShader', 'Ticker', 'Listener', 'LayoutBuilder'],
-    performance:
-        'One full-area shader pass over eight beads, light enough for full screen. Runs while visible. Without shaders, separate shaded beads are drawn.',
-    accessibility:
-        'Decorative: put labelled content in child. With reduced motion the beads rest where they are.',
+    performance: 'One full-area shader pass over eight beads, light enough for full screen. Runs while visible. Without shaders, separate shaded beads are drawn.',
+    accessibility: 'Decorative: put labelled content in child. With reduced motion the beads rest where they are.',
     keywords: ['metaballs', 'mercury', 'chrome', 'gold', 'shader', 'blob'],
     hint: 'Press and hold, then let go',
     fullBleed: true,

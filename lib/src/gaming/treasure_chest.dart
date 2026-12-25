@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -55,8 +55,7 @@ class TreasureChest extends StatefulWidget {
   State<TreasureChest> createState() => _TreasureChestState();
 }
 
-class _TreasureChestState extends State<TreasureChest>
-    with SingleTickerProviderStateMixin {
+class _TreasureChestState extends State<TreasureChest> with MotionTickers {
   late final AnimationController _open =
       AnimationController(
         vsync: this,

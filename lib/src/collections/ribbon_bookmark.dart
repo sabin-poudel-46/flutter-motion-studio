@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -53,8 +53,7 @@ class RibbonBookmark extends StatefulWidget {
   State<RibbonBookmark> createState() => _RibbonBookmarkState();
 }
 
-class _RibbonBookmarkState extends State<RibbonBookmark>
-    with SingleTickerProviderStateMixin {
+class _RibbonBookmarkState extends State<RibbonBookmark> with MotionTickers {
   static const _joints = 9;
   late final Ticker _ticker;
   final ValueNotifier<int> _frame = ValueNotifier(0);

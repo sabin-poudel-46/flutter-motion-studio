@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -59,8 +59,7 @@ class FaceScanRing extends StatefulWidget {
   State<FaceScanRing> createState() => _FaceScanRingState();
 }
 
-class _FaceScanRingState extends State<FaceScanRing>
-    with SingleTickerProviderStateMixin {
+class _FaceScanRingState extends State<FaceScanRing> with MotionTickers {
   late final AnimationController _close =
       AnimationController(
         vsync: this,

@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -72,8 +72,7 @@ class BookOpen extends StatefulWidget {
   State<BookOpen> createState() => _BookOpenState();
 }
 
-class _BookOpenState extends State<BookOpen>
-    with SingleTickerProviderStateMixin {
+class _BookOpenState extends State<BookOpen> with MotionTickers {
   late final AnimationController _open =
       AnimationController(
         vsync: this,

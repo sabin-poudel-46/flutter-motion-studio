@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 
 import '../core/clock.dart';
+import '../core/motion.dart';
 
 /// Pattern that a [TurningTiles] wall settles into.
 enum TilePattern {
@@ -68,7 +69,7 @@ class TurningTiles extends StatefulWidget {
 }
 
 class _TurningTilesState extends State<TurningTiles>
-    with SingleTickerProviderStateMixin, SceneClock {
+    with MotionTickers, SceneClock {
   int _across = 0, _down = 0;
   double _side = 1;
   Size _size = Size.zero;

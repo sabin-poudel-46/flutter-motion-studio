@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'demo_kit.dart';
 import 'entry.dart';
@@ -17,19 +17,15 @@ final List<MotionEntry> advancedEntries = [
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Tap to turn it, or drag it round and flick. A fast flick carries it through extra turns.',
-    approach:
-        'Rotation is an unbounded number of half-turns. On release the flick is projected forward and rounded to the nearest face, then a spring with the finger\'s velocity takes it there.',
+    summary: 'Tap to turn it, or drag it round and flick. A fast flick carries it through extra turns.',
+    approach: 'Rotation is an unbounded number of half-turns. On release the flick is projected forward and rounded to the nearest face, then a spring with the finger\'s velocity takes it there.',
     apis: [
       'Matrix4.rotateY',
       'SpringSimulation',
       'AnimationController.unbounded',
     ],
-    performance:
-        'Both faces stay mounted, so neither loses state. The hidden one is not painted.',
-    accessibility:
-        'The whole card is a button that flips it. Reduced motion shows the other face directly.',
+    performance: 'Both faces stay mounted, so neither loses state. The hidden one is not painted.',
+    accessibility: 'The whole card is a button that flips it. Reduced motion shows the other face directly.',
     keywords: ['3d', 'credit card', 'turn', 'rotate'],
     hint: 'Tap it, or drag and flick',
     knobs: const [
@@ -86,15 +82,12 @@ FlipCard(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.implicit,
-    summary:
-        'A card leans toward your finger while its layers drift apart and a highlight slides across it.',
-    approach:
-        'The pointer position becomes a lean vector on a spring. That vector tilts the card, shifts each layer by its depth, moves the shadow the opposite way and places the glare.',
+    summary: 'A card leans toward your finger while its layers drift apart and a highlight slides across it.',
+    approach: 'The pointer position becomes a lean vector on a spring. That vector tilts the card, shifts each layer by its depth, moves the shadow the opposite way and places the glare.',
     apis: ['Matrix4', 'SpringSimulation', 'MouseRegion', 'RadialGradient'],
     performance:
         'Transforms and one gradient. Wrap heavy layers in a RepaintBoundary.',
-    accessibility:
-        'Purely decorative; content stays readable at every angle. Reduced motion keeps the card flat.',
+    accessibility: 'Purely decorative; content stays readable at every angle. Reduced motion keeps the card flat.',
     keywords: ['parallax', '3d', 'hover', 'depth', 'glare'],
     hint: 'Drag across the card',
     knobs: const [
@@ -175,15 +168,11 @@ SizedBox(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Points drift, link up with their neighbours and scatter from your finger.',
-    approach:
-        'A Ticker advances a small simulation with a clamped time step. The painter listens to the simulation, so no widget rebuilds. The starting layout is seeded and identical on every run.',
+    summary: 'Points drift, link up with their neighbours and scatter from your finger.',
+    approach: 'A Ticker advances a small simulation with a clamped time step. The painter listens to the simulation, so no widget rebuilds. The starting layout is seeded and identical on every run.',
     apis: ['Ticker', 'CustomPainter', 'ChangeNotifier', 'Listener'],
-    performance:
-        'Links are checked pairwise, about a thousand comparisons at the default count. Keep it under 120 particles on phones.',
-    accessibility:
-        'Decorative. Reduced motion stops the ticker and leaves a still constellation.',
+    performance: 'Links are checked pairwise, about a thousand comparisons at the default count. Keep it under 120 particles on phones.',
+    accessibility: 'Decorative. Reduced motion stops the ticker and leaves a still constellation.',
     loops: true,
     fullBleed: true,
     keywords: ['constellation', 'network', 'background', 'physics'],
@@ -239,13 +228,10 @@ ParticleField(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Paper confetti that launches, slows in the air, flutters and falls at its own terminal speed.',
-    approach:
-        'Each piece has a closed-form position under gravity and drag, so a frame depends only on elapsed time. Nothing is integrated or allocated per frame. Darkening the reverse side is what sells the paper.',
+    summary: 'Paper confetti that launches, slows in the air, flutters and falls at its own terminal speed.',
+    approach: 'Each piece has a closed-form position under gravity and drag, so a frame depends only on elapsed time. Nothing is integrated or allocated per frame. Darkening the reverse side is what sells the paper.',
     apis: ['CustomPainter', 'AnimationController', 'ChangeNotifier'],
-    performance:
-        'About ninety transformed rectangles for under three seconds. Repaints are isolated from the content underneath.',
+    performance: 'About ninety transformed rectangles for under three seconds. Repaints are isolated from the content underneath.',
     accessibility:
         'Never carries information, so reduced motion skips it completely.',
     keywords: ['celebration', 'party', 'particles', 'success'],
@@ -304,20 +290,16 @@ ConfettiBurst(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.implicit,
-    summary:
-        'Circle, star, flower, triangle and more melt into one another on a loose spring.',
-    approach:
-        'Every shape is a function from angle to radius, sampled at the same 180 angles. Two shapes then blend by interpolating radii, and an interrupted morph continues from whatever is on screen.',
+    summary: 'Circle, star, flower, triangle and more melt into one another on a loose spring.',
+    approach: 'Every shape is a function from angle to radius, sampled at the same 180 angles. Two shapes then blend by interpolating radii, and an interrupted morph continues from whatever is on screen.',
     apis: [
       'TweenAnimationBuilder',
       'Tween.lerp',
       'Path.addPolygon',
       'CustomClipper',
     ],
-    performance:
-        'A 180-point polygon per frame. Clipping a child doubles the path work, so leave child out if you do not need it.',
-    accessibility:
-        'Decorative unless you give it a child. Reduced motion switches outlines instantly.',
+    performance: 'A 180-point polygon per frame. Clipping a child doubles the path work, so leave child out if you do not need it.',
+    accessibility: 'Decorative unless you give it a child. Reduced motion switches outlines instantly.',
     curve: SpringCurve(damping: 0.5),
     curveName: 'SpringCurve(damping: 0.5)',
     keywords: ['blob', 'path', 'material 3 expressive', 'polygon'],
@@ -379,10 +361,8 @@ GestureDetector(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.implicit,
-    summary:
-        'The button is drawn to a nearby finger and wobbles home when you leave.',
-    approach:
-        'A region around the button tracks the pointer. The surface follows a fraction of the distance and the label a little more. Swapping to a looser spring on release is what makes it wobble.',
+    summary: 'The button is drawn to a nearby finger and wobbles home when you leave.',
+    approach: 'A region around the button tracks the pointer. The surface follows a fraction of the distance and the label a little more. Swapping to a looser spring on release is what makes it wobble.',
     apis: [
       'MouseRegion',
       'Listener',
@@ -390,8 +370,7 @@ GestureDetector(
       'Transform.translate',
     ],
     performance: 'Two translations. Nothing runs until the pointer is near.',
-    accessibility:
-        'A normal button to assistive technology. Reduced motion removes the pull and keeps the press.',
+    accessibility: 'A normal button to assistive technology. Reduced motion removes the pull and keeps the press.',
     keywords: ['hover', 'attract', 'cursor', 'pointer'],
     hint: 'Move around the button',
     knobs: const [
@@ -442,15 +421,11 @@ MagneticButton(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.explicit,
-    summary:
-        'A headline assembles letter by letter: climbing from the baseline, coming into focus, or swinging down on hinges.',
-    approach:
-        'Words are rows of single letters inside a Wrap, so lines break between words only. One controller feeds every letter a delayed, eased progress, and finished letters drop their effect layers.',
+    summary: 'A headline assembles letter by letter: climbing from the baseline, coming into focus, or swinging down on hinges.',
+    approach: 'Words are rows of single letters inside a Wrap, so lines break between words only. One controller feeds every letter a delayed, eased progress, and finished letters drop their effect layers.',
     apis: ['AnimationController', 'Wrap', 'ImageFiltered', 'Matrix4.rotateX'],
-    performance:
-        'Focus blurs each moving letter, so keep it to headlines. Rise and hinge are cheap. Kerning between letters is lost; do not use it for body text.',
-    accessibility:
-        'Screen readers get the complete sentence immediately. Reduced motion shows it at once.',
+    performance: 'Focus blurs each moving letter, so keep it to headlines. Rise and hinge are cheap. Kerning between letters is lost; do not use it for body text.',
+    accessibility: 'Screen readers get the complete sentence immediately. Reduced motion shows it at once.',
     curve: MotionCurves.enter,
     curveName: 'MotionCurves.enter',
     replayOnTune: true,
@@ -503,20 +478,16 @@ TextReveal(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Pull the next page in from the edge as a swelling wave that follows your finger up and down.',
-    approach:
-        'The next page is clipped to a path with a flat edge and a bulge. The bulge grows first and the edge follows in the second half, so the wave leads and the page floods in behind it.',
+    summary: 'Pull the next page in from the edge as a swelling wave that follows your finger up and down.',
+    approach: 'The next page is clipped to a path with a flat edge and a bulge. The bulge grows first and the edge follows in the second half, so the wave leads and the page floods in behind it.',
     apis: [
       'CustomClipper',
       'Path.cubicTo',
       'SpringSimulation',
       'AnimationController',
     ],
-    performance:
-        'Two full-size layers and one clip while swiping. Pages are repaint boundaries.',
-    accessibility:
-        'The arrow is a labelled button that does the same as the swipe. Reduced motion changes page instantly.',
+    performance: 'Two full-size layers and one clip while swiping. Pages are repaint boundaries.',
+    accessibility: 'The arrow is a labelled button that does the same as the swipe. Reduced motion changes page instantly.',
     keywords: ['wave', 'onboarding', 'pager', 'clip'],
     hint: 'Pull from the right edge',
     fullBleed: true,
@@ -578,20 +549,16 @@ LiquidSwipe(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.implicit,
-    summary:
-        'Frosted glass with a rim light that chases your finger. Press and the frost clears.',
-    approach:
-        'A BackdropFilter blurs what is behind. The light position is a spring target that feeds both the inner glow and the gradient stroke round the rim, so the two always agree.',
+    summary: 'Frosted glass with a rim light that chases your finger. Press and the frost clears.',
+    approach: 'A BackdropFilter blurs what is behind. The light position is a spring target that feeds both the inner glow and the gradient stroke round the rim, so the two always agree.',
     apis: [
       'BackdropFilter',
       'ImageFilter.blur',
       'RadialGradient',
       'SpringSimulation',
     ],
-    performance:
-        'Backdrop blur re-samples everything beneath it. Use one or two panels per screen and avoid them in scrolling lists.',
-    accessibility:
-        'Raise the tint if text sits on busy backgrounds. Reduced motion keeps the light but not the swell.',
+    performance: 'Backdrop blur re-samples everything beneath it. Use one or two panels per screen and avoid them in scrolling lists.',
+    accessibility: 'Raise the tint if text sits on busy backgrounds. Reduced motion keeps the light but not the swell.',
     keywords: ['glassmorphism', 'blur', 'frost', 'translucent'],
     hint: 'Press and drag on the glass',
     fullBleed: true,
@@ -662,13 +629,10 @@ GlassPanel(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'A sheet of dots on springs. Press to dent it, tap to send a ripple through.',
-    approach:
-        'Displacements live in flat Float32Lists and are integrated per tick. Each dot is a damped spring to its home; touches push nearby dots and taps add an expanding ring of impulses. The ticker sleeps when the sheet is flat.',
+    summary: 'A sheet of dots on springs. Press to dent it, tap to send a ripple through.',
+    approach: 'Displacements live in flat Float32Lists and are integrated per tick. Each dot is a damped spring to its home; touches push nearby dots and taps add an expanding ring of impulses. The ticker sleeps when the sheet is flat.',
     apis: ['Ticker', 'Float32List', 'CustomPainter', 'Listener'],
-    performance:
-        'About four hundred dots at the default spacing, without per-frame allocations. Halving the spacing quadruples the work.',
+    performance: 'About four hundred dots at the default spacing, without per-frame allocations. Halving the spacing quadruples the work.',
     accessibility: 'Decorative. Reduced motion keeps the sheet flat.',
     fullBleed: true,
     keywords: ['grid', 'ripple', 'mesh', 'physics', 'interactive'],
@@ -713,15 +677,11 @@ DotField(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Cards pin at the top and sink into a pile as the next one slides over them.',
-    approach:
-        'All cards share a Stack inside a scroll view. Each card compares its natural position with the scroll offset to get a continuous depth, and depth decides its position, scale and shade.',
+    summary: 'Cards pin at the top and sink into a pile as the next one slides over them.',
+    approach: 'All cards share a Stack inside a scroll view. Each card compares its natural position with the scroll offset to get a continuous depth, and depth decides its position, scale and shade.',
     apis: ['ScrollController', 'AnimatedBuilder', 'Stack', 'Transform.scale'],
-    performance:
-        'Only cards near the viewport and the top few of the pile are built. Each is a repaint boundary.',
-    accessibility:
-        'Reduced motion replaces the pile with an ordinary list in the same order.',
+    performance: 'Only cards near the viewport and the top few of the pile are built. Each is a repaint boundary.',
+    accessibility: 'Reduced motion replaces the pile with an ordinary list in the same order.',
     fullBleed: true,
     keywords: ['scroll', 'sticky', 'wallet', 'pile'],
     hint: 'Scroll the cards',
@@ -788,20 +748,16 @@ StackedScrollCards(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.explicit,
-    summary:
-        'List rows tip up into place as they enter the screen. The first screenful arrives as a wave.',
-    approach:
-        'Each row listens to its scroll position until it has been revealed, then unsubscribes. Rows visible on the first frame are staggered by index; rows found by scrolling start immediately, because the scroll already spaces them out.',
+    summary: 'List rows tip up into place as they enter the screen. The first screenful arrives as a wave.',
+    approach: 'Each row listens to its scroll position until it has been revealed, then unsubscribes. Rows visible on the first frame are staggered by index; rows found by scrolling start immediately, because the scroll already spaces them out.',
     apis: [
       'Scrollable.of',
       'ScrollPosition',
       'AnimationController',
       'Matrix4.rotateX',
     ],
-    performance:
-        'Works with lazy lists. A finished row has no listener and no running ticker.',
-    accessibility:
-        'Rows are in the semantics tree from the start. Reduced motion shows them in place.',
+    performance: 'Works with lazy lists. A finished row has no listener and no running ticker.',
+    accessibility: 'Rows are in the semantics tree from the start. Reduced motion shows them in place.',
     curve: MotionCurves.enter,
     curveName: 'MotionCurves.enter',
     replayOnTune: true,
@@ -876,15 +832,11 @@ ListView.builder(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Drag a chain of bubbles that spring after one another, then throw it to dock on either side.',
-    approach:
-        'Each bubble is a damped spring to the one ahead, integrated by a Ticker in two half-steps for stability. On release the throw is projected to choose a side, and everyone regroups behind the leader.',
+    summary: 'Drag a chain of bubbles that spring after one another, then throw it to dock on either side.',
+    approach: 'Each bubble is a damped spring to the one ahead, integrated by a Ticker in two half-steps for stability. On release the throw is projected to choose a side, and everyone regroups behind the leader.',
     apis: ['Ticker', 'GestureDetector', 'ValueNotifier', 'Offset'],
-    performance:
-        'The ticker stops when the chain comes to rest. Only the bubbles rebuild, not the content below.',
-    accessibility:
-        'The leader takes a tap callback; give it a labelled child. Reduced motion moves the group directly.',
+    performance: 'The ticker stops when the chain comes to rest. Only the bubbles rebuild, not the content below.',
+    accessibility: 'The leader takes a tap callback; give it a labelled child. Reduced motion moves the group directly.',
     keywords: ['chat heads', 'physics', 'chain', 'drag', 'follow'],
     hint: 'Drag the bubbles and throw them',
     fullBleed: true,

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'demo_kit.dart';
 import 'entry.dart';
@@ -15,20 +15,16 @@ final List<MotionEntry> gamingEntries = [
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'The wheel loses speed like something heavy while the pointer clacks over every peg. The winner stays lit.',
-    approach:
-        'You pass the result and the target angle is worked out from it, a little off centre so it does not look placed. The pointer reads the same angle: each peg bends it and lets it snap back. The wheel is painted once and only rotated.',
+    summary: 'The wheel loses speed like something heavy while the pointer clacks over every peg. The winner stays lit.',
+    approach: 'You pass the result and the target angle is worked out from it, a little off centre so it does not look placed. The pointer reads the same angle: each peg bends it and lets it snap back. The wheel is painted once and only rotated.',
     apis: [
       'AnimationController',
       'Transform.rotate',
       'RepaintBoundary',
       'GlobalKey',
     ],
-    performance:
-        'The wheel is a cached layer. A spin costs one rotation and one small pointer per frame.',
-    accessibility:
-        'Announces Spinning and then the result. Reduced motion goes straight to it.',
+    performance: 'The wheel is a cached layer. A spin costs one rotation and one small pointer per frame.',
+    accessibility: 'Announces Spinning and then the result. Reduced motion goes straight to it.',
     keywords: ['spin', 'fortune', 'lucky', 'reward', 'raffle', 'roulette'],
     hint: 'Spin the wheel',
     knobs: const [
@@ -111,15 +107,11 @@ GestureDetector(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'It rattles, strains, and the lid flies back. Light fans out, coins scatter and the prize floats up.',
-    approach:
-        'One timeline in four overlapping parts. The rattle grows until the lid gives, because anticipation is what makes a reward feel earned. The reward is painted between the back and the front of the chest, so it really comes from inside.',
+    summary: 'It rattles, strains, and the lid flies back. Light fans out, coins scatter and the prize floats up.',
+    approach: 'One timeline in four overlapping parts. The rattle grows until the lid gives, because anticipation is what makes a reward feel earned. The reward is painted between the back and the front of the chest, so it really comes from inside.',
     apis: ['Interval', 'SpringCurve', 'CustomPainter', 'RadialGradient'],
-    performance:
-        'Drawn from vectors with no images. Idle, open or shut, it costs nothing.',
-    accessibility:
-        'A button that reports Open or Closed. The reward becomes readable once it is out.',
+    performance: 'Drawn from vectors with no images. Idle, open or shut, it costs nothing.',
+    accessibility: 'A button that reports Open or Closed. The reward becomes readable once it is out.',
     keywords: ['reward', 'loot', 'gift', 'box', 'coins', 'bonus'],
     hint: 'Tap the chest',
     knobs: const [
@@ -174,10 +166,8 @@ TreasureChest(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Earn enough and the bar fills, bursts, and carries what is left into the next level without stopping.',
-    approach:
-        'The controller runs along total points, not a percentage. Level and fill are read from it, so three levels at once is one smooth movement with three bursts. New points arriving halfway just extend the journey.',
+    summary: 'Earn enough and the bar fills, bursts, and carries what is left into the next level without stopping.',
+    approach: 'The controller runs along total points, not a percentage. Level and fill are read from it, so three levels at once is one smooth movement with three bursts. New points arriving halfway just extend the journey.',
     apis: ['AnimationController.unbounded', 'CustomPainter', 'LinearGradient'],
     performance: 'Two small painters that rest when the bar does.',
     accessibility:
@@ -256,10 +246,8 @@ GestureDetector(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'A climbing player lifts off the board and passes over the others, who drop down one after another.',
-    approach:
-        'Rank comes from the scores, so you only ever change data. Climbers are painted above and raised; everyone else waits for them to pass. Updates in the middle of a move start from where each row really is.',
+    summary: 'A climbing player lifts off the board and passes over the others, who drop down one after another.',
+    approach: 'Rank comes from the scores, so you only ever change data. Climbers are painted above and raised; everyone else waits for them to pass. Updates in the middle of a move start from where each row really is.',
     apis: ['AnimationController', 'Stack', 'Transform', 'BoxShadow'],
     performance:
         'One controller per row, only while moving. Meant for a top ten.',

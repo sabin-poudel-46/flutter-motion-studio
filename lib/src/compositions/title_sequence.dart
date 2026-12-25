@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 
 import '../core/clock.dart';
+import '../core/motion.dart';
 
 /// An opening title in moving type.
 ///
@@ -56,7 +57,7 @@ class TitleSequence extends StatefulWidget {
 }
 
 class _TitleSequenceState extends State<TitleSequence>
-    with SingleTickerProviderStateMixin, SceneClock, StoryClock {
+    with MotionTickers, SceneClock, StoryClock {
   final Map<String, TextPainter> _type = {};
 
   double get _beat => math.max(0.3, widget.beat.inMilliseconds / 1000);

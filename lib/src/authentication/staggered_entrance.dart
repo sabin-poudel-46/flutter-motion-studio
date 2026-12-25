@@ -53,7 +53,7 @@ class StaggeredEntrance extends StatefulWidget {
 }
 
 class _StaggeredEntranceState extends State<StaggeredEntrance>
-    with SingleTickerProviderStateMixin {
+    with MotionTickers {
   late final AnimationController _controller =
       AnimationController(vsync: this, duration: _total)
         ..addStatusListener((status) {

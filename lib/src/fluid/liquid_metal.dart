@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 
 import '../core/clock.dart';
+import '../core/motion.dart';
 import '../core/shading.dart';
 
 /// Drops of liquid metal that merge, stretch and pull apart.
@@ -52,7 +53,7 @@ class LiquidMetal extends StatefulWidget {
 }
 
 class _LiquidMetalState extends State<LiquidMetal>
-    with SingleTickerProviderStateMixin, SceneClock {
+    with MotionTickers, SceneClock {
   static const _most = 8;
   final List<double> _x = List.filled(_most, 0), _y = List.filled(_most, 0);
   final List<double> _vx = List.filled(_most, 0), _vy = List.filled(_most, 0);

@@ -19,7 +19,7 @@ A flight through stretching stars that slows down in front of a ringed planet as
 This sample is compiled and mounted by the test suite.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
 
 class Example extends StatelessWidget {

@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -59,8 +59,7 @@ class TypingBubble extends StatefulWidget {
   State<TypingBubble> createState() => _TypingBubbleState();
 }
 
-class _TypingBubbleState extends State<TypingBubble>
-    with TickerProviderStateMixin {
+class _TypingBubbleState extends State<TypingBubble> with MotionTickers {
   late final AnimationController _wave = AnimationController(
     vsync: this,
     duration: widget.period,

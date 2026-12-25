@@ -2,9 +2,9 @@
 //
 //   flutter test integration_test -d <device>
 //   flutter test integration_test -d <device> --dart-define=ONLY=page-curl
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:motion_studio_showcase/app/theme.dart';
 import 'package:motion_studio_showcase/catalog/catalog.dart';
 import 'package:motion_studio_showcase/main.dart';
@@ -60,29 +60,25 @@ void main() {
     expect(find.text('How was it?'), findsNothing);
   });
 
-  testWidgets(
-    'every component plays its demo to the end',
-    (tester) async {
-      for (final entry in catalog) {
-        if (_only.isNotEmpty && entry.id != _only) continue;
-        debugPrint('playing ${entry.id}');
-        await tester.pumpWidget(
-          MaterialApp(
-            key: ValueKey(entry.id),
-            theme: showcaseTheme(Brightness.light),
-            home: DetailScreen(entry: entry),
-          ),
-        );
-        await wait(tester, 1300);
-        expect(find.byTooltip('Pause'), findsOneWidget, reason: entry.id);
-        for (var i = 0; i < 60; i++) {
-          if (find.byTooltip('Play demo').evaluate().isNotEmpty) break;
-          await wait(tester, 300);
-        }
-        expect(find.byTooltip('Play demo'), findsOneWidget, reason: entry.id);
-        expect(tester.takeException(), isNull, reason: entry.id);
+  testWidgets('every component plays its demo to the end', (tester) async {
+    for (final entry in catalog) {
+      if (_only.isNotEmpty && entry.id != _only) continue;
+      debugPrint('playing ${entry.id}');
+      await tester.pumpWidget(
+        MaterialApp(
+          key: ValueKey(entry.id),
+          theme: showcaseTheme(Brightness.light),
+          home: DetailScreen(entry: entry),
+        ),
+      );
+      await wait(tester, 1300);
+      expect(find.byTooltip('Pause'), findsOneWidget, reason: entry.id);
+      for (var i = 0; i < 60; i++) {
+        if (find.byTooltip('Play demo').evaluate().isNotEmpty) break;
+        await wait(tester, 300);
       }
-    },
-    timeout: const Timeout(Duration(minutes: 30)),
-  );
+      expect(find.byTooltip('Play demo'), findsOneWidget, reason: entry.id);
+      expect(tester.takeException(), isNull, reason: entry.id);
+    }
+  }, timeout: const Timeout(Duration(minutes: 30)));
 }

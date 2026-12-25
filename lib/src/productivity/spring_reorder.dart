@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
 import 'package:flutter/semantics.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -241,7 +241,7 @@ class _Follow extends StatefulWidget {
   State<_Follow> createState() => _FollowState();
 }
 
-class _FollowState extends State<_Follow> with SingleTickerProviderStateMixin {
+class _FollowState extends State<_Follow> with MotionTickers {
   late final AnimationController _y = AnimationController.unbounded(
     vsync: this,
     value: widget.value,

@@ -19,7 +19,7 @@ Change the type size and every word walks to its new place, so you never lose th
 This sample is compiled and mounted by the test suite.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
 
 class Example extends StatefulWidget {

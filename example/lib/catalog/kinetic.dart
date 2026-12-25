@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../app/theme.dart';
 import 'demo_kit.dart';
@@ -16,15 +16,11 @@ final List<MotionEntry> kineticEntries = [
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Heavy type breathes: weight rolls through the letters while each line keeps its exact width. Your finger makes letters bold.',
-    approach:
-        'Every letter sits at its own point on the weight axis of a variable font. Whatever width the thin letters give up is shared out as space, so both edges of the block stay ruler straight. Letters are laid out once for each of about fifty weights and reused.',
+    summary: 'Heavy type breathes: weight rolls through the letters while each line keeps its exact width. Your finger makes letters bold.',
+    approach: 'Every letter sits at its own point on the weight axis of a variable font. Whatever width the thin letters give up is shared out as space, so both edges of the block stay ruler straight. Letters are laid out once for each of about fifty weights and reused.',
     apis: ['FontVariation', 'TextPainter', 'CustomPainter', 'Ticker'],
-    performance:
-        'After the first second no text is laid out any more, only painted. Runs while visible unless speed is zero.',
-    accessibility:
-        'Read out once as plain text. With reduced motion letters keep still and only answer to the finger.',
+    performance: 'After the first second no text is laid out any more, only painted. Runs while visible unless speed is zero.',
+    accessibility: 'Read out once as plain text. With reduced motion letters keep still and only answer to the finger.',
     keywords: [
       'variable font',
       'headline',
@@ -92,15 +88,11 @@ WeightWave(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'A headline is cut into strips that shoot apart, and the next one slides together in their place.',
-    approach:
-        'Old and new words are painted once per strip through a slanted window. Strips alternate direction and start one after another. The slant follows the speed, so letters lean as they fly and stand upright as they stop.',
+    summary: 'A headline is cut into strips that shoot apart, and the next one slides together in their place.',
+    approach: 'Old and new words are painted once per strip through a slanted window. Strips alternate direction and start one after another. The slant follows the speed, so letters lean as they fly and stand upright as they stop.',
     apis: ['TextPainter', 'Canvas.clipPath', 'Matrix4', 'AnimationController'],
-    performance:
-        'Two pieces of text per strip while it changes. One, and no clock, at rest.',
-    accessibility:
-        'Announced as plain text, updated when it changes. With reduced motion the words are swapped.',
+    performance: 'Two pieces of text per strip while it changes. One, and no clock, at rest.',
+    accessibility: 'Announced as plain text, updated when it changes. With reduced motion the words are swapped.',
     keywords: ['split', 'title', 'poster', 'headline', 'kinetic', 'typography'],
     hint: 'Tap for the next word',
     fullBleed: true,
@@ -191,15 +183,11 @@ GestureDetector(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'A band of words orbits an object, passing behind it and in front again. Flick to send it round.',
-    approach:
-        'Each letter is placed on a cylinder and drawn with the real foreshortening of that spot: its sideways axis is the tangent of the ring. The far half is painted under the child, the near half over it. The words are repeated and stretched a hair so that the band closes.',
+    summary: 'A band of words orbits an object, passing behind it and in front again. Flick to send it round.',
+    approach: 'Each letter is placed on a cylinder and drawn with the real foreshortening of that spot: its sideways axis is the tangent of the ring. The far half is painted under the child, the near half over it. The words are repeated and stretched a hair so that the band closes.',
     apis: ['TextPainter', 'Matrix4', 'GestureDetector', 'Ticker'],
-    performance:
-        'One text draw per letter in two painters. Keep it to about a hundred letters. Without spin it stops when settled.',
-    accessibility:
-        'Announced once as plain text. With reduced motion it only turns with the finger.',
+    performance: 'One text draw per letter in two painters. Keep it to about a hundred letters. Without spin it stops when settled.',
+    accessibility: 'Announced once as plain text. With reduced motion it only turns with the finger.',
     keywords: ['circular', 'orbit', 'marquee', 'cylinder', '3d', 'product'],
     hint: 'Spin the words',
     fullBleed: true,

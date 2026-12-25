@@ -72,8 +72,7 @@ class FlowLines extends StatefulWidget {
   State<FlowLines> createState() => _FlowLinesState();
 }
 
-class _FlowLinesState extends State<FlowLines>
-    with SingleTickerProviderStateMixin {
+class _FlowLinesState extends State<FlowLines> with MotionTickers {
   late final AnimationController _draw = AnimationController(
     vsync: this,
     duration: widget.duration,

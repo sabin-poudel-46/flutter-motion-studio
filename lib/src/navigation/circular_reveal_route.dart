@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -41,9 +41,8 @@ class CircularRevealRoute<T> extends PageRouteBuilder<T> {
              animation: curved,
              child: child,
              builder: (context, child) {
-               final overlay = Navigator.of(
-                 context,
-               ).overlay?.context.findRenderObject();
+               final overlay = Navigator.of(context).overlay?.context
+                   .findRenderObject();
                final local = overlay is RenderBox
                    ? overlay.globalToLocal(origin)
                    : origin;

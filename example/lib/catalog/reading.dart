@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'demo_kit.dart';
 import 'entry.dart';
@@ -38,20 +38,16 @@ final List<MotionEntry> readingEntries = [
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Pull a page by its corner and it folds where paper would. Let go early and it falls back.',
-    approach:
-        'The crease is the line halfway between the corner and where the corner came from. The page is clipped on one side of it and the other side is mirrored across. The corner is held within reach of the spine, because paper bends but does not stretch.',
+    summary: 'Pull a page by its corner and it folds where paper would. Let go early and it falls back.',
+    approach: 'The crease is the line halfway between the corner and where the corner came from. The page is clipped on one side of it and the other side is mirrored across. The corner is held within reach of the spine, because paper bends but does not stretch.',
     apis: [
       'CustomClipper',
       'CustomPainter',
       'AnimationController',
       'LinearGradient',
     ],
-    performance:
-        'Only two pages are built. Text is never redrawn during a turn; the clip and one shaded shape are.',
-    accessibility:
-        'Announces the page number and can be turned with the increase and decrease actions. With reduced motion pages change at once.',
+    performance: 'Only two pages are built. Text is never redrawn during a turn; the clip and one shaded shape are.',
+    accessibility: 'Announces the page number and can be turned with the increase and decrease actions. With reduced motion pages change at once.',
     keywords: ['book', 'turn', 'fold', 'swipe', 'ebook', 'paper'],
     hint: 'Drag a corner, or tap an edge',
     knobs: const [
@@ -166,15 +162,12 @@ SizedBox(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'The cover swings over on its spine with a few leaves chasing it, and the spread slides into the middle.',
-    approach:
-        'Cover and leaves share the left edge as their hinge and read the same timeline a little later each. Whichever side of upright a sheet is on decides both its face and its place in the pile.',
+    summary: 'The cover swings over on its spine with a few leaves chasing it, and the spread slides into the middle.',
+    approach: 'Cover and leaves share the left edge as their hinge and read the same timeline a little later each. Whichever side of upright a sheet is on decides both its face and its place in the pile.',
     apis: ['Matrix4', 'AnimationController', 'Interval', 'Stack'],
     performance:
         'Transforms only. The page is cached behind a repaint boundary.',
-    accessibility:
-        'A button that reports whether it is expanded. The page is hidden from screen readers until the book is open.',
+    accessibility: 'A button that reports whether it is expanded. The page is hidden from screen readers until the book is open.',
     keywords: ['cover', 'start reading', 'spine', '3d', 'spread'],
     hint: 'Tap the book',
     knobs: const [
@@ -241,15 +234,11 @@ BookOpen(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Hold and drag across a sentence to ink it. Marks added from elsewhere sweep in line by line; removed ones are wiped away.',
-    approach:
-        'Text layout gives the rectangles of each marked line. One running length of ink is spent along them in reading order, so a mark over three lines is a single stroke. Selections grow by whole words.',
+    summary: 'Hold and drag across a sentence to ink it. Marks added from elsewhere sweep in line by line; removed ones are wiped away.',
+    approach: 'Text layout gives the rectangles of each marked line. One running length of ink is spent along them in reading order, so a mark over three lines is a single stroke. Selections grow by whole words.',
     apis: ['TextPainter', 'Ticker', 'GestureDetector', 'CustomPainter'],
-    performance:
-        'The ticker runs only while ink is moving. Layout is reused between frames.',
-    accessibility:
-        'Reads the full text, then the marked passages. Offer a menu as well where marking matters, since holding and dragging is not possible for everyone.',
+    performance: 'The ticker runs only while ink is moving. Layout is reused between frames.',
+    accessibility: 'Reads the full text, then the marked passages. Offer a menu as well where marking matters, since holding and dragging is not possible for everyone.',
     keywords: ['annotate', 'select', 'marker', 'note', 'quote', 'pen'],
     hint: 'Hold a word, then drag. Tap ink to remove it',
     knobs: const [
@@ -328,20 +317,16 @@ HighlightText(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'A soft bar glides from word to word as a voice reads. The current sentence stays in full ink and the page keeps up.',
-    approach:
-        'Word boxes come from text layout, so the bar slides within a line and, at a line break, closes at one end while it opens at the next. If the reader scrolls by hand, following pauses for a few words.',
+    summary: 'A soft bar glides from word to word as a voice reads. The current sentence stays in full ink and the page keeps up.',
+    approach: 'Word boxes come from text layout, so the bar slides within a line and, at a line break, closes at one end while it opens at the next. If the reader scrolls by hand, following pauses for a few words.',
     apis: [
       'TextPainter',
       'AnimationController',
       'ScrollController',
       'TextSpan',
     ],
-    performance:
-        'Moving the bar only repaints. Text is rebuilt when the sentence changes, not on every word.',
-    accessibility:
-        'Read as one plain text, so a screen reader is not interrupted word by word.',
+    performance: 'Moving the bar only repaints. Text is rebuilt when the sentence changes, not on every word.',
+    accessibility: 'Read as one plain text, so a screen reader is not interrupted word by word.',
     keywords: ['audiobook', 'narration', 'tts', 'karaoke', 'listen', 'voice'],
     hint: 'Press play, or tap a word',
     knobs: const [
@@ -376,15 +361,11 @@ ReadAlongText(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Change the type size and every word walks to its new place, so you never lose the line you were on.',
-    approach:
-        'The paragraph is laid out once for the new style, and each word is given its old and new position. Words are drawn separately and scaled from their old size. Changing again midway starts from where the words are now.',
+    summary: 'Change the type size and every word walks to its new place, so you never lose the line you were on.',
+    approach: 'The paragraph is laid out once for the new style, and each word is given its old and new position. Words are drawn separately and scaled from their old size. Changing again midway starts from where the words are now.',
     apis: ['TextPainter', 'AnimationController', 'CustomPainter', 'Interval'],
-    performance:
-        'One layout per change and no layout per frame. Made for paragraphs rather than whole chapters.',
-    accessibility:
-        'Read as one text. Respects the system text size. With reduced motion the new layout appears at once.',
+    performance: 'One layout per change and no layout per frame. Made for paragraphs rather than whole chapters.',
+    accessibility: 'Read as one text. Respects the system text size. With reduced motion the new layout appears at once.',
     keywords: ['font size', 'line height', 'settings', 'typography', 'resize'],
     hint: 'Move the slider',
     knobs: const [
@@ -484,10 +465,8 @@ Column(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.implicit,
-    summary:
-        'The whole book on one line, each chapter as long as it really is. Under your finger it swells and names the chapter.',
-    approach:
-        'One spring raises the swell and another carries the position. The painter bends each chapter around a bell curve centred on the finger, so neighbours lean in instead of stepping.',
+    summary: 'The whole book on one line, each chapter as long as it really is. Under your finger it swells and names the chapter.',
+    approach: 'One spring raises the swell and another carries the position. The painter bends each chapter around a bell curve centred on the finger, so neighbours lean in instead of stepping.',
     apis: [
       'SpringBuilder',
       'CustomPainter',
@@ -495,8 +474,7 @@ Column(
       'GestureDetector',
     ],
     performance: 'One painter, a single repaint per frame while held.',
-    accessibility:
-        'A slider that reads out the chapter and percentage, moving five percent per step.',
+    accessibility: 'A slider that reads out the chapter and percentage, moving five percent per step.',
     keywords: ['progress', 'seek', 'contents', 'timeline', 'slider'],
     hint: 'Drag along the line',
     knobs: const [

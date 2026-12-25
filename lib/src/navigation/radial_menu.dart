@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -82,8 +82,7 @@ class RadialMenu extends StatefulWidget {
   State<RadialMenu> createState() => _RadialMenuState();
 }
 
-class _RadialMenuState extends State<RadialMenu>
-    with SingleTickerProviderStateMixin {
+class _RadialMenuState extends State<RadialMenu> with MotionTickers {
   late final AnimationController _controller = AnimationController(
     vsync: this,
     duration: widget.duration,
@@ -139,9 +138,8 @@ class _RadialMenuState extends State<RadialMenu>
                     angle:
                         math.pi *
                         0.75 *
-                        const SpringCurve(
-                          damping: 0.62,
-                        ).transform(_controller.value),
+                        const SpringCurve(damping: 0.62)
+                            .transform(_controller.value),
                     child: const Icon(Icons.add_rounded, size: 30),
                   ),
                 ),

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../app/theme.dart';
 import 'demo_kit.dart';
@@ -48,15 +48,11 @@ final List<MotionEntry> feedbackEntries = [
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.implicit,
-    summary:
-        'Updates that belong together sit in a short stack. Tap and they spread out into a list.',
-    approach:
-        'Each notice blends between a place in the stack and a place in the list. Springs get a little slower towards the back, which makes the stack open from the front without any delays.',
+    summary: 'Updates that belong together sit in a short stack. Tap and they spread out into a list.',
+    approach: 'Each notice blends between a place in the stack and a place in the list. Springs get a little slower towards the back, which makes the stack open from the front without any delays.',
     apis: ['SpringBuilder', 'Positioned', 'Material', 'Transform.scale'],
-    performance:
-        'Suits the dozen updates of one group. Use a lazy list for a whole inbox.',
-    accessibility:
-        'The closed stack is one button that says how many notices it holds. Rows grow with the text size.',
+    performance: 'Suits the dozen updates of one group. Use a lazy list for a whole inbox.',
+    accessibility: 'The closed stack is one button that says how many notices it holds. Rows grow with the text size.',
     keywords: [
       'notifications',
       'group',
@@ -126,14 +122,11 @@ NoticeStack(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'When the connection drops, a strip slides in and a cable comes apart. Back online it plugs in, sparks and leaves.',
-    approach:
-        'Showing, joining and lingering are three controllers, so a connection that flickers reverses each from where it is. The strip only leaves if there is still a connection at the end of its stay.',
+    summary: 'When the connection drops, a strip slides in and a cable comes apart. Back online it plugs in, sparks and leaves.',
+    approach: 'Showing, joining and lingering are three controllers, so a connection that flickers reverses each from where it is. The strip only leaves if there is still a connection at the end of its stay.',
     apis: ['AnimationController', 'AnimationStatusListener', 'CustomPainter'],
     performance: 'Takes no space and runs nothing while online.',
-    accessibility:
-        'The label is a live region. Reduced motion removes the movement but not the time to read.',
+    accessibility: 'The label is a live region. Reduced motion removes the movement but not the time to read.',
     keywords: [
       'offline',
       'network',
@@ -226,14 +219,11 @@ Column(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Your note folds its corners, halves itself into a plane, backs up a touch and flies off.',
-    approach:
-        'Each half of the sheet is one four-cornered shape. Folding only moves its corners, so the rectangle becomes a wing without swapping pictures. Turning and flying overlap the last fold.',
+    summary: 'Your note folds its corners, halves itself into a plane, backs up a touch and flies off.',
+    approach: 'Each half of the sheet is one four-cornered shape. Folding only moves its corners, so the rectangle becomes a wing without swapping pictures. Turning and flying overlap the last fold.',
     apis: ['AnimationController', 'CustomPainter', 'Path', 'Interval'],
     performance: 'Under a dozen polygons per frame.',
-    accessibility:
-        'Put the outcome in the widget that takes the place of the note, as here. With reduced motion it appears at once.',
+    accessibility: 'Put the outcome in the widget that takes the place of the note, as here. With reduced motion it appears at once.',
     keywords: ['message', 'report', 'feedback', 'send', 'submit', 'fly'],
     hint: 'Send the note',
     knobs: const [

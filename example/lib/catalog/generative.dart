@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../app/theme.dart';
 import 'demo_kit.dart';
@@ -16,15 +16,11 @@ final List<MotionEntry> generativeEntries = [
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'A pen draws a current parting around two stones. Each tap draws it again with different bends.',
-    approach:
-        'The course around a stone is the exact solution for a stream passing a cylinder, bent by smooth noise. Lines are traced through it with the Jobard-Lefer method: every new line starts one spacing away from a finished one and stops when it gets too close to another, which gives the even hatching. Each becomes a filled shape that thins where lines crowd.',
+    summary: 'A pen draws a current parting around two stones. Each tap draws it again with different bends.',
+    approach: 'The course around a stone is the exact solution for a stream passing a cylinder, bent by smooth noise. Lines are traced through it with the Jobard-Lefer method: every new line starts one spacing away from a finished one and stops when it gets too close to another, which gives the even hatching. Each becomes a filled shape that thins where lines crowd.',
     apis: ['CustomPainter', 'Path', 'PictureRecorder', 'AnimationController'],
-    performance:
-        'Tracing happens once per seed and size and is the costly part: halving the spacing means four times the work. Growing lines are rebuilt each frame. The finished drawing is one cached picture and nothing runs.',
-    accessibility:
-        'Decorative and hidden from screen readers. With reduced motion the finished drawing appears at once.',
+    performance: 'Tracing happens once per seed and size and is the costly part: halving the spacing means four times the work. Growing lines are rebuilt each frame. The finished drawing is one cached picture and nothing runs.',
+    accessibility: 'Decorative and hidden from screen readers. With reduced motion the finished drawing appears at once.',
     keywords: ['streamlines', 'line art', 'zen', 'noise', 'hatching', 'river'],
     hint: 'Tap for a new current',
     fullBleed: true,
@@ -78,15 +74,11 @@ GestureDetector(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'A survey map of land that never quite settles. Press anywhere to push up a mountain.',
-    approach:
-        'Heights come from three-dimensional noise, with time as the third axis, so hills rise in place without scrolling. Marching squares finds where each level crosses each cell. Summits are placed between grid points by fitting a parabola, which keeps their labels gliding.',
+    summary: 'A survey map of land that never quite settles. Press anywhere to push up a mountain.',
+    approach: 'Heights come from three-dimensional noise, with time as the third axis, so hills rise in place without scrolling. Marching squares finds where each level crosses each cell. Summits are placed between grid points by fitting a parabola, which keeps their labels gliding.',
     apis: ['CustomPainter', 'Canvas.drawRawPoints', 'Vertices.raw', 'Ticker'],
-    performance:
-        'About 6,000 heights per frame at phone size, drawn with one mesh and two line calls. Runs for as long as it is on screen unless the speed is zero.',
-    accessibility:
-        'Decorative and hidden from screen readers. With reduced motion the land holds still and a press raises the hill at once.',
+    performance: 'About 6,000 heights per frame at phone size, drawn with one mesh and two line calls. Runs for as long as it is on screen unless the speed is zero.',
+    accessibility: 'Decorative and hidden from screen readers. With reduced motion the land holds still and a press raises the hill at once.',
     keywords: ['topographic', 'map', 'terrain', 'marching squares', 'noise'],
     hint: 'Press and drag to raise the ground',
     fullBleed: true,
@@ -136,15 +128,12 @@ LivingContours(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.explicit,
-    summary:
-        'Tiles turn a quarter at a time and their ribbons join up differently: circles, then waves, then a maze.',
-    approach:
-        'All tiles are the same: two quarter bends, after Sébastien Truchet. Because ribbons always meet the edge at its middle, every arrangement connects. A turning tile shrinks by exactly the amount its corners need to clear the neighbours.',
+    summary: 'Tiles turn a quarter at a time and their ribbons join up differently: circles, then waves, then a maze.',
+    approach: 'All tiles are the same: two quarter bends, after Sébastien Truchet. Because ribbons always meet the edge at its middle, every arrangement connects. A turning tile shrinks by exactly the amount its corners need to clear the neighbours.',
     apis: ['CustomPainter', 'Canvas.clipRect', 'Ticker', 'Cubic'],
     performance:
         'A few circles per tile. The clock stops when the last tile clicks in.',
-    accessibility:
-        'A labelled button when it reacts to taps. With reduced motion the pattern changes without turning.',
+    accessibility: 'A labelled button when it reacts to taps. With reduced motion the pattern changes without turning.',
     keywords: ['truchet', 'tessellation', 'pattern', 'mosaic', 'geometric'],
     hint: 'Tap a tile',
     fullBleed: true,

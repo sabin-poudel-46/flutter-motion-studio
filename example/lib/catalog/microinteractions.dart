@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'demo_kit.dart';
 import 'entry.dart';
@@ -15,15 +15,12 @@ final List<MotionEntry> microinteractionEntries = [
     category: _c,
     complexity: Complexity.simple,
     technique: Technique.implicit,
-    summary:
-        'Wrap anything to give it a physical press. It sinks, tips toward your finger and springs back.',
-    approach:
-        'The touch point is normalised to the widget and becomes a target tilt. Press and release use different springs, quick going in and bouncy coming out, and velocity carries over between them.',
+    summary: 'Wrap anything to give it a physical press. It sinks, tips toward your finger and springs back.',
+    approach: 'The touch point is normalised to the widget and becomes a target tilt. Press and release use different springs, quick going in and bouncy coming out, and velocity carries over between them.',
     apis: ['SpringSimulation', 'Matrix4', 'GestureDetector'],
     performance:
         'The child is passed through and only transformed. No work at rest.',
-    accessibility:
-        'Adds a button role and an enabled state. The tap works the same with motion reduced.',
+    accessibility: 'Adds a button role and an enabled state. The tap works the same with motion reduced.',
     keywords: ['button', 'tap', 'bounce', 'scale', 'feedback'],
     hint: 'Press different corners',
     knobs: const [
@@ -102,14 +99,11 @@ SpringPressable(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.implicit,
-    summary:
-        'Eight glyphs made of the same three strokes, so any icon can turn into any other.',
-    approach:
-        'A glyph is twelve numbers, the endpoints of three lines. A custom Tween interpolates them along with a rotation, and TweenAnimationBuilder picks up from the current shape when the glyph changes mid-morph.',
+    summary: 'Eight glyphs made of the same three strokes, so any icon can turn into any other.',
+    approach: 'A glyph is twelve numbers, the endpoints of three lines. A custom Tween interpolates them along with a rotation, and TweenAnimationBuilder picks up from the current shape when the glyph changes mid-morph.',
     apis: ['TweenAnimationBuilder', 'Tween.lerp', 'CustomPainter'],
     performance: 'Three line segments per frame.',
-    accessibility:
-        'Takes a semantic label. Put it inside an IconButton for the tap target and tooltip.',
+    accessibility: 'Takes a semantic label. Put it inside an IconButton for the tap target and tooltip.',
     curve: SpringCurve(damping: 0.72),
     curveName: 'SpringCurve(damping: 0.72)',
     keywords: ['menu', 'close', 'hamburger', 'arrow', 'check'],
@@ -189,15 +183,12 @@ IconButton(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.explicit,
-    summary:
-        'A disc swells and hollows into a ring, the heart springs out of it, and paired dots scatter.',
-    approach:
-        'One painter, one controller, four overlapping intervals. Unliking is immediate, because taking something back should not be celebrated.',
+    summary: 'A disc swells and hollows into a ring, the heart springs out of it, and paired dots scatter.',
+    approach: 'One painter, one controller, four overlapping intervals. Unliking is immediate, because taking something back should not be celebrated.',
     apis: ['CustomPainter', 'AnimationController', 'Interval', 'SpringCurve'],
     performance:
         'One heart path and sixteen circles at most, behind a RepaintBoundary.',
-    accessibility:
-        'A toggle button with a 48 px minimum target. Reduced motion fills the heart without the burst.',
+    accessibility: 'A toggle button with a 48 px minimum target. Reduced motion fills the heart without the burst.',
     curve: SpringCurve(damping: 0.42),
     curveName: 'SpringCurve(damping: 0.42)',
     keywords: ['heart', 'favourite', 'burst', 'social'],
@@ -245,14 +236,11 @@ LikeButton(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.explicit,
-    summary:
-        'A ribbon drops through the outline, overshoots, and its tail snaps into a swallowtail.',
-    approach:
-        'The ribbon path is rebuilt from a length and a notch depth. Length eases down first, then the notch follows on a very loose spring, which gives the cloth a bit of whip.',
+    summary: 'A ribbon drops through the outline, overshoots, and its tail snaps into a swallowtail.',
+    approach: 'The ribbon path is rebuilt from a length and a notch depth. Length eases down first, then the notch follows on a very loose spring, which gives the cloth a bit of whip.',
     apis: ['CustomPainter', 'Path', 'AnimationController', 'SpringCurve'],
     performance: 'One path per frame at icon size.',
-    accessibility:
-        'A toggle button with a 48 px minimum target. Reduced motion fills the icon directly.',
+    accessibility: 'A toggle button with a 48 px minimum target. Reduced motion fills the icon directly.',
     keywords: ['save', 'ribbon', 'favourite'],
     hint: 'Tap the bookmark',
     knobs: const [
@@ -296,10 +284,8 @@ BookmarkButton(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.implicit,
-    summary:
-        'The two sheets slide together and fold away into a tick, then everything resets itself.',
-    approach:
-        'The icon is a painter with three intervals: merge, shrink, tick. The button writes to the clipboard, holds its confirmed state for a moment and cancels its timer if it is disposed or pressed again.',
+    summary: 'The two sheets slide together and fold away into a tick, then everything resets itself.',
+    approach: 'The icon is a painter with three intervals: merge, shrink, tick. The button writes to the clipboard, holds its confirmed state for a moment and cancels its timer if it is disposed or pressed again.',
     apis: [
       'Clipboard',
       'TweenAnimationBuilder',
@@ -307,8 +293,7 @@ BookmarkButton(
       'CustomPainter',
     ],
     performance: 'Implicit animations; nothing runs between presses.',
-    accessibility:
-        'Announces Copied through a live region. The label changes as well as the icon.',
+    accessibility: 'Announces Copied through a live region. The label changes as well as the icon.',
     keywords: ['clipboard', 'copied', 'share'],
     hint: 'Copy the code',
     knobs: const [
@@ -355,10 +340,8 @@ CopyButton(
     category: _c,
     complexity: Complexity.simple,
     technique: Technique.implicit,
-    summary:
-        'The number rolls up or down with a small kick on each change, and the badge shrinks away at zero.',
-    approach:
-        'The roll direction comes from comparing the old and new counts. A change counter keys a squash tween, so every update replays the kick even when they come quickly.',
+    summary: 'The number rolls up or down with a small kick on each change, and the badge shrinks away at zero.',
+    approach: 'The roll direction comes from comparing the old and new counts. A change counter keys a squash tween, so every update replays the kick even when they come quickly.',
     apis: ['AnimatedSwitcher', 'TweenAnimationBuilder', 'AnimatedSize'],
     performance: 'Small implicit animations. Safe on every tab of a bar.',
     accessibility: 'Announces the exact count even when the badge shows 99+.',
@@ -445,10 +428,8 @@ CountBadge(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.implicit,
-    summary:
-        'A search button opens into a field. The lens unwinds and its handle becomes the close button.',
-    approach:
-        'AnimatedContainer handles the width on a spring curve. The icon is painted: the rim reels in from the handle joint, then the handle straightens and a second stroke completes the cross.',
+    summary: 'A search button opens into a field. The lens unwinds and its handle becomes the close button.',
+    approach: 'AnimatedContainer handles the width on a spring curve. The icon is painted: the rim reels in from the handle joint, then the handle straightens and a second stroke completes the cross.',
     apis: [
       'AnimatedContainer',
       'TweenAnimationBuilder',
@@ -457,8 +438,7 @@ CountBadge(
     ],
     performance:
         'The width animation relayouts one text field for half a second.',
-    accessibility:
-        'The button label switches between search and close. Focus moves into the field on opening, and the closed field cannot be reached.',
+    accessibility: 'The button label switches between search and close. Focus moves into the field on opening, and the closed field cannot be reached.',
     curve: SpringCurve(damping: 0.8),
     curveName: 'SpringCurve(damping: 0.8)',
     keywords: ['find', 'field', 'expand', 'magnifier'],
@@ -550,20 +530,16 @@ ExpandingSearch(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'The button closes into a spinner, then reopens with the result. Failure shakes it and offers another try.',
-    approach:
-        'The phase decides width, colour, label and mark, and AnimatedContainer moves between them. Collapsing eases, reopening springs. Controllers are used only for the spinner and the shake.',
+    summary: 'The button closes into a spinner, then reopens with the result. Failure shakes it and offers another try.',
+    approach: 'The phase decides width, colour, label and mark, and AnimatedContainer moves between them. Collapsing eases, reopening springs. Controllers are used only for the spinner and the shake.',
     apis: [
       'AnimatedContainer',
       'AnimatedSwitcher',
       'AnimationController',
       'CustomPainter',
     ],
-    performance:
-        'The spinner ticker runs only while loading. Labels are laid out at full width and clipped, so they never wrap.',
-    accessibility:
-        'A live region announces loading and the outcome. It is disabled while busy and enabled again on failure.',
+    performance: 'The spinner ticker runs only while loading. Labels are laid out at full width and clipped, so they never wrap.',
+    accessibility: 'A live region announces loading and the outcome. It is disabled while busy and enabled again on failure.',
     curve: SpringCurve(damping: 0.68),
     curveName: 'SpringCurve(damping: 0.68)',
     keywords: ['submit', 'progress', 'loading', 'async'],
@@ -627,20 +603,16 @@ StatusButton(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'The action stays grey until the swipe will count, then colour floods out from the icon as it jumps.',
-    approach:
-        'Drag distance is an unbounded controller. Crossing the threshold flips a flag that springs the flood radius and icon scale, so the feedback is tied to the decision and not to the distance.',
+    summary: 'The action stays grey until the swipe will count, then colour floods out from the icon as it jumps.',
+    approach: 'Drag distance is an unbounded controller. Crossing the threshold flips a flag that springs the flood radius and icon scale, so the feedback is tied to the decision and not to the distance.',
     apis: [
       'GestureDetector',
       'SpringSimulation',
       'CustomPainter',
       'SizeTransition',
     ],
-    performance:
-        'The row is a cached child that only translates. Tracks are built during a swipe and not before.',
-    accessibility:
-        'Both actions are custom semantic actions, so they are reachable without swiping.',
+    performance: 'The row is a cached child that only translates. Tracks are built during a swipe and not before.',
+    accessibility: 'Both actions are custom semantic actions, so they are reachable without swiping.',
     keywords: ['dismiss', 'archive', 'delete', 'list', 'mail'],
     hint: 'Swipe a row either way',
     fullBleed: true,
@@ -751,14 +723,11 @@ SwipeActionTile(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.explicit,
-    summary:
-        'Hold to fill the button; let go early and it drains. The label changes colour at the moving edge.',
-    approach:
-        'Pointer down runs the controller forward and pointer up reverses it, faster. The face is drawn twice and the coloured copy is clipped to the fill, so the text inverts precisely where the liquid meets it.',
+    summary: 'Hold to fill the button; let go early and it drains. The label changes colour at the moving edge.',
+    approach: 'Pointer down runs the controller forward and pointer up reverses it, faster. The face is drawn twice and the coloured copy is clipped to the fill, so the text inverts precisely where the liquid meets it.',
     apis: ['Listener', 'AnimationController', 'CustomClipper', 'ClipPath'],
     performance: 'One clip path per frame while held.',
-    accessibility:
-        'Assistive technology confirms with a long-press action instead of a timed hold. The hold time stays in place under reduced motion, because it is a safeguard.',
+    accessibility: 'Assistive technology confirms with a long-press action instead of a timed hold. The hold time stays in place under reduced motion, because it is a safeguard.',
     keywords: ['delete', 'destructive', 'long press', 'safety'],
     hint: 'Let go early first, then hold',
     knobs: const [

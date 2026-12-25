@@ -1,10 +1,10 @@
 // The showcase app itself: finding a component, tuning it, playing it.
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:motion_studio_showcase/app/theme.dart';
 import 'package:motion_studio_showcase/catalog/catalog.dart';
 import 'package:motion_studio_showcase/main.dart';
@@ -115,28 +115,24 @@ void main() {
       expect(expected, containsAll(shown(tester)));
     });
 
-    app(
-      'any category can be reached from the browse sheet',
-      (tester) async {
-        final last = categories.last;
-        await tester.tap(find.byTooltip('Browse categories'));
-        await run(tester, 700);
-        await tester.ensureVisible(find.text(last.blurb));
-        await run(tester, 100);
-        await tester.tap(find.text(last.blurb));
-        await run(tester, 900);
-        await tester.drag(
-          find.byType(CustomScrollView).first,
-          const Offset(0, -400),
-        );
-        await run(tester, 600);
-        expect(shown(tester), isNotEmpty);
-        for (final id in shown(tester)) {
-          expect(catalog.firstWhere((e) => e.id == id).category, last);
-        }
-      },
-      size: const Size(393, 852),
-    );
+    app('any category can be reached from the browse sheet', (tester) async {
+      final last = categories.last;
+      await tester.tap(find.byTooltip('Browse categories'));
+      await run(tester, 700);
+      await tester.ensureVisible(find.text(last.blurb));
+      await run(tester, 100);
+      await tester.tap(find.text(last.blurb));
+      await run(tester, 900);
+      await tester.drag(
+        find.byType(CustomScrollView).first,
+        const Offset(0, -400),
+      );
+      await run(tester, 600);
+      expect(shown(tester), isNotEmpty);
+      for (final id in shown(tester)) {
+        expect(catalog.firstWhere((e) => e.id == id).category, last);
+      }
+    }, size: const Size(393, 852));
 
     app('opens a preview and returns', (tester) async {
       await search(tester, 'flip');

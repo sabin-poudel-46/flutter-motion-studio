@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -80,8 +80,7 @@ class SaveIndicator extends StatefulWidget {
   State<SaveIndicator> createState() => _SaveIndicatorState();
 }
 
-class _SaveIndicatorState extends State<SaveIndicator>
-    with TickerProviderStateMixin {
+class _SaveIndicatorState extends State<SaveIndicator> with MotionTickers {
   late final AnimationController _spin = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1100),

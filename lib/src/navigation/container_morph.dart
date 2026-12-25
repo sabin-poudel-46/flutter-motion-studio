@@ -1,12 +1,14 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
 /// Builds a side of a [ContainerMorph]. Call [toggle] to open or close.
-typedef MorphBuilder =
-    Widget Function(BuildContext context, VoidCallback toggle);
+typedef MorphBuilder = Widget Function(
+  BuildContext context,
+  VoidCallback toggle,
+);
 
 /// A card that becomes the page it links to.
 ///

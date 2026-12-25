@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -56,8 +56,7 @@ class LessonPath extends StatefulWidget {
   State<LessonPath> createState() => _LessonPathState();
 }
 
-class _LessonPathState extends State<LessonPath>
-    with SingleTickerProviderStateMixin {
+class _LessonPathState extends State<LessonPath> with MotionTickers {
   late final AnimationController _walk = AnimationController(
     vsync: this,
     duration: widget.duration,

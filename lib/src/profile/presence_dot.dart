@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -66,8 +66,7 @@ class PresenceDot extends StatefulWidget {
   State<PresenceDot> createState() => _PresenceDotState();
 }
 
-class _PresenceDotState extends State<PresenceDot>
-    with SingleTickerProviderStateMixin {
+class _PresenceDotState extends State<PresenceDot> with MotionTickers {
   late final AnimationController _pulse = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1800),

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../app/theme.dart';
 import 'demo_kit.dart';
@@ -16,20 +16,16 @@ final List<MotionEntry> lightEntries = [
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.explicit,
-    summary:
-        'A spark runs round the edge of a card while something is working, and lights the surface as it goes.',
-    approach:
-        'The tail is a run of short pieces cut from the outline, each thinner and fainter than the last, so it bends round corners properly. A few of them are blurred for the glow. A pool of light follows the head, clipped to the card.',
+    summary: 'A spark runs round the edge of a card while something is working, and lights the surface as it goes.',
+    approach: 'The tail is a run of short pieces cut from the outline, each thinner and fainter than the last, so it bends round corners properly. A few of them are blurred for the glow. A pool of light follows the head, clipped to the card.',
     apis: [
       'PathMetric.extractPath',
       'MaskFilter.blur',
       'Gradient.radial',
       'Ticker',
     ],
-    performance:
-        'About forty short strokes per beam, five of them blurred. The child is not repainted. The clock stops once the beam has faded out.',
-    accessibility:
-        'The beam is decoration: say what is happening in words too. With reduced motion it stays lit in one place.',
+    performance: 'About forty short strokes per beam, five of them blurred. The child is not repainted. The clock stops once the beam has faded out.',
+    accessibility: 'The beam is decoration: say what is happening in words too. With reduced motion it stays lit in one place.',
     keywords: ['loading', 'glow', 'card', 'ai', 'generate', 'outline', 'comet'],
     hint: 'Start and stop it',
     knobs: const [
@@ -124,15 +120,11 @@ BorderBeam(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Threads of lightning wander inside a glass ball, and gather into a bolt wherever you touch it.',
-    approach:
-        'A thread is a line pushed sideways by three sizes of noise that stream outwards, tied at both ends. It is drawn as light: a wide soft haze, a coloured thread and a thin white heart, all added together. Touching moves the ends of most threads under the finger; a few keep roaming.',
+    summary: 'Threads of lightning wander inside a glass ball, and gather into a bolt wherever you touch it.',
+    approach: 'A thread is a line pushed sideways by three sizes of noise that stream outwards, tied at both ends. It is drawn as light: a wide soft haze, a coloured thread and a thin white heart, all added together. Touching moves the ends of most threads under the finger; a few keep roaming.',
     apis: ['BlendMode.plus', 'MaskFilter.blur', 'Gradient.radial', 'Listener'],
-    performance:
-        'Threads share a handful of paths, so there are only two blurred strokes per frame at any count. Runs while visible.',
-    accessibility:
-        'Labelled as an image. Light flickers gently, by a few per cent, and never flashes. With reduced motion the threads stand still.',
+    performance: 'Threads share a handful of paths, so there are only two blurred strokes per frame at any count. Runs while visible.',
+    accessibility: 'Labelled as an image. Light flickers gently, by a few per cent, and never flashes. With reduced motion the threads stand still.',
     keywords: ['electric', 'lightning', 'energy', 'orb', 'tesla', 'touch'],
     hint: 'Touch the glass, with several fingers if you like',
     fullBleed: true,
@@ -180,15 +172,11 @@ PlasmaGlobe(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Turns any card into a holographic one: colours sweep as it leans and single grains flash.',
-    approach:
-        'Colour depends on where you look from: the lean of the card shifts the phase of a smooth spectrum. A broad band near the mirror angle carries most of the light, so the picture stays readable. Every grain of glitter has one angle at which it lights up.',
+    summary: 'Turns any card into a holographic one: colours sweep as it leans and single grains flash.',
+    approach: 'Colour depends on where you look from: the lean of the card shifts the phase of a smooth spectrum. A broad band near the mirror angle carries most of the light, so the picture stays readable. Every grain of glitter has one angle at which it lights up.',
     apis: ['FragmentShader', 'Matrix4', 'Ticker', 'Listener'],
-    performance:
-        'One shader pass the size of the card. The child is not repainted. With sway at zero it stops when the card is level. Without shaders, a plain rainbow band moves across.',
-    accessibility:
-        'The child keeps its semantics. With reduced motion the foil is still and answers only to the finger.',
+    performance: 'One shader pass the size of the card. The child is not repainted. With sway at zero it stops when the card is level. Without shaders, a plain rainbow band moves across.',
+    accessibility: 'The child keeps its semantics. With reduced motion the foil is still and answers only to the finger.',
     keywords: [
       'hologram',
       'trading card',

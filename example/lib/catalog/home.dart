@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'demo_kit.dart';
 import 'entry.dart';
@@ -15,10 +15,8 @@ final List<MotionEntry> homeEntries = [
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.implicit,
-    summary:
-        'Turn the ring and marks rise under your finger. The face glows warm when heating and blue when cooling.',
-    approach:
-        'Dragging adds up turns, so you can grab the ring anywhere without the value jumping. The marks between room and target are lit, which shows how much work is left. Springs carry the pointer when the value is changed from elsewhere.',
+    summary: 'Turn the ring and marks rise under your finger. The face glows warm when heating and blue when cooling.',
+    approach: 'Dragging adds up turns, so you can grab the ring anywhere without the value jumping. The marks between room and target are lit, which shows how much work is left. Springs carry the pointer when the value is changed from elsewhere.',
     apis: [
       'SpringBuilder',
       'TweenAnimationBuilder',
@@ -26,8 +24,7 @@ final List<MotionEntry> homeEntries = [
       'GestureDetector',
     ],
     performance: 'About a hundred short lines, repainted only on change.',
-    accessibility:
-        'A slider that reads target, mode and room temperature. The mode is written out as well as coloured.',
+    accessibility: 'A slider that reads target, mode and room temperature. The mode is written out as well as coloured.',
     keywords: ['temperature', 'heating', 'climate', 'nest', 'knob', 'iot'],
     hint: 'Turn the ring',
     knobs: const [
@@ -85,20 +82,16 @@ ThermostatDial(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Pull the cord until it clicks. The light warms up, the cord springs back and the whole lamp sways, light and all.',
-    approach:
-        'Two pendulums: a heavy lamp and a light cord hanging from it. Your pull drags the lamp, and letting go releases the stretch. The light cone is painted in the lamp\'s own frame, so it swings with it. Simulation runs in fixed steps and sleeps when still.',
+    summary: 'Pull the cord until it clicks. The light warms up, the cord springs back and the whole lamp sways, light and all.',
+    approach: 'Two pendulums: a heavy lamp and a light cord hanging from it. Your pull drags the lamp, and letting go releases the stretch. The light cone is painted in the lamp\'s own frame, so it swings with it. Simulation runs in fixed steps and sleeps when still.',
     apis: [
       'Ticker',
       'GestureDetector.onPan',
       'RadialGradient',
       'Canvas.rotate',
     ],
-    performance:
-        'Two gradients and a few paths, in a layer of their own above your content.',
-    accessibility:
-        'A switch for screen readers. A tap works too, so no pulling is required.',
+    performance: 'Two gradients and a few paths, in a layer of their own above your content.',
+    accessibility: 'A switch for screen readers. A tap works too, so no pulling is required.',
     keywords: ['light', 'switch', 'toggle', 'dark mode', 'rope', 'physics'],
     hint: 'Pull the cord',
     fullBleed: true,
@@ -169,10 +162,8 @@ SizedBox(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.implicit,
-    summary:
-        'Slats turn one after another to let the view in. Drag, and the rail gathers them up from the bottom.',
-    approach:
-        'Every slat hangs at its own height until the rail reaches it, then rides along in the stack. Tilt is a list of values with a stagger, so the turn runs down the window. Slat height is the cosine of its angle, which is how it would really look from the front.',
+    summary: 'Slats turn one after another to let the view in. Drag, and the rail gathers them up from the bottom.',
+    approach: 'Every slat hangs at its own height until the rail reaches it, then rides along in the stack. Tilt is a list of values with a stagger, so the turn runs down the window. Slat height is the cosine of its angle, which is how it would really look from the front.',
     apis: ['ValuesBuilder', 'SpringBuilder', 'CustomPainter', 'LinearGradient'],
     performance:
         'The view sits in its own layer and is never repainted by the blinds.',

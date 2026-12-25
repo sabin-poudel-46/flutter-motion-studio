@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart';
 
 import '../core/clock.dart';
+import '../core/motion.dart';
 import '../core/noise.dart';
 
 /// A survey map of land that is slowly on the move.
@@ -70,7 +71,7 @@ class _Hill {
 }
 
 class _LivingContoursState extends State<LivingContours>
-    with SingleTickerProviderStateMixin, SceneClock {
+    with MotionTickers, SceneClock {
   late SmoothNoise _noise = SmoothNoise(widget.seed);
   final Map<int, _Hill> _hills = {};
   final List<_Hill> _sinking = [];

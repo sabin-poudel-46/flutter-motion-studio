@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -79,8 +79,7 @@ class _Token {
   Offset at = Offset.zero;
 }
 
-class _CorrectableTextState extends State<CorrectableText>
-    with SingleTickerProviderStateMixin {
+class _CorrectableTextState extends State<CorrectableText> with MotionTickers {
   late final AnimationController _go = AnimationController(
     vsync: this,
     duration: widget.duration,

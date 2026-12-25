@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'demo_kit.dart';
 import 'entry.dart';
@@ -17,17 +17,14 @@ final List<MotionEntry> travelEntries = [
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.implicit,
-    summary:
-        'The route fills in behind a marker that leans into every bend and closes the ring at its destination.',
-    approach:
-        'Waypoints become a smooth path through Catmull-Rom tangents. A tween moves the distance covered; the covered part, the marker and its heading are all read from the same PathMetric, so they cannot drift apart. Heading is averaged over a short window to stop it twitching.',
+    summary: 'The route fills in behind a marker that leans into every bend and closes the ring at its destination.',
+    approach: 'Waypoints become a smooth path through Catmull-Rom tangents. A tween moves the distance covered; the covered part, the marker and its heading are all read from the same PathMetric, so they cannot drift apart. Heading is averaged over a short window to stop it twitching.',
     apis: [
       'PathMetric.getTangentForOffset',
       'PathMetric.extractPath',
       'TweenAnimationBuilder',
     ],
-    performance:
-        'The map sits behind its own RepaintBoundary and is not repainted while the marker moves.',
+    performance: 'The map sits behind its own RepaintBoundary and is not repainted while the marker moves.',
     accessibility: 'Reports the share of the route covered.',
     keywords: [
       'map',
@@ -110,10 +107,8 @@ RouteTrace(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.explicit,
-    summary:
-        'Pins fall under gravity, squash as they hit the map and send out a ripple. Tap one and its head opens into a label.',
-    approach:
-        'One controller covers delay, fall, rebound and ripple. The shadow tightens as the pin nears the ground, which is what sells the height. Selection is a separate spring that widens the head, so it can be interrupted while the pin is still landing.',
+    summary: 'Pins fall under gravity, squash as they hit the map and send out a ripple. Tap one and its head opens into a label.',
+    approach: 'One controller covers delay, fall, rebound and ripple. The shadow tightens as the pin nears the ground, which is what sells the height. Selection is a separate spring that widens the head, so it can be interrupted while the pin is still landing.',
     apis: ['AnimationController', 'SpringBuilder', 'Align.widthFactor'],
     performance: 'Each pin animates once and then holds no active ticker.',
     accessibility:
@@ -196,19 +191,15 @@ MapPin(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.implicit,
-    summary:
-        'A counted bubble bursts into the places inside it, each tied back to the centre by a line that thins and lets go.',
-    approach:
-        'Every marker has its own spring from the centre to its place. Later ones are slightly slower, which makes the burst ripple. On the way back the bounce is removed, so nothing overshoots into its neighbours.',
+    summary: 'A counted bubble bursts into the places inside it, each tied back to the centre by a line that thins and lets go.',
+    approach: 'Every marker has its own spring from the centre to its place. Later ones are slightly slower, which makes the burst ripple. On the way back the bounce is removed, so nothing overshoots into its neighbours.',
     apis: [
       'SpringBuilder',
       'SpringDescription.withDurationAndBounce',
       'CustomPainter',
     ],
-    performance:
-        'One spring per marker. Clusters of up to about twenty are comfortable.',
-    accessibility:
-        'The bubble announces how many places it holds. Markers become readable only once they are visible.',
+    performance: 'One spring per marker. Clusters of up to about twenty are comfortable.',
+    accessibility: 'The bubble announces how many places it holds. Markers become readable only once they are visible.',
     keywords: ['map', 'zoom', 'markers', 'group', 'places'],
     hint: 'Tap the cluster, then the map',
     fullBleed: true,
@@ -299,20 +290,16 @@ MarkerCluster(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'A departure board clatters through the alphabet, letter by letter, until every flap has landed.',
-    approach:
-        'Each cell gets a route through the reel, always forward as on the real machine, joined late when the way is long. One controller drives the row. A falling flap shows the old letter until it passes level, then the back of the flap with the lower half of the new one, with shading that follows its angle.',
+    summary: 'A departure board clatters through the alphabet, letter by letter, until every flap has landed.',
+    approach: 'Each cell gets a route through the reel, always forward as on the real machine, joined late when the way is long. One controller drives the row. A falling flap shows the old letter until it passes level, then the back of the flap with the lower half of the new one, with shading that follows its angle.',
     apis: [
       'CustomPainter',
       'TextPainter',
       'Canvas.clipRRect',
       'AnimationController',
     ],
-    performance:
-        'Each glyph is laid out once and reused. One painter draws the whole row.',
-    accessibility:
-        'Only the final text is exposed, as a live region. Reduced motion changes it at once.',
+    performance: 'Each glyph is laid out once and reused. One painter draws the whole row.',
+    accessibility: 'Only the final text is exposed, as a live region. Reduced motion changes it at once.',
     keywords: ['airport', 'departures', 'flight', 'train', 'solari', 'clock'],
     hint: 'Next departure',
     knobs: const [
@@ -399,10 +386,8 @@ GestureDetector(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.implicit,
-    summary:
-        'The card swings past north and settles, letters staying upright, and the destination glows when you face it.',
-    approach:
-        'New headings are unwrapped to the nearest equivalent angle before they reach the spring, so crossing north never spins the long way round. The spring keeps its speed between sensor readings, which smooths noisy input without adding lag.',
+    summary: 'The card swings past north and settles, letters staying upright, and the destination glows when you face it.',
+    approach: 'New headings are unwrapped to the nearest equivalent angle before they reach the spring, so crossing north never spins the long way round. The spring keeps its speed between sensor readings, which smooths noisy input without adding lag.',
     apis: ['SpringBuilder', 'CustomPainter', 'TextPainter'],
     performance:
         'Repaints only while turning. Four letters are laid out per frame.',

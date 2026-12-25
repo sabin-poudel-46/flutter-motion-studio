@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart';
 
 import '../core/clock.dart';
+import '../core/motion.dart';
 import '../core/particles.dart';
 
 /// Paints with light, like a torch in front of an open camera.
@@ -70,7 +71,7 @@ class _Ribbon {
 }
 
 class _LightPaintingState extends State<LightPainting>
-    with SingleTickerProviderStateMixin, SceneClock {
+    with MotionTickers, SceneClock {
   final Map<int, _Ribbon> _open = {};
   final List<_Ribbon> _ribbons = [];
   final ParticlePool _sparks = ParticlePool(180);

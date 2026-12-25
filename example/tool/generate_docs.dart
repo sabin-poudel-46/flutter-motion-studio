@@ -101,7 +101,7 @@ String _example(MotionEntry e, String snippets) {
         '${m[2]!.trim().split('\n').map((l) => '  ${l.trim()}\n').join()}'
         '  @override\n${m[1]} ',
   );
-  return "import 'package:flutter/material.dart';\n"
+  return "import 'package:material_ui/material_ui.dart';\n"
       "import 'package:flutter_motion_studio/flutter_motion_studio.dart';\n\n"
       '${source.trim()}';
 }

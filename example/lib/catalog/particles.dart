@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../app/theme.dart';
 import 'demo_kit.dart';
@@ -25,15 +25,11 @@ final List<MotionEntry> particlesEntries = [
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Two thousand points stream into a word, then a heart, then the moon. Brush through them and they find their way back.',
-    approach:
-        'The figure is drawn once at thumbnail size and read back. Points are spread over it with a low-discrepancy sequence, which covers a shape evenly. Points and places are both sorted round the centre, so neighbours travel together and a change looks like a current. Every point is on its own spring in a field of noise.',
+    summary: 'Two thousand points stream into a word, then a heart, then the moon. Brush through them and they find their way back.',
+    approach: 'The figure is drawn once at thumbnail size and read back. Points are spread over it with a low-discrepancy sequence, which covers a shape evenly. Points and places are both sorted round the centre, so neighbours travel together and a change looks like a current. Every point is on its own spring in a field of noise.',
     apis: ['Canvas.drawRawAtlas', 'Image.toByteData', 'Ticker', 'TextPainter'],
-    performance:
-        'All points are one draw call from flat arrays, with no allocation per frame. Runs while visible, since the points keep breathing.',
-    accessibility:
-        'Give semanticLabel when the figure means something. With reduced motion points jump to their places.',
+    performance: 'All points are one draw call from flat arrays, with no allocation per frame. Runs while visible, since the points keep breathing.',
+    accessibility: 'Give semanticLabel when the figure means something. With reduced motion points jump to their places.',
     keywords: ['text', 'morph', 'logo', 'swarm', 'dots', 'springs'],
     hint: 'Tap below for the next figure, brush through the points',
     fullBleed: true,
@@ -109,19 +105,15 @@ GestureDetector(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Any widget crumbles into dust of its own colours and blows away. Undo gathers it up again.',
-    approach:
-        'The child is captured once and cut into a grid. The picture itself serves as the sprite sheet, so each grain is a real piece of it. A ragged front sweeps against the wind, and noise carries grains in shared swirls, which reads as air and not as an explosion.',
+    summary: 'Any widget crumbles into dust of its own colours and blows away. Undo gathers it up again.',
+    approach: 'The child is captured once and cut into a grid. The picture itself serves as the sprite sheet, so each grain is a real piece of it. A ragged front sweeps against the wind, and noise carries grains in shared swirls, which reads as air and not as an explosion.',
     apis: [
       'Canvas.drawRawAtlas',
       'OffsetLayer.toImageSync',
       'AnimationController',
     ],
-    performance:
-        'One capture, then one draw call per frame. Grains are capped at about 9,000 whatever the size. The child paints normally before and after.',
-    accessibility:
-        'The child leaves the semantics tree when gone. With reduced motion it disappears at once.',
+    performance: 'One capture, then one draw call per frame. Grains are capped at about 9,000 whatever the size. The child paints normally before and after.',
+    accessibility: 'The child leaves the semantics tree when gone. With reduced motion it disappears at once.',
     keywords: ['dust', 'delete', 'snap', 'dissolve', 'remove', 'sand', 'undo'],
     hint: 'Delete the card, then bring it back',
     knobs: const [
@@ -230,13 +222,10 @@ GestureDetector(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'A flock of starlings folds, stretches and pours across an evening sky. Your finger is the hawk.',
-    approach:
-        'Each bird follows three rules about its nearest neighbours: keep apart, line up, stay together. A grid finds those neighbours without comparing every pair. The flock is truly three-dimensional, so it darkens where it turns edge on, and banking birds show more wing.',
+    summary: 'A flock of starlings folds, stretches and pours across an evening sky. Your finger is the hawk.',
+    approach: 'Each bird follows three rules about its nearest neighbours: keep apart, line up, stay together. A grid finds those neighbours without comparing every pair. The flock is truly three-dimensional, so it darkens where it turns edge on, and banking birds show more wing.',
     apis: ['Canvas.drawRawPoints', 'Ticker', 'Float32List', 'Listener'],
-    performance:
-        'About nine neighbours per bird and four draw calls in all. Work grows in step with the number of birds. Runs while visible.',
+    performance: 'About nine neighbours per bird and four draw calls in all. Work grows in step with the number of birds. Runs while visible.',
     accessibility:
         'Decorative. With reduced motion the flock hangs still in mid-turn.',
     keywords: [
@@ -293,15 +282,11 @@ Murmuration(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Fireflies start out twinkling at random and slowly fall into step, until the meadow pulses as one.',
-    approach:
-        'Every firefly has its own clock. Seeing a flash moves its clock forward a little, more so when it was about to flash anyway. That one rule, worked out by Mirollo and Strogatz, always ends in unison. A tap resets those nearby and the wave spreads from there.',
+    summary: 'Fireflies start out twinkling at random and slowly fall into step, until the meadow pulses as one.',
+    approach: 'Every firefly has its own clock. Seeing a flash moves its clock forward a little, more so when it was about to flash anyway. That one rule, worked out by Mirollo and Strogatz, always ends in unison. A tap resets those nearby and the wave spreads from there.',
     apis: ['Canvas.drawRawAtlas', 'BlendMode.plus', 'Ticker', 'Listener'],
-    performance:
-        'Two draw calls. Each flash looks at every other firefly, so stay below about 300. Runs while visible.',
-    accessibility:
-        'Decorative. Light rises and fades softly and stays local. With reduced motion some glow steadily.',
+    performance: 'Two draw calls. Each flash looks at every other firefly, so stay below about 300. Runs while visible.',
+    accessibility: 'Decorative. Light rises and fades softly and stays local. With reduced motion some glow steadily.',
     keywords: [
       'night',
       'glow',

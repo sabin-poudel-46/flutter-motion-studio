@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'demo_kit.dart';
 import 'entry.dart';
@@ -15,14 +15,11 @@ final List<MotionEntry> wellnessEntries = [
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.explicit,
-    summary:
-        'Petals slide out from behind one another as you breathe in, wait with you, and fold away as you breathe out.',
-    approach:
-        'One controller runs the length of a whole breath and the phase is read from its position, so sound, haptics and shape can never disagree. A sine ease follows how lungs actually fill. Stopping halfway closes the flower from where it is.',
+    summary: 'Petals slide out from behind one another as you breathe in, wait with you, and fold away as you breathe out.',
+    approach: 'One controller runs the length of a whole breath and the phase is read from its position, so sound, haptics and shape can never disagree. A sine ease follows how lungs actually fill. Stopping halfway closes the flower from where it is.',
     apis: ['AnimationController.repeat', 'CustomPainter', 'AnimatedSwitcher'],
     performance: 'About ten circles per frame in their own layer.',
-    accessibility:
-        'Each phase is announced. Under reduced motion the flower stays still and the text asks you to breathe slowly.',
+    accessibility: 'Each phase is announced. Under reduced motion the flower stays still and the text asks you to breathe slowly.',
     keywords: ['meditation', 'calm', 'mindfulness', 'relax', 'sleep'],
     hint: 'Breathe along',
     loops: true,
@@ -81,20 +78,16 @@ GestureDetector(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Water pours in, splashes where it lands and sloshes against the sides until it settles.',
-    approach:
-        'The surface is a row of forty columns solving the wave equation with walls that reflect. The stream pushes on the columns it hits. The average height is removed every step, so waves move water but never create any, and the level stays exact.',
+    summary: 'Water pours in, splashes where it lands and sloshes against the sides until it settles.',
+    approach: 'The surface is a row of forty columns solving the wave equation with walls that reflect. The stream pushes on the columns it hits. The average height is removed every step, so waves move water but never create any, and the level stays exact.',
     apis: [
       'Ticker',
       'CustomPainter',
       'Path.quadraticBezierTo',
       'LinearGradient',
     ],
-    performance:
-        'Fixed 120 Hz steps over forty numbers. The ticker sleeps once the water is calm.',
-    accessibility:
-        'Reports the level as a percentage. Reduced motion moves straight to the new level.',
+    performance: 'Fixed 120 Hz steps over forty numbers. The ticker sleeps once the water is calm.',
+    accessibility: 'Reports the level as a percentage. Reduced motion moves straight to the new level.',
     keywords: ['hydration', 'drink', 'glass', 'liquid', 'progress', 'physics'],
     hint: 'Add a glass',
     knobs: const [
@@ -177,13 +170,10 @@ GestureDetector(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'A pen sweeps across drawing one beat after another, wiping the old line just ahead of itself.',
-    approach:
-        'The line is a ring buffer. Each tick fills the columns the pen has passed with the value at that exact moment, so changing the rate never bends what is already drawn. Older parts fade. It is an illustration of a rate you supply, and does not diagnose anything.',
+    summary: 'A pen sweeps across drawing one beat after another, wiping the old line just ahead of itself.',
+    approach: 'The line is a ring buffer. Each tick fills the columns the pen has passed with the value at that exact moment, so changing the rate never bends what is already drawn. Older parts fade. It is an illustration of a rate you supply, and does not diagnose anything.',
     apis: ['Ticker', 'CustomPainter', 'Path'],
-    performance:
-        'Fourteen short paths per frame, whatever the rate. Sleeps after one silent sweep.',
+    performance: 'Fourteen short paths per frame, whatever the rate. Sleeps after one silent sweep.',
     accessibility: 'Reads the rate as text. Reduced motion shows a still line.',
     keywords: ['heart rate', 'bpm', 'fitness', 'health', 'monitor', 'workout'],
     hint: 'Change the effort',

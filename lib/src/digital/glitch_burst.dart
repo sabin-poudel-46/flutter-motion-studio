@@ -49,8 +49,7 @@ class GlitchBurst extends StatefulWidget {
   State<GlitchBurst> createState() => _GlitchBurstState();
 }
 
-class _GlitchBurstState extends State<GlitchBurst>
-    with SingleTickerProviderStateMixin {
+class _GlitchBurstState extends State<GlitchBurst> with MotionTickers {
   late final AnimationController _burst;
   int _seed = 0;
 

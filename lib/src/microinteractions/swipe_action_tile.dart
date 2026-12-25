@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
 import 'package:flutter/semantics.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -75,8 +75,7 @@ class SwipeActionTile extends StatefulWidget {
   State<SwipeActionTile> createState() => _SwipeActionTileState();
 }
 
-class _SwipeActionTileState extends State<SwipeActionTile>
-    with TickerProviderStateMixin {
+class _SwipeActionTileState extends State<SwipeActionTile> with MotionTickers {
   late final AnimationController _x = AnimationController.unbounded(
     vsync: this,
   );

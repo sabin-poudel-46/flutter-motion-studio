@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -54,8 +54,7 @@ class PadlockMorph extends StatefulWidget {
   State<PadlockMorph> createState() => _PadlockMorphState();
 }
 
-class _PadlockMorphState extends State<PadlockMorph>
-    with TickerProviderStateMixin {
+class _PadlockMorphState extends State<PadlockMorph> with MotionTickers {
   late final AnimationController _open = AnimationController(
     vsync: this,
     duration: widget.duration,

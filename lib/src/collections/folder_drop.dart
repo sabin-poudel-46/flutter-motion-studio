@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -52,8 +52,7 @@ class FolderDrop extends StatefulWidget {
   State<FolderDrop> createState() => _FolderDropState();
 }
 
-class _FolderDropState extends State<FolderDrop>
-    with SingleTickerProviderStateMixin {
+class _FolderDropState extends State<FolderDrop> with MotionTickers {
   late final AnimationController _go =
       AnimationController(vsync: this, duration: widget.duration, value: 1)
         ..addStatusListener((s) {

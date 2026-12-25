@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'demo_kit.dart';
 import 'entry.dart';
@@ -17,15 +17,11 @@ final List<MotionEntry> mediaEntries = [
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Bars leap with the sound and fall away slowly, leaving caps that hang for a moment before gravity takes them.',
-    approach:
-        'Bars follow your levels with a fast attack and a slow release, the way a real meter behaves. Caps start from rest at each peak and accelerate downward. A ticker runs only while something is still moving, so silence costs nothing.',
+    summary: 'Bars leap with the sound and fall away slowly, leaving caps that hang for a moment before gravity takes them.',
+    approach: 'Bars follow your levels with a fast attack and a slow release, the way a real meter behaves. Caps start from rest at each peak and accelerate downward. A ticker runs only while something is still moving, so silence costs nothing.',
     apis: ['Ticker', 'CustomPainter', 'LinearGradient.createShader'],
-    performance:
-        'All bars are one path and all caps another: two draw calls whatever the count.',
-    accessibility:
-        'Decorative, so hidden from screen readers. Reduced motion shows levels without the falling caps.',
+    performance: 'All bars are one path and all caps another: two draw calls whatever the count.',
+    accessibility: 'Decorative, so hidden from screen readers. Reduced motion shows levels without the falling caps.',
     keywords: ['equalizer', 'audio', 'visualizer', 'music', 'fft'],
     hint: 'Play and stop',
     knobs: const [
@@ -87,13 +83,10 @@ GestureDetector(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.implicit,
-    summary:
-        'Drag through a recording and the bars swell around your finger, so you can aim at a single beat.',
-    approach:
-        'Samples are reduced to one bar per few pixels by taking the loudest in each span. A spring raises a bell-shaped swell around the touch and lowers it on release. The played part is the same path clipped at the exact position, so progress moves smoothly through a bar.',
+    summary: 'Drag through a recording and the bars swell around your finger, so you can aim at a single beat.',
+    approach: 'Samples are reduced to one bar per few pixels by taking the loudest in each span. A spring raises a bell-shaped swell around the touch and lowers it on release. The played part is the same path clipped at the exact position, so progress moves smoothly through a bar.',
     apis: ['CustomPainter', 'SpringBuilder', 'Canvas.clipRect'],
-    performance:
-        'One path, painted twice. Repaints only when position or touch changes.',
+    performance: 'One path, painted twice. Repaints only when position or touch changes.',
     accessibility:
         'A slider with five percent steps for screen readers and switches.',
     keywords: ['audio', 'podcast', 'voice note', 'seek', 'player', 'slider'],
@@ -166,15 +159,11 @@ WaveformScrubber(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'The record slides out of its sleeve, spins up to speed, and the arm swings over to lower the needle.',
-    approach:
-        'A controller stages the sleeve and arm; a separate motor turns the disc with its own inertia, so stopping lets it run down instead of freezing. Only the label rotates. The reflections on the vinyl stay where the light is, which is what makes it look like a disc and not a spinning picture.',
+    summary: 'The record slides out of its sleeve, spins up to speed, and the arm swings over to lower the needle.',
+    approach: 'A controller stages the sleeve and arm; a separate motor turns the disc with its own inertia, so stopping lets it run down instead of freezing. Only the label rotates. The reflections on the vinyl stay where the light is, which is what makes it look like a disc and not a spinning picture.',
     apis: ['Ticker', 'SweepGradient', 'AnimationController', 'CustomPainter'],
-    performance:
-        'The disc is painted once. Each frame rotates one small label inside a RepaintBoundary.',
-    accessibility:
-        'One button that reports Playing or Paused. Reduced motion slides instantly and does not spin.',
+    performance: 'The disc is painted once. Each frame rotates one small label inside a RepaintBoundary.',
+    accessibility: 'One button that reports Playing or Paused. Reduced motion slides instantly and does not spin.',
     keywords: ['music', 'album', 'record', 'turntable', 'cover', 'now playing'],
     hint: 'Tap the sleeve',
     knobs: const [
@@ -229,14 +218,11 @@ VinylPlayer(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.implicit,
-    summary:
-        'Words fill from left to right exactly as long as they are sung, rising slightly on their turn.',
-    approach:
-        'You pass the player position. A linear tween as long as your update interval glides to it, which removes the steps without falling behind. Each word works out its own fill and lift from its start and end times.',
+    summary: 'Words fill from left to right exactly as long as they are sung, rising slightly on their turn.',
+    approach: 'You pass the player position. A linear tween as long as your update interval glides to it, which removes the steps without falling behind. Each word works out its own fill and lift from its start and end times.',
     apis: ['TweenAnimationBuilder', 'ClipRect', 'Wrap'],
     performance: 'Text is laid out once per word; the fill only moves a clip.',
-    accessibility:
-        'Read as one line. Works for captions as well as lyrics. Reduced motion fills word by word without gliding.',
+    accessibility: 'Read as one line. Works for captions as well as lyrics. Reduced motion fills word by word without gliding.',
     keywords: ['karaoke', 'caption', 'subtitle', 'song', 'text'],
     hint: 'Play the line',
     knobs: const [

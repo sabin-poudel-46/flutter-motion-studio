@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../app/theme.dart';
 import 'demo_kit.dart';
@@ -46,15 +46,11 @@ final List<MotionEntry> communityEntries = [
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.implicit,
-    summary:
-        'Open the replies and a line grows down from the comment, handing over each reply as it gets there.',
-    approach:
-        'One value runs from closed to open and every reply reads its own overlapping stretch of it. Each row draws its piece of the line as a single path, so a translucent line has no dark joints.',
+    summary: 'Open the replies and a line grows down from the comment, handing over each reply as it gets there.',
+    approach: 'One value runs from closed to open and every reply reads its own overlapping stretch of it. Each row draws its piece of the line as a single path, so a translucent line has no dark joints.',
     apis: ['TweenAnimationBuilder', 'Align.heightFactor', 'CustomPainter'],
-    performance:
-        'Replies are not built at all while closed. For very long threads, load more in pages.',
-    accessibility:
-        'The button says how many replies there are. Closed replies are out of the semantics tree.',
+    performance: 'Replies are not built at all while closed. For very long threads, load more in pages.',
+    accessibility: 'The button says how many replies there are. Closed replies are out of the semantics tree.',
     keywords: ['comments', 'discussion', 'nested', 'tree', 'conversation'],
     hint: 'Open the replies',
     knobs: const [
@@ -122,10 +118,8 @@ ReplyThread(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.implicit,
-    summary:
-        'People around a table. When someone joins, everybody shuffles along to make a place.',
-    approach:
-        'A seat is an angle, and each person has a spring that follows theirs. Changing the number of seats moves every angle a little, which is all the shuffling is. People who leave stay until they have faded.',
+    summary: 'People around a table. When someone joins, everybody shuffles along to make a place.',
+    approach: 'A seat is an angle, and each person has a spring that follows theirs. Changing the number of seats moves every angle a little, which is all the shuffling is. People who leave stay until they have faded.',
     apis: ['SpringBuilder', 'Transform.translate', 'Stack'],
     performance:
         'Transforms over cached avatars. Best with up to a dozen people.',
@@ -230,14 +224,11 @@ GestureDetector(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.implicit,
-    summary:
-        'Wipe across the stars and the colour follows your finger, each star giving a hop as it is reached.',
-    approach:
-        'Fill and hop are separate. The fill is a clip over the star, taking a little longer for stars further along. The hop is a loose spring that only cares whether the star is on.',
+    summary: 'Wipe across the stars and the colour follows your finger, each star giving a hop as it is reached.',
+    approach: 'Fill and hop are separate. The fill is a clip over the star, taking a little longer for stars further along. The hop is a loose spring that only cares whether the star is on.',
     apis: ['TweenAnimationBuilder', 'SpringBuilder', 'CustomPainter'],
     performance: 'A handful of tiny painters.',
-    accessibility:
-        'One slider that reads “3.5 of 5” and moves by half a star. Leave out onChanged and it becomes plain information.',
+    accessibility: 'One slider that reads “3.5 of 5” and moves by half a star. Leave out onChanged and it becomes plain information.',
     keywords: ['review', 'feedback', 'score', 'half star', 'rate'],
     hint: 'Wipe across the stars',
     knobs: const [
@@ -306,14 +297,11 @@ StarRating(
     category: _c,
     complexity: Complexity.simple,
     technique: Technique.implicit,
-    summary:
-        'Vote and the answers become the result. Bars run out behind the text and the shares count up with them.',
-    approach:
-        'Bars and numbers read the same animated values, so they can never disagree. When more votes arrive, every bar moves on from where it is.',
+    summary: 'Vote and the answers become the result. Bars run out behind the text and the shares count up with them.',
+    approach: 'Bars and numbers read the same animated values, so they can never disagree. When more votes arrive, every bar moves on from where it is.',
     apis: ['ValuesBuilder', 'CustomPainter', 'SpringBuilder'],
     performance: 'One animation for the whole poll.',
-    accessibility:
-        'Each answer is a button with its share, and your own is marked as selected and ticked.',
+    accessibility: 'Each answer is a button with its share, and your own is marked as selected and ticked.',
     keywords: ['vote', 'survey', 'percent', 'question', 'club'],
     hint: 'Cast your vote',
     knobs: const [

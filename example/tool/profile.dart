@@ -10,8 +10,8 @@ import 'dart:io';
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:motion_studio_showcase/app/theme.dart';
 import 'package:motion_studio_showcase/catalog/catalog.dart';
 import 'package:motion_studio_showcase/widgets/live_stage.dart';

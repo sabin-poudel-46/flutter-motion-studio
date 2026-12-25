@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart';
 
 import '../core/clock.dart';
+import '../core/motion.dart';
 import '../core/shading.dart';
 
 /// Shows its child on the curved glass of an old television.
@@ -52,8 +53,7 @@ class CrtScreen extends StatefulWidget {
   State<CrtScreen> createState() => _CrtScreenState();
 }
 
-class _CrtScreenState extends State<CrtScreen>
-    with SingleTickerProviderStateMixin, SceneClock {
+class _CrtScreenState extends State<CrtScreen> with MotionTickers, SceneClock {
   late double _power = widget.on ? 1 : 0;
 
   @override

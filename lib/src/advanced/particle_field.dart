@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -56,8 +56,7 @@ class ParticleField extends StatefulWidget {
   State<ParticleField> createState() => _ParticleFieldState();
 }
 
-class _ParticleFieldState extends State<ParticleField>
-    with SingleTickerProviderStateMixin {
+class _ParticleFieldState extends State<ParticleField> with MotionTickers {
   late final Ticker _ticker = createTicker(_tick);
   final _Swarm _swarm = _Swarm();
   Duration _last = Duration.zero;

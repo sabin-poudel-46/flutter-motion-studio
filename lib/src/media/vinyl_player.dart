@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -60,8 +60,7 @@ class VinylPlayer extends StatefulWidget {
   State<VinylPlayer> createState() => _VinylPlayerState();
 }
 
-class _VinylPlayerState extends State<VinylPlayer>
-    with TickerProviderStateMixin {
+class _VinylPlayerState extends State<VinylPlayer> with MotionTickers {
   late final AnimationController _out = AnimationController(
     vsync: this,
     duration: widget.duration,

@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -88,8 +88,7 @@ class _ElasticSheet extends StatefulWidget {
   State<_ElasticSheet> createState() => _ElasticSheetState();
 }
 
-class _ElasticSheetState extends State<_ElasticSheet>
-    with SingleTickerProviderStateMixin {
+class _ElasticSheetState extends State<_ElasticSheet> with MotionTickers {
   /// Displacement from rest in sheet heights. Positive is down.
   late final AnimationController _offset = AnimationController.unbounded(
     vsync: this,

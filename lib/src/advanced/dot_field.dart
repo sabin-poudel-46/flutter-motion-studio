@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -53,8 +53,7 @@ class DotField extends StatefulWidget {
   State<DotField> createState() => _DotFieldState();
 }
 
-class _DotFieldState extends State<DotField>
-    with SingleTickerProviderStateMixin {
+class _DotFieldState extends State<DotField> with MotionTickers {
   late final Ticker _ticker;
 
   final _Sheet _sheet = _Sheet();

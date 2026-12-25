@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -55,8 +55,7 @@ class ExpandableTile extends StatefulWidget {
   State<ExpandableTile> createState() => _ExpandableTileState();
 }
 
-class _ExpandableTileState extends State<ExpandableTile>
-    with SingleTickerProviderStateMixin {
+class _ExpandableTileState extends State<ExpandableTile> with MotionTickers {
   late bool _open = widget.initiallyExpanded;
   late final AnimationController _controller = AnimationController(
     vsync: this,

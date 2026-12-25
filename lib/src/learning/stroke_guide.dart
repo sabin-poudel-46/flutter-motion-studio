@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -61,8 +61,7 @@ class StrokeGuide extends StatefulWidget {
   State<StrokeGuide> createState() => _StrokeGuideState();
 }
 
-class _StrokeGuideState extends State<StrokeGuide>
-    with TickerProviderStateMixin {
+class _StrokeGuideState extends State<StrokeGuide> with MotionTickers {
   late final AnimationController _demo = AnimationController(
     vsync: this,
     duration: widget.demoDuration,

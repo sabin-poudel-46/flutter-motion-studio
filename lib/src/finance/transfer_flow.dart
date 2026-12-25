@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -93,8 +93,7 @@ class TransferFlow extends StatefulWidget {
   State<TransferFlow> createState() => _TransferFlowState();
 }
 
-class _TransferFlowState extends State<TransferFlow>
-    with TickerProviderStateMixin {
+class _TransferFlowState extends State<TransferFlow> with MotionTickers {
   late final AnimationController _flow = AnimationController(
     vsync: this,
     duration: widget.period,

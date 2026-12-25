@@ -4,11 +4,11 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart'
     show MotionShaders;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:motion_studio_showcase/catalog/catalog.dart';
 import 'package:motion_studio_showcase/catalog/properties.g.dart';
 
@@ -66,6 +66,8 @@ void main() {
     Future<void> Function(PumpedScript script, GlobalKey boundary) body, {
     Brightness brightness = Brightness.light,
     bool reduceMotion = false,
+    double speed = 1,
+    TextDirection direction = TextDirection.ltr,
     KnobValues? knobs,
     PumpedScript Function(WidgetTester, GlobalKey)? script,
   }) async {
@@ -83,6 +85,8 @@ void main() {
           knobs: knobs,
           brightness: brightness,
           reduceMotion: reduceMotion,
+          speed: speed,
+          direction: direction,
         ),
       );
       await body(run, boundary);
@@ -140,6 +144,7 @@ void main() {
         expect(
           i.startsWith('dart:') ||
               i.startsWith('package:flutter/') ||
+              i.startsWith('package:material_ui/') ||
               i.startsWith('../core/') ||
               // Compositions are made of other components.
               e.category == MotionCategory.compositions,
@@ -276,6 +281,65 @@ void main() {
                 .onError<_Stop>((_, _) {});
           });
         }
+      });
+
+      testWidgets('holds still while its scope is paused', (tester) async {
+        final canvas = GlobalKey(), boundary = GlobalKey();
+        Widget host({required bool paused}) => StageHost(
+          entry: entry,
+          canvasKey: canvas,
+          boundaryKey: boundary,
+          paused: paused,
+        );
+        await tester.pumpWidget(host(paused: false));
+        await settle(tester, 400);
+        // Shaders finish loading in real time, which only passes in here.
+        await fingerprint(tester, boundary);
+        await settle(tester, 50);
+        await tester.pumpWidget(host(paused: true));
+        await tester.pump();
+        await tester.pump();
+        final held = await fingerprint(tester, boundary);
+        for (var i = 0; i < 4; i++) {
+          await tester.pump(const Duration(milliseconds: 170));
+        }
+        expect(await fingerprint(tester, boundary), held);
+        await tester.pumpWidget(host(paused: false));
+        await settle(tester, 1000);
+        if (entry.loops) {
+          expect(await fingerprint(tester, boundary), isNot(held));
+        }
+        await tester.pumpWidget(const SizedBox());
+        await settle(tester);
+      });
+
+      testWidgets('slowed down and sped up', (tester) async {
+        for (final speed in const [0.1, 6.0]) {
+          await stage(tester, entry, speed: speed, (script, _) async {
+            try {
+              await entry.script(script);
+            } on StateError catch (e) {
+              // At a tenth of the speed a later target may not be there yet.
+              if (!e.message.startsWith('No ')) rethrow;
+              script.cancel();
+            }
+          });
+        }
+      });
+
+      testWidgets('right to left', (tester) async {
+        await stage(tester, entry, direction: TextDirection.rtl, (
+          script,
+          _,
+        ) async {
+          try {
+            await entry.script(script);
+          } on StateError catch (e) {
+            // A mirrored layout can put a target of the script elsewhere.
+            if (!e.message.startsWith('No ')) rethrow;
+            script.cancel();
+          }
+        });
       });
 
       testWidgets('reduced motion', (tester) async {

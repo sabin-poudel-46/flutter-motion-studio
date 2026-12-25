@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -68,8 +68,7 @@ class VoiceOrb extends StatefulWidget {
   State<VoiceOrb> createState() => _VoiceOrbState();
 }
 
-class _VoiceOrbState extends State<VoiceOrb>
-    with SingleTickerProviderStateMixin {
+class _VoiceOrbState extends State<VoiceOrb> with MotionTickers {
   late final Ticker _ticker;
   final ValueNotifier<double> _time = ValueNotifier(0);
   double _level = 0;

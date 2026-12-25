@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'demo_kit.dart';
 import 'entry.dart';
@@ -15,20 +15,16 @@ final List<MotionEntry> commerceEntries = [
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'The product leaves its card, arcs across the screen and drops into the cart, which gives under the weight.',
-    approach:
-        'CartFlight wraps the screen and owns one controller per flight. The path is a quadratic Bézier between the real boxes of the product and the CartTarget, measured at launch, so it works in any layout. Several flights can overlap. The count changes on landing, when the eye is already on the cart.',
+    summary: 'The product leaves its card, arcs across the screen and drops into the cart, which gives under the weight.',
+    approach: 'CartFlight wraps the screen and owns one controller per flight. The path is a quadratic Bézier between the real boxes of the product and the CartTarget, measured at launch, so it works in any layout. Several flights can overlap. The count changes on landing, when the eye is already on the cart.',
     apis: [
       'AnimationController',
       'RenderBox.localToGlobal',
       'Positioned.fromRect',
       'TickerProviderStateMixin',
     ],
-    performance:
-        'Each flying widget sits in a RepaintBoundary and is only transformed. Its controller is disposed on landing.',
-    accessibility:
-        'Flights are hidden from assistive technology and never block touches. Reduced motion skips straight to the landing callback.',
+    performance: 'Each flying widget sits in a RepaintBoundary and is only transformed. Its controller is disposed on landing.',
+    accessibility: 'Flights are hidden from assistive technology and never block touches. Reduced motion skips straight to the landing callback.',
     keywords: ['add to cart', 'basket', 'shop', 'product', 'ecommerce', 'fly'],
     hint: 'Add something to the basket',
     fullBleed: true,
@@ -89,15 +85,12 @@ CartFlight(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.implicit,
-    summary:
-        'The old price steps aside and is struck through while the new one takes its place and the saving pops in.',
-    approach:
-        'One tween carries the amount and another carries the staging: the old price shrinks away first, the new one rises into the gap, the strike is drawn, then the saving lands. All three texts are laid out and painted together, so the row never reflows mid-change.',
+    summary: 'The old price steps aside and is struck through while the new one takes its place and the saving pops in.',
+    approach: 'One tween carries the amount and another carries the staging: the old price shrinks away first, the new one rises into the gap, the strike is drawn, then the saving lands. All three texts are laid out and painted together, so the row never reflows mid-change.',
     apis: ['TweenAnimationBuilder', 'TextPainter', 'Interval', 'CustomPainter'],
     performance:
         'Three short text layouts per frame while it changes and none at rest.',
-    accessibility:
-        'Read as one phrase: the current price, then what it was. Colour is backed by the strike and the percentage.',
+    accessibility: 'Read as one phrase: the current price, then what it was. Colour is backed by the strike and the percentage.',
     keywords: ['discount', 'sale', 'offer', 'price', 'ecommerce'],
     hint: 'Apply the offer',
     knobs: const [
@@ -167,10 +160,8 @@ PriceDrop(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Pull the stub and it tears along the perforation, hangs by its last fibre, then tumbles away.',
-    approach:
-        'Dragging drives a pull controller directly. The stub is hinged at the bottom of the perforation while it is attached; past the threshold a second controller takes over with a gravity curve. Released early, it springs back. Both halves share one painter, mirrored, so the torn edges match.',
+    summary: 'Pull the stub and it tears along the perforation, hangs by its last fibre, then tumbles away.',
+    approach: 'Dragging drives a pull controller directly. The stub is hinged at the bottom of the perforation while it is attached; past the threshold a second controller takes over with a gravity curve. Released early, it springs back. Both halves share one painter, mirrored, so the torn edges match.',
     apis: [
       'GestureDetector',
       'AnimationController.animateBack',
@@ -179,8 +170,7 @@ PriceDrop(
     ],
     performance:
         'The paper is painted once. Tearing and falling only move the stub.',
-    accessibility:
-        'The stub is a labelled button, so the drag is optional. Reduced motion removes it at once.',
+    accessibility: 'The stub is a labelled button, so the drag is optional. Reduced motion removes it at once.',
     keywords: ['voucher', 'promo', 'discount', 'ticket', 'coupon', 'code'],
     hint: 'Pull the stub down, or tap it',
     knobs: const [
@@ -275,14 +265,11 @@ CouponTear(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.implicit,
-    summary:
-        'A parcel hops along the order stages, crouching before each jump and stamping each stop as it lands.',
-    approach:
-        'Everything is a function of one tweened position. Its fractional part gives the height, tilt and squash of the hop, and its distance to each stop gives that stop its fill and pop, so going back or skipping ahead needs no extra code.',
+    summary: 'A parcel hops along the order stages, crouching before each jump and stamping each stop as it lands.',
+    approach: 'Everything is a function of one tweened position. Its fractional part gives the height, tilt and squash of the hop, and its distance to each stop gives that stop its fill and pop, so going back or skipping ahead needs no extra code.',
     apis: ['TweenAnimationBuilder', 'CustomPainter', 'Canvas.scale'],
     performance: 'One small painter, active only while the stage changes.',
-    accessibility:
-        'Announces the current stage and its place in the sequence. Completed stops carry a tick as well as colour.',
+    accessibility: 'Announces the current stage and its place in the sequence. Completed stops carry a tick as well as colour.',
     keywords: ['delivery', 'order', 'shipping', 'stepper', 'tracking'],
     hint: 'Move the parcel along',
     knobs: const [
@@ -341,15 +328,11 @@ ParcelTracker(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.explicit,
-    summary:
-        'The colour you choose pours out of its swatch and floods the stage, and the product changes as the wave reaches it.',
-    approach:
-        'A painter grows a circle with a gently wavering edge from the exact centre of the tapped swatch. The product is rebuilt in the new colour at the moment the front passes behind it, hidden by a small squash. Swatch rings are springs.',
+    summary: 'The colour you choose pours out of its swatch and floods the stage, and the product changes as the wave reaches it.',
+    approach: 'A painter grows a circle with a gently wavering edge from the exact centre of the tapped swatch. The product is rebuilt in the new colour at the moment the front passes behind it, hidden by a small squash. Swatch rings are springs.',
     apis: ['CustomPainter', 'AnimationController', 'SpringBuilder', 'Interval'],
-    performance:
-        'The flood repaints itself without rebuilding. The product builder runs during the 760 ms change only.',
-    accessibility:
-        'Swatches are 52 px tall buttons with colour names and a selected state.',
+    performance: 'The flood repaints itself without rebuilding. The product builder runs during the 760 ms change only.',
+    accessibility: 'Swatches are 52 px tall buttons with colour names and a selected state.',
     keywords: ['variant', 'color', 'swatch', 'product', 'option'],
     hint: 'Pick a colour',
     knobs: const [

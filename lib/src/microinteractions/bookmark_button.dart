@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -43,8 +43,7 @@ class BookmarkButton extends StatefulWidget {
   State<BookmarkButton> createState() => _BookmarkButtonState();
 }
 
-class _BookmarkButtonState extends State<BookmarkButton>
-    with SingleTickerProviderStateMixin {
+class _BookmarkButtonState extends State<BookmarkButton> with MotionTickers {
   late final AnimationController _controller = AnimationController(
     vsync: this,
     duration: widget.duration,

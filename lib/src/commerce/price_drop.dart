@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -93,9 +93,8 @@ class PriceDrop extends StatelessWidget {
                 scaler: MediaQuery.textScalerOf(context),
               ),
               child: SizedBox(
-                height: MediaQuery.textScalerOf(
-                  context,
-                ).scale((base.fontSize ?? 44) * 1.2),
+                height: MediaQuery.textScalerOf(context)
+                    .scale((base.fontSize ?? 44) * 1.2),
                 width: double.infinity,
               ),
             ),

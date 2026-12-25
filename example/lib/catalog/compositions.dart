@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../app/theme.dart';
 import 'demo_kit.dart';
@@ -44,15 +44,11 @@ final List<MotionEntry> compositionsEntries = [
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'A valley from the last stars to full morning: the sun clears the ridge, light falls through the mist and a flock goes by.',
-    approach:
-        'Beginning: stars over a sleeping valley. Middle: the sky warms from the horizon up and the sun climbs out from behind the ridge, throwing shafts of light. End: a clear morning that lives on. Six ridges with firs and banks of mist between them take their colour from the air, and each moves by its own distance when you look around.',
+    summary: 'A valley from the last stars to full morning: the sun clears the ridge, light falls through the mist and a flock goes by.',
+    approach: 'Beginning: stars over a sleeping valley. Middle: the sky warms from the horizon up and the sun climbs out from behind the ridge, throwing shafts of light. End: a clear morning that lives on. Six ridges with firs and banks of mist between them take their colour from the air, and each moves by its own distance when you look around.',
     apis: ['CustomPainter', 'FragmentShader', 'Gradient.radial', 'Ticker'],
-    performance:
-        'Ridges are built once per size. Every frame fills six paths and about twenty gradients, then one shader pass for the shafts. Runs while visible.',
-    accessibility:
-        'A backdrop: give the content on top its own contrast in both dark and light. With reduced motion it is morning from the start.',
+    performance: 'Ridges are built once per size. Every frame fills six paths and about twenty gradients, then one shader pass for the shafts. Runs while visible.',
+    accessibility: 'A backdrop: give the content on top its own contrast in both dark and light. With reduced motion it is morning from the start.',
     keywords: [
       'sunrise',
       'landscape',
@@ -113,20 +109,16 @@ Daybreak(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'A spark draws matter in, bursts, and its fragments gather into a glowing solid that later goes up as dust.',
-    approach:
-        'Beginning: particles spiral in and the core heats up. Middle: they are thrown out, braked and stirred by noise, then called back one by one to a place on an edge or a face. End: edges draw themselves, panes catch the light in turn, and the body comes apart from the top. Positions follow from the time alone, so any moment can be drawn.',
+    summary: 'A spark draws matter in, bursts, and its fragments gather into a glowing solid that later goes up as dust.',
+    approach: 'Beginning: particles spiral in and the core heats up. Middle: they are thrown out, braked and stirred by noise, then called back one by one to a place on an edge or a face. End: edges draw themselves, panes catch the light in turn, and the body comes apart from the top. Positions follow from the time alone, so any moment can be drawn.',
     apis: [
       'Canvas.drawRawAtlas',
       'BlendMode.plus',
       'GestureDetector',
       'Ticker',
     ],
-    performance:
-        'All particles are one draw call. Placing 2,600 of them takes most of the time: halve the number for modest phones. Without loop it stays at the finished solid and keeps turning.',
-    accessibility:
-        'The burst brightens once and fades within a second. With reduced motion the finished solid is shown, and it turns with the finger.',
+    performance: 'All particles are one draw call. Placing 2,600 of them takes most of the time: halve the number for modest phones. Without loop it stays at the finished solid and keeps turning.',
+    accessibility: 'The burst brightens once and fades within a second. With reduced motion the finished solid is shown, and it turns with the finger.',
     keywords: [
       'explosion',
       'particles',
@@ -187,15 +179,11 @@ Genesis(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'An opening title: every word gets a scene of its own, fields of colour cut between them, and all of them end up in one block.',
-    approach:
-        'Beginning: letters climb out of a line. Middle: rows of the next word slide past each other and close up on one, then a word flies in from in front, trailing echoes. End: blades of colour go by and the words lock into a block of equal width. The next field always arrives over the end of the scene before it, so the picture never stops.',
+    summary: 'An opening title: every word gets a scene of its own, fields of colour cut between them, and all of them end up in one block.',
+    approach: 'Beginning: letters climb out of a line. Middle: rows of the next word slide past each other and close up on one, then a word flies in from in front, trailing echoes. End: blades of colour go by and the words lock into a block of equal width. The next field always arrives over the end of the scene before it, so the picture never stops.',
     apis: ['TextPainter', 'Canvas.clipPath', 'Matrix4', 'Ticker'],
-    performance:
-        'Words are laid out once and only painted after that. The clock stops on the last frame.',
-    accessibility:
-        'Announced once as a sentence. Colours cut less than three times a second. With reduced motion only the final block is shown.',
+    performance: 'Words are laid out once and only painted after that. The clock stops on the last frame.',
+    accessibility: 'Announced once as a sentence. Colours cut less than three times a second. With reduced motion only the final block is shown.',
     keywords: [
       'intro',
       'splash',
@@ -245,18 +233,15 @@ TitleSequence(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Two planets circle a sun and leave a thread between them at every step, until a flower of light closes.',
-    approach:
-        'Beginning: a dial and two orbits open. Middle: the planets run at 8 to 13 laps, near the ratio of Earth and Venus, and the threads between them slowly give away a figure with five petals. End: it closes, light runs through all the threads in the order they were spun, and the planets sail on.',
+    summary: 'Two planets circle a sun and leave a thread between them at every step, until a flower of light closes.',
+    approach: 'Beginning: a dial and two orbits open. Middle: the planets run at 8 to 13 laps, near the ratio of Earth and Venus, and the threads between them slowly give away a figure with five petals. End: it closes, light runs through all the threads in the order they were spun, and the planets sail on.',
     apis: [
       'Canvas.drawRawPoints',
       'BlendMode.plus',
       'Gradient.radial',
       'Ticker',
     ],
-    performance:
-        'Threads are computed once per size and drawn in 24 calls, however many there are. Runs while visible.',
+    performance: 'Threads are computed once per size and drawn in 24 calls, however many there are. Runs while visible.',
     accessibility:
         'Decorative. With reduced motion the finished figure is shown.',
     keywords: [
@@ -315,20 +300,16 @@ PlanetDance(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'A flight through stretching stars that slows down in front of a ringed planet as its sun comes round.',
-    approach:
-        'Beginning: full speed, every star a line as long as the way it moved. Middle: the ship brakes, clouds of gas open and the planet drifts in. End: the sun comes round and the planet and its ring throw shadows on each other. Gas, stars and planet are three layers at their own depths, which you feel when you look around.',
+    summary: 'A flight through stretching stars that slows down in front of a ringed planet as its sun comes round.',
+    approach: 'Beginning: full speed, every star a line as long as the way it moved. Middle: the ship brakes, clouds of gas open and the planet drifts in. End: the sun comes round and the planet and its ring throw shadows on each other. Gas, stars and planet are three layers at their own depths, which you feel when you look around.',
     apis: [
       'FragmentShader',
       'Canvas.drawRawPoints',
       'GestureDetector',
       'Ticker',
     ],
-    performance:
-        'The heaviest piece here: two full-area shader passes with layered noise, plus six draws for the stars. Best alone on a screen. Without shaders, a plain planet on a soft gradient is drawn.',
-    accessibility:
-        'Fast motion for the first two seconds. With reduced motion the ship has already arrived and nothing moves by itself.',
+    performance: 'The heaviest piece here: two full-area shader passes with layered noise, plus six draws for the stars. Best alone on a screen. Without shaders, a plain planet on a soft gradient is drawn.',
+    accessibility: 'Fast motion for the first two seconds. With reduced motion the ship has already arrived and nothing moves by itself.',
     keywords: [
       'space',
       'stars',
@@ -383,15 +364,11 @@ DeepField(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Water rises over one moving scene and turns it into another, which sways into focus as the flood settles.',
-    approach:
-        'Beginning: two waves come up from below, one behind the other. Middle: the next scene is already under water, bent by the surface, tinted by depth, with bubbles and a net of light. End: the water clears until only the scene is left. Both scenes go on moving the whole time.',
+    summary: 'Water rises over one moving scene and turns it into another, which sways into focus as the flood settles.',
+    approach: 'Beginning: two waves come up from below, one behind the other. Middle: the next scene is already under water, bent by the surface, tinted by depth, with bubbles and a net of light. End: the water clears until only the scene is left. Both scenes go on moving the whole time.',
     apis: ['FragmentShader', 'OffsetLayer.toImageSync', 'AnimationController'],
-    performance:
-        'One shader pass over the arriving scene, and a capture per frame while live is set. Nothing runs between changes. Without shaders, a plain wave carries the new scene in.',
-    accessibility:
-        'The old scene leaves the semantics at once. With reduced motion scenes are swapped.',
+    performance: 'One shader pass over the arriving scene, and a capture per frame while live is set. Nothing runs between changes. Without shaders, a plain wave carries the new scene in.',
+    accessibility: 'The old scene leaves the semantics at once. With reduced motion scenes are swapped.',
     keywords: [
       'flood',
       'wave',

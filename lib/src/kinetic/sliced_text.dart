@@ -50,8 +50,7 @@ class SlicedText extends StatefulWidget {
   State<SlicedText> createState() => _SlicedTextState();
 }
 
-class _SlicedTextState extends State<SlicedText>
-    with SingleTickerProviderStateMixin {
+class _SlicedTextState extends State<SlicedText> with MotionTickers {
   late final AnimationController _cut;
   late String _old = widget.text;
   int _turn = 0;

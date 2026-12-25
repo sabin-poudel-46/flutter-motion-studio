@@ -1,6 +1,8 @@
 include: package:flutter_lints/flutter.yaml
 
 analyzer:
+  exclude:
+    - build/**
   language:
     strict-casts: true
     strict-inference: true
@@ -9,6 +11,7 @@ analyzer:
 linter:
   rules:
     - always_declare_return_types
+    - public_member_api_docs
     - avoid_dynamic_calls
     - cancel_subscriptions
     - directives_ordering

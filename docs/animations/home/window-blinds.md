@@ -19,7 +19,7 @@ Slats turn one after another to let the view in. Drag, and the rail gathers them
 This sample is compiled and mounted by the test suite.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
 
 class Example extends StatefulWidget {

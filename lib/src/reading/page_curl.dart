@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -52,8 +52,7 @@ class PageCurl extends StatefulWidget {
   State<PageCurl> createState() => _PageCurlState();
 }
 
-class _PageCurlState extends State<PageCurl>
-    with SingleTickerProviderStateMixin {
+class _PageCurlState extends State<PageCurl> with MotionTickers {
   late final AnimationController _settle;
 
   late int _shown = widget.index;

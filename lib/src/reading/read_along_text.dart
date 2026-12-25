@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -50,8 +50,7 @@ class ReadAlongText extends StatefulWidget {
   State<ReadAlongText> createState() => _ReadAlongTextState();
 }
 
-class _ReadAlongTextState extends State<ReadAlongText>
-    with TickerProviderStateMixin {
+class _ReadAlongTextState extends State<ReadAlongText> with MotionTickers {
   late final AnimationController _step = AnimationController(
     vsync: this,
     duration: widget.duration,

@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -133,9 +133,8 @@ class _BlindsPainter extends CustomPainter {
     canvas.drawRect(
       Rect.fromLTRB(0, box, w, math.max(box, bottom)),
       Paint()
-        ..color = const Color(
-          0xFF1C1A26,
-        ).withValues(alpha: (0.4 * dim).clamp(0.0, 1.0)),
+        ..color = const Color(0xFF1C1A26)
+            .withValues(alpha: (0.4 * dim).clamp(0.0, 1.0)),
     );
 
     final cord = Paint()

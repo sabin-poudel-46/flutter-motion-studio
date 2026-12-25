@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui' show lerpDouble;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -81,9 +81,8 @@ class BudgetSplit extends StatelessWidget {
       button: onTap != null,
       expanded: expanded,
       label: semanticLabel,
-      value: [
-        for (final s in shares) '${s.label} ${write(s.amount)}',
-      ].join(', '),
+      value: [for (final s in shares) '${s.label} ${write(s.amount)}']
+          .join(', '),
       excludeSemantics: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,

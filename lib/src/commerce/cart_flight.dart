@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -46,7 +46,7 @@ class CartFlight extends StatefulWidget {
 }
 
 /// Launches flights. Obtain it with [CartFlight.of].
-class CartFlightState extends State<CartFlight> with TickerProviderStateMixin {
+class CartFlightState extends State<CartFlight> with MotionTickers {
   final List<_Flight> _flights = [];
   _CartTargetState? _target;
 
@@ -191,8 +191,7 @@ class CartTarget extends StatefulWidget {
   State<CartTarget> createState() => _CartTargetState();
 }
 
-class _CartTargetState extends State<CartTarget>
-    with SingleTickerProviderStateMixin {
+class _CartTargetState extends State<CartTarget> with MotionTickers {
   late final AnimationController _bump = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 560),

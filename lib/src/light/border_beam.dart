@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart';
 
 import '../core/clock.dart';
+import '../core/motion.dart';
 
 /// A spark that runs round the edge of its child and lights it from there.
 ///
@@ -60,7 +61,7 @@ class BorderBeam extends StatefulWidget {
 }
 
 class _BorderBeamState extends State<BorderBeam>
-    with SingleTickerProviderStateMixin, SceneClock {
+    with MotionTickers, SceneClock {
   double _way = 0.12;
   late double _power = 0;
 

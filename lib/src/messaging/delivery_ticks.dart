@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -65,8 +65,7 @@ class DeliveryTicks extends StatefulWidget {
   State<DeliveryTicks> createState() => _DeliveryTicksState();
 }
 
-class _DeliveryTicksState extends State<DeliveryTicks>
-    with SingleTickerProviderStateMixin {
+class _DeliveryTicksState extends State<DeliveryTicks> with MotionTickers {
   late final AnimationController _clock = AnimationController(
     vsync: this,
     duration: widget.clockPeriod,

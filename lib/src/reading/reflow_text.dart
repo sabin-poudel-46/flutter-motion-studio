@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui' show lerpDouble;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -47,8 +47,7 @@ class _Word {
   final Offset at;
 }
 
-class _ReflowTextState extends State<ReflowText>
-    with SingleTickerProviderStateMixin {
+class _ReflowTextState extends State<ReflowText> with MotionTickers {
   late final AnimationController _move = AnimationController(
     vsync: this,
     duration: widget.duration,

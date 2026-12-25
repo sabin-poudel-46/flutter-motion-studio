@@ -44,7 +44,7 @@ class AuroraBackground extends StatefulWidget {
 }
 
 class _AuroraBackgroundState extends State<AuroraBackground>
-    with SingleTickerProviderStateMixin {
+    with MotionTickers {
   late final AnimationController _controller = AnimationController(
     vsync: this,
     duration: widget.period,

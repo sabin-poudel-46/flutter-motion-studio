@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -154,8 +154,7 @@ class _LeaderRow extends StatefulWidget {
   State<_LeaderRow> createState() => _LeaderRowState();
 }
 
-class _LeaderRowState extends State<_LeaderRow>
-    with SingleTickerProviderStateMixin {
+class _LeaderRowState extends State<_LeaderRow> with MotionTickers {
   late final AnimationController _move = AnimationController(
     vsync: this,
     duration: widget.config.duration,

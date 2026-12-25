@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Holds one mutable value for a demo.
 class Hold<T> extends StatefulWidget {
@@ -1272,9 +1272,8 @@ class _MeadowPainter extends CustomPainter {
         ),
         (0.4 + random.nextDouble() * 0.8) * u,
         Paint()
-          ..color = const Color(
-            0xFFDCE8F2,
-          ).withValues(alpha: 0.2 + 0.5 * random.nextDouble()),
+          ..color = const Color(0xFFDCE8F2)
+              .withValues(alpha: 0.2 + 0.5 * random.nextDouble()),
       );
     }
     // Two lines of trees, the nearer one darker.

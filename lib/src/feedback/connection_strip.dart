@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -52,8 +52,7 @@ class ConnectionStrip extends StatefulWidget {
   State<ConnectionStrip> createState() => _ConnectionStripState();
 }
 
-class _ConnectionStripState extends State<ConnectionStrip>
-    with TickerProviderStateMixin {
+class _ConnectionStripState extends State<ConnectionStrip> with MotionTickers {
   late final AnimationController _show = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 420),

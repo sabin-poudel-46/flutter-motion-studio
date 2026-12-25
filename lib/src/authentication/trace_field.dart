@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -80,7 +80,7 @@ class TraceField extends StatefulWidget {
   State<TraceField> createState() => _TraceFieldState();
 }
 
-class _TraceFieldState extends State<TraceField> with TickerProviderStateMixin {
+class _TraceFieldState extends State<TraceField> with MotionTickers {
   static const _labelScale = 0.78;
 
   TextEditingController? _ownController;

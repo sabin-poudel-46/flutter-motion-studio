@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -43,8 +43,7 @@ class LiquidRefresh extends StatefulWidget {
   State<LiquidRefresh> createState() => _LiquidRefreshState();
 }
 
-class _LiquidRefreshState extends State<LiquidRefresh>
-    with TickerProviderStateMixin {
+class _LiquidRefreshState extends State<LiquidRefresh> with MotionTickers {
   final ValueNotifier<double> _pull = ValueNotifier(0);
   late final AnimationController _hold = AnimationController(
     vsync: this,

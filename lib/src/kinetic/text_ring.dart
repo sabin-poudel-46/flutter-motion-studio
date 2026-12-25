@@ -4,6 +4,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 
 import '../core/clock.dart';
+import '../core/motion.dart';
 import '../core/space.dart';
 
 /// Words on a band that circles its child in space.
@@ -56,8 +57,7 @@ class TextRing extends StatefulWidget {
   State<TextRing> createState() => _TextRingState();
 }
 
-class _TextRingState extends State<TextRing>
-    with SingleTickerProviderStateMixin, SceneClock {
+class _TextRingState extends State<TextRing> with MotionTickers, SceneClock {
   late final Spin _spin = Spin(pitch: widget.tilt);
 
   @override

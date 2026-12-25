@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart';
 
 import '../core/clock.dart';
+import '../core/motion.dart';
 
 /// A field of blocks seen from a corner, rising and falling like water.
 ///
@@ -56,7 +57,7 @@ class _Ring {
 }
 
 class _BlockFieldState extends State<BlockField>
-    with SingleTickerProviderStateMixin, SceneClock {
+    with MotionTickers, SceneClock {
   final List<_Ring> _rings = [];
   double _swell = 2;
 

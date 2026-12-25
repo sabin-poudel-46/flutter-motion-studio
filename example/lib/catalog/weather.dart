@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'demo_kit.dart';
 import 'entry.dart';
@@ -15,15 +15,11 @@ final List<MotionEntry> weatherEntries = [
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Clear sky clouds over, rain sets in, a storm glows in the distance. One sky, never a cut.',
-    approach:
-        'Weather is seven numbers: cover, gloom, rain, snow, storm, night and wind. Changing condition eases them all, and each cloud and drop reads its own share, so weather builds up instead of cross-fading. Drops are pure functions of time and need no memory.',
+    summary: 'Clear sky clouds over, rain sets in, a storm glows in the distance. One sky, never a cut.',
+    approach: 'Weather is seven numbers: cover, gloom, rain, snow, storm, night and wind. Changing condition eases them all, and each cloud and drop reads its own share, so weather builds up instead of cross-fading. Drops are pure functions of time and need no memory.',
     apis: ['Ticker', 'Canvas.drawRawPoints', 'ValuesBuilder', 'LinearGradient'],
-    performance:
-        'All rain is two draw calls and all snow three. It repaints the full area each frame, so keep one per screen.',
-    accessibility:
-        'Names the condition. Reduced motion holds the sky still. Lightning is a soft glow every six seconds, far below flash limits, and can be turned off.',
+    performance: 'All rain is two draw calls and all snow three. It repaints the full area each frame, so keep one per screen.',
+    accessibility: 'Names the condition. Reduced motion holds the sky still. Lightning is a soft glow every six seconds, far below flash limits, and can be turned off.',
     keywords: [
       'rain',
       'snow',
@@ -135,10 +131,8 @@ GestureDetector(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.implicit,
-    summary:
-        'Drag the sun across the day. The sky warms at the edges, clears at noon and goes dark once it has set.',
-    approach:
-        'Everything is a function of the sun\'s height: three gradients are sampled at that height for the upper sky, lower sky and land. The horizon is painted over the sun, so it really goes down behind it. While dragged, the tween shortens to follow the finger.',
+    summary: 'Drag the sun across the day. The sky warms at the edges, clears at noon and goes dark once it has set.',
+    approach: 'Everything is a function of the sun\'s height: three gradients are sampled at that height for the upper sky, lower sky and land. The horizon is painted over the sun, so it really goes down behind it. While dragged, the tween shortens to follow the finger.',
     apis: [
       'TweenAnimationBuilder',
       'SpringBuilder',
@@ -216,13 +210,10 @@ SunArc(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Streaks ride an invisible current. Turn the wind and they curve round to follow it.',
-    approach:
-        'Each streak is moved through a flow made of two crossing sine waves and keeps its last few positions as a tail. Because the tail is real history, a change of direction shows up as a bend. Segments are sorted by opacity and drawn in seven batches.',
+    summary: 'Streaks ride an invisible current. Turn the wind and they curve round to follow it.',
+    approach: 'Each streak is moved through a flow made of two crossing sine waves and keeps its last few positions as a tail. Because the tail is real history, a change of direction shows up as a bend. Segments are sorted by opacity and drawn in seven batches.',
     apis: ['Ticker', 'Canvas.drawRawPoints', 'Float32List', 'LayoutBuilder'],
-    performance:
-        'At most seven draw calls for any number of streaks. Memory grows with count times trail.',
+    performance: 'At most seven draw calls for any number of streaks. Memory grows with count times trail.',
     accessibility:
         'Reports strength as a percentage. Reduced motion shows still streaks.',
     keywords: ['particles', 'flow', 'air', 'breeze', 'stream', 'vector'],

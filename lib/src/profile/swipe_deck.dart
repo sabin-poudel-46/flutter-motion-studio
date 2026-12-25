@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
 import 'package:flutter/semantics.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -69,7 +69,7 @@ class SwipeDeck extends StatefulWidget {
   State<SwipeDeck> createState() => _SwipeDeckState();
 }
 
-class _SwipeDeckState extends State<SwipeDeck> with TickerProviderStateMixin {
+class _SwipeDeckState extends State<SwipeDeck> with MotionTickers {
   late final AnimationController _x = AnimationController.unbounded(
     vsync: this,
   );

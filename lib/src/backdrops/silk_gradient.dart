@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart';
 
 import '../core/clock.dart';
+import '../core/motion.dart';
 
 /// A field of colour that moves like cloth in slow water.
 ///
@@ -61,7 +62,7 @@ class SilkGradient extends StatefulWidget {
 }
 
 class _SilkGradientState extends State<SilkGradient>
-    with SingleTickerProviderStateMixin, SceneClock {
+    with MotionTickers, SceneClock {
   late List<Color> _from = widget.colors;
   double _dye = 1;
   double _age = 3;

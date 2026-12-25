@@ -2,8 +2,8 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' show PointMode;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -57,8 +57,7 @@ class WindField extends StatefulWidget {
   State<WindField> createState() => _WindFieldState();
 }
 
-class _WindFieldState extends State<WindField>
-    with SingleTickerProviderStateMixin {
+class _WindFieldState extends State<WindField> with MotionTickers {
   late final Ticker _ticker;
   final ValueNotifier<int> _frame = ValueNotifier(0);
   final math.Random _random = math.Random(4);

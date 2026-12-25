@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'demo_kit.dart';
 import 'entry.dart';
@@ -17,20 +17,16 @@ final List<MotionEntry> financeEntries = [
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Coins spin along the line between two people until the bank answers, then the line seals or turns back.',
-    approach:
-        'One controller loops coins along a curve while the phase is sending. When the result arrives, a second runs the ending: the last coin draws a solid line to the recipient, or reaches halfway and returns. The party who ends up with the money is the one that reacts.',
+    summary: 'Coins spin along the line between two people until the bank answers, then the line seals or turns back.',
+    approach: 'One controller loops coins along a curve while the phase is sending. When the result arrives, a second runs the ending: the last coin draws a solid line to the recipient, or reaches halfway and returns. The party who ends up with the money is the one that reacts.',
     apis: [
       'CustomPainter',
       'AnimationController.repeat',
       'PathMetric.extractPath',
       'Interval',
     ],
-    performance:
-        'A single painter in a RepaintBoundary. It only ticks while sending or resolving.',
-    accessibility:
-        'A live region announces each phase. Results differ by icon and by the shape of the line, not only colour.',
+    performance: 'A single painter in a RepaintBoundary. It only ticks while sending or resolving.',
+    accessibility: 'A live region announces each phase. Results differ by icon and by the shape of the line, not only colour.',
     keywords: ['payment', 'send money', 'bank', 'transaction', 'processing'],
     hint: 'Send some money',
     knobs: const [
@@ -116,14 +112,11 @@ TransferFlow(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.implicit,
-    summary:
-        'Tap a card and it slides out of the pile while the others drop to the bottom, one just behind the next.',
-    approach:
-        'Each card has a target position and scale worked out from the selection, and a spring to get there. Springs further down the pile are slightly slower, which gives the stagger. Changing your mind mid-flight redirects every card with its current speed.',
+    summary: 'Tap a card and it slides out of the pile while the others drop to the bottom, one just behind the next.',
+    approach: 'Each card has a target position and scale worked out from the selection, and a spring to get there. Springs further down the pile are slightly slower, which gives the stagger. Changing your mind mid-flight redirects every card with its current speed.',
     apis: ['SpringBuilder', 'LayoutBuilder', 'Transform.translate'],
     performance: 'Cards are laid out once and then only translated and scaled.',
-    accessibility:
-        'Each card is a named button with a selected state. Tapping the drawn card puts it back.',
+    accessibility: 'Each card is a named button with a selected state. Tapping the drawn card puts it back.',
     keywords: ['card', 'bank', 'pay', 'account switch', 'credit'],
     hint: 'Tap a card, then tap it again',
     fullBleed: true,
@@ -206,10 +199,8 @@ WalletStack(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'A viewfinder sweeps for a code, then snaps onto it and its corners grow until they close.',
-    approach:
-        'While searching, the brackets breathe and a line with a fading tail sweeps both ways. Given the position of a code, a spring moves the frame from the centre onto it and the brackets extend into a full outline. The camera is yours: this is only the overlay.',
+    summary: 'A viewfinder sweeps for a code, then snaps onto it and its corners grow until they close.',
+    approach: 'While searching, the brackets breathe and a line with a fading tail sweeps both ways. Given the position of a code, a spring moves the frame from the centre onto it and the brackets extend into a full outline. The camera is yours: this is only the overlay.',
     apis: [
       'CustomPainter',
       'Rect.lerp',
@@ -218,8 +209,7 @@ WalletStack(
     ],
     performance:
         'Paints in its own layer above the camera, which is never rebuilt.',
-    accessibility:
-        'A live region says Searching, then Code found. Reduced motion shows a still frame that jumps to the code.',
+    accessibility: 'A live region says Searching, then Code found. Reduced motion shows a still frame that jumps to the code.',
     keywords: ['qr', 'barcode', 'camera', 'payment', 'scanner'],
     hint: 'Find the code',
     fullBleed: true,
@@ -287,15 +277,11 @@ ScanFrame(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Coins drop into a savings jar, knock against each other and settle into a pile that is never quite the same twice.',
-    approach:
-        'A small position-based physics simulation: gravity, circle collisions solved in five passes, a rounded floor and a narrow neck. It runs in fixed 120 Hz steps whatever the display does, and the ticker stops a quarter of a second after the last coin comes to rest.',
+    summary: 'Coins drop into a savings jar, knock against each other and settle into a pile that is never quite the same twice.',
+    approach: 'A small position-based physics simulation: gravity, circle collisions solved in five passes, a rounded floor and a narrow neck. It runs in fixed 120 Hz steps whatever the display does, and the ticker stops a quarter of a second after the last coin comes to rest.',
     apis: ['Ticker', 'CustomPainter', 'ValueNotifier'],
-    performance:
-        'Collision work grows with the square of the coin count. Forty is comfortable; keep it under a hundred.',
-    accessibility:
-        'Reports coins and capacity. Under reduced motion the simulation runs out of sight and only the result is shown.',
+    performance: 'Collision work grows with the square of the coin count. Forty is comfortable; keep it under a hundred.',
+    accessibility: 'Reports coins and capacity. Under reduced motion the simulation runs out of sight and only the result is shown.',
     keywords: ['savings', 'goal', 'piggy bank', 'physics', 'money'],
     hint: 'Save something',
     knobs: const [
@@ -360,15 +346,11 @@ CoinJar(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.implicit,
-    summary:
-        'One stacked bar comes apart into labelled rows you can compare, and folds back into the total.',
-    approach:
-        'Every segment has two rectangles: its place in the total and its row in the comparison. A staggered tween moves it between them, lowest row first, so segments never cross. Because the marks persist, the eye can follow a category from one view to the other.',
+    summary: 'One stacked bar comes apart into labelled rows you can compare, and folds back into the total.',
+    approach: 'Every segment has two rectangles: its place in the total and its row in the comparison. A staggered tween moves it between them, lowest row first, so segments never cross. Because the marks persist, the eye can follow a category from one view to the other.',
     apis: ['TweenAnimationBuilder', 'Rect.lerp', 'Interval', 'Stack'],
-    performance:
-        'Animates layout for a handful of boxes. Fine for a card, not meant for hundreds of rows.',
-    accessibility:
-        'Reads as one element with every category and amount, and an expanded state.',
+    performance: 'Animates layout for a handful of boxes. Fine for a card, not meant for hundreds of rows.',
+    accessibility: 'Reads as one element with every category and amount, and an expanded state.',
     keywords: ['expense', 'spending', 'breakdown', 'categories', 'chart'],
     hint: 'Tap the bar',
     knobs: const [

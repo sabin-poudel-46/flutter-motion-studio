@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 
 import '../core/clock.dart';
+import '../core/motion.dart';
 import '../core/noise.dart';
 import '../core/particles.dart';
 import '../core/shading.dart';
@@ -53,7 +54,7 @@ class LightShafts extends StatefulWidget {
 }
 
 class _LightShaftsState extends State<LightShafts>
-    with SingleTickerProviderStateMixin, SceneClock {
+    with MotionTickers, SceneClock {
   final SmoothNoise _noise = SmoothNoise(6);
   late ParticlePool _dust;
   late List<double> _depth;

@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 
 import '../backdrops/light_shafts.dart';
 import '../core/clock.dart';
+import '../core/motion.dart';
 import '../core/noise.dart';
 import '../core/particles.dart';
 
@@ -64,7 +65,7 @@ class Daybreak extends StatefulWidget {
 }
 
 class _DaybreakState extends State<Daybreak>
-    with SingleTickerProviderStateMixin, SceneClock, StoryClock {
+    with MotionTickers, SceneClock, StoryClock {
   Offset _look = Offset.zero, _goal = Offset.zero;
   bool _held = false;
   Alignment _sun = Alignment.center;

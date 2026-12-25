@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart';
 
 import '../core/clock.dart';
+import '../core/motion.dart';
 import '../core/shading.dart';
 
 /// Prints its child in four coloured inks, like an old comic.
@@ -49,7 +50,7 @@ class HalftonePicture extends StatefulWidget {
 }
 
 class _HalftonePictureState extends State<HalftonePicture>
-    with SingleTickerProviderStateMixin, SceneClock {
+    with MotionTickers, SceneClock {
   late double _print = widget.printed ? 1 : 0;
   Offset _lens = Offset.zero;
   Offset? _finger;

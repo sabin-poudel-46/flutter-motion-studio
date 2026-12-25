@@ -19,7 +19,7 @@ Long text opens downward while the fade on its last line dissolves, so nothing p
 This sample is compiled and mounted by the test suite.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
 
 class Example extends StatelessWidget {

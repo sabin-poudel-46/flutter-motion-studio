@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart';
 
 import '../core/clock.dart';
+import '../core/motion.dart';
 import '../core/space.dart';
 
 /// A flock that folds and stretches like starlings before they roost.
@@ -46,7 +47,7 @@ class Murmuration extends StatefulWidget {
 }
 
 class _MurmurationState extends State<Murmuration>
-    with SingleTickerProviderStateMixin, SceneClock {
+    with MotionTickers, SceneClock {
   late Float32List _p, _v, _phase;
   final Map<int, List<int>> _cells = {};
   Offset? _hawk;

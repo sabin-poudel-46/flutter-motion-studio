@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -68,8 +68,7 @@ class _DragPage<T> extends StatefulWidget {
   State<_DragPage<T>> createState() => _DragPageState<T>();
 }
 
-class _DragPageState<T> extends State<_DragPage<T>>
-    with TickerProviderStateMixin {
+class _DragPageState<T> extends State<_DragPage<T>> with MotionTickers {
   late final AnimationController _dx = AnimationController.unbounded(
     vsync: this,
   );

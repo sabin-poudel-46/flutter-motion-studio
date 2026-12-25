@@ -19,7 +19,7 @@ A spinner that becomes its own answer: the arc closes, the ring fills like an ir
 This sample is compiled and mounted by the test suite.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
 
 class Example extends StatefulWidget {

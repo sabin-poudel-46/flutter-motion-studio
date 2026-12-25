@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -54,8 +54,7 @@ class RevealOnScroll extends StatefulWidget {
   State<RevealOnScroll> createState() => _RevealOnScrollState();
 }
 
-class _RevealOnScrollState extends State<RevealOnScroll>
-    with SingleTickerProviderStateMixin {
+class _RevealOnScrollState extends State<RevealOnScroll> with MotionTickers {
   late final AnimationController _controller = AnimationController(
     vsync: this,
     duration: widget.duration,

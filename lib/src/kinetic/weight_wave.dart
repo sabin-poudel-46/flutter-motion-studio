@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 
 import '../core/clock.dart';
+import '../core/motion.dart';
 
 /// Lettering whose weight travels through it like a wave.
 ///
@@ -52,7 +53,7 @@ class WeightWave extends StatefulWidget {
 }
 
 class _WeightWaveState extends State<WeightWave>
-    with SingleTickerProviderStateMixin, SceneClock {
+    with MotionTickers, SceneClock {
   final Map<(String, int), TextPainter> _letters = {};
   Offset? _finger;
   Offset _press = Offset.zero;

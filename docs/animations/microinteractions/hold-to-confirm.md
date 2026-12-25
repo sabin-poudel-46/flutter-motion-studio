@@ -19,7 +19,7 @@ Hold to fill the button; let go early and it drains. The label changes colour at
 This sample is compiled and mounted by the test suite.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
 
 class Example extends StatelessWidget {

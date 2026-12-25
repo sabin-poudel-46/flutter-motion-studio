@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -55,7 +55,7 @@ class CoinJar extends StatefulWidget {
   State<CoinJar> createState() => _CoinJarState();
 }
 
-class _CoinJarState extends State<CoinJar> with SingleTickerProviderStateMixin {
+class _CoinJarState extends State<CoinJar> with MotionTickers {
   late final Ticker _ticker;
   final ValueNotifier<int> _frame = ValueNotifier(0);
   final List<_Coin> _coins = [];

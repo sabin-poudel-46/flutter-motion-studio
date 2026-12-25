@@ -2,8 +2,8 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' show PointMode;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -57,8 +57,7 @@ class SpoilerVeil extends StatefulWidget {
   State<SpoilerVeil> createState() => _SpoilerVeilState();
 }
 
-class _SpoilerVeilState extends State<SpoilerVeil>
-    with TickerProviderStateMixin {
+class _SpoilerVeilState extends State<SpoilerVeil> with MotionTickers {
   late final Ticker _drift;
   final ValueNotifier<double> _time = ValueNotifier(0);
   double _before = 0;

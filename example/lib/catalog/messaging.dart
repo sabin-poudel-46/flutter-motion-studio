@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'demo_kit.dart';
 import 'entry.dart';
@@ -17,15 +17,11 @@ final List<MotionEntry> messagingEntries = [
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.explicit,
-    summary:
-        'Three dots breathe while someone types, then the same bubble grows into what they wrote.',
-    approach:
-        'Dots and message share one bubble, so nothing is removed and re-added to the list. Each dot rests for half the cycle, which gives the wave a rhythm instead of a constant wobble. When the text arrives, the size eases from the tail corner and the content cross-fades inside it.',
+    summary: 'Three dots breathe while someone types, then the same bubble grows into what they wrote.',
+    approach: 'Dots and message share one bubble, so nothing is removed and re-added to the list. Each dot rests for half the cycle, which gives the wave a rhythm instead of a constant wobble. When the text arrives, the size eases from the tail corner and the content cross-fades inside it.',
     apis: ['AnimatedSize', 'AnimatedSwitcher', 'CustomPainter', 'SpringCurve'],
-    performance:
-        'The dots repaint on their own. The loop stops as soon as there is a message.',
-    accessibility:
-        'Announces Typing while waiting. Reduced motion shows still dots and swaps at once.',
+    performance: 'The dots repaint on their own. The loop stops as soon as there is a message.',
+    accessibility: 'Announces Typing while waiting. Reduced motion shows still dots and swaps at once.',
     keywords: ['chat', 'typing', 'indicator', 'message', 'bubble'],
     hint: 'Let the message arrive',
     loops: true,
@@ -101,20 +97,16 @@ GestureDetector(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Hold to record with a live waveform. Slide left to throw it away, or up to lock and talk hands-free.',
-    approach:
-        'A long-press recogniser with a short delay owns the gesture, so it wins inside scrolling chats. One ticker samples the level you provide, smooths it, and slides the waveform continuously between samples. The button follows whichever axis the finger commits to and swells with the voice.',
+    summary: 'Hold to record with a live waveform. Slide left to throw it away, or up to lock and talk hands-free.',
+    approach: 'A long-press recogniser with a short delay owns the gesture, so it wins inside scrolling chats. One ticker samples the level you provide, smooths it, and slides the waveform continuously between samples. The button follows whichever axis the finger commits to and swells with the voice.',
     apis: [
       'RawGestureDetector',
       'LongPressGestureRecognizer',
       'Ticker',
       'SpringOffsetBuilder',
     ],
-    performance:
-        'Only the waveform, clock and button listen to the ticker. It runs while recording and at no other time.',
-    accessibility:
-        'With a screen reader a tap records hands-free and a second tap sends, so no holding or sliding is needed.',
+    performance: 'Only the waveform, clock and button listen to the ticker. It runs while recording and at no other time.',
+    accessibility: 'With a screen reader a tap records hands-free and a second tap sends, so no holding or sliding is needed.',
     keywords: ['audio', 'microphone', 'voice note', 'chat', 'waveform'],
     hint: 'Hold the microphone, slide left or up',
     knobs: const [
@@ -209,20 +201,16 @@ VoiceRecorder(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Hold a message and a bar of faces springs open. Slide across to choose, let go, and it lands on the bubble.',
-    approach:
-        'The bar lives in an OverlayPortal tied to the message, so no list or clip can cut it off. The hold that opened it keeps tracking the finger, and the face beneath rises clear of it. Lifting without choosing leaves the bar open for a tap.',
+    summary: 'Hold a message and a bar of faces springs open. Slide across to choose, let go, and it lands on the bubble.',
+    approach: 'The bar lives in an OverlayPortal tied to the message, so no list or clip can cut it off. The hold that opened it keeps tracking the finger, and the face beneath rises clear of it. Lifting without choosing leaves the bar open for a tap.',
     apis: [
       'OverlayPortal',
       'CompositedTransformFollower',
       'GestureDetector.onLongPressMoveUpdate',
       'SpringBuilder',
     ],
-    performance:
-        'The overlay exists only while the bar is visible. Faces are transformed, not laid out again.',
-    accessibility:
-        'Each reaction is a custom action on the message itself, so the overlay is never required.',
+    performance: 'The overlay exists only while the bar is visible. Faces are transformed, not laid out again.',
+    accessibility: 'Each reaction is a custom action on the message itself, so the overlay is never required.',
     keywords: ['emoji', 'like', 'react', 'chat', 'social', 'long press'],
     hint: 'Hold the message and slide',
     knobs: const [
@@ -305,10 +293,8 @@ ReactionPicker(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.explicit,
-    summary:
-        'A clock closes into a tick, a second tick is drawn beside it, and colour passes from one to the other when the message is read.',
-    approach:
-        'Status is a single number from 0 to 3, and every stroke is a slice of it. If a message jumps from sending to read, the number runs through all the steps, so nothing is skipped. Failure is a separate value that can interrupt at any point.',
+    summary: 'A clock closes into a tick, a second tick is drawn beside it, and colour passes from one to the other when the message is read.',
+    approach: 'Status is a single number from 0 to 3, and every stroke is a slice of it. If a message jumps from sending to read, the number runs through all the steps, so nothing is skipped. Failure is a separate value that can interrupt at any point.',
     apis: ['PathMetric.extractPath', 'TweenAnimationBuilder', 'CustomPainter'],
     performance:
         'Small enough for every row of a chat. It ticks only while sending.',
@@ -390,20 +376,16 @@ GestureDetector(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.explicit,
-    summary:
-        'Stories advance on their own. Tap either side to move, or hold to pause and clear the interface.',
-    approach:
-        'One controller is the clock for the current story and its completion moves to the next. Holding stops the controller where it is, so no timer can drift out of step with the bar. The incoming story settles from slightly larger while it fades in.',
+    summary: 'Stories advance on their own. Tap either side to move, or hold to pause and clear the interface.',
+    approach: 'One controller is the clock for the current story and its completion moves to the next. Holding stops the controller where it is, so no timer can drift out of step with the bar. The incoming story settles from slightly larger while it fades in.',
     apis: [
       'AnimationController',
       'AnimatedSwitcher',
       'GestureDetector',
       'CustomPainter',
     ],
-    performance:
-        'The bars repaint in their own layer. Stories are built only when shown.',
-    accessibility:
-        'Behaves as an adjustable control: swipe up or down to change story. Under reduced motion nothing advances until asked.',
+    performance: 'The bars repaint in their own layer. Stories are built only when shown.',
+    accessibility: 'Behaves as an adjustable control: swipe up or down to change story. Under reduced motion nothing advances until asked.',
     keywords: ['stories', 'status', 'social', 'progress', 'reel'],
     hint: 'Tap a side, or hold',
     fullBleed: true,

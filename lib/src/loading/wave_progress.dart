@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -50,8 +50,7 @@ class WaveProgress extends StatefulWidget {
   State<WaveProgress> createState() => _WaveProgressState();
 }
 
-class _WaveProgressState extends State<WaveProgress>
-    with TickerProviderStateMixin {
+class _WaveProgressState extends State<WaveProgress> with MotionTickers {
   late final AnimationController _wave = AnimationController(
     vsync: this,
     duration: widget.period,

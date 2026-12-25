@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 
 import '../core/clock.dart';
+import '../core/motion.dart';
 import '../core/shading.dart';
 
 /// Ink that blooms in still water.
@@ -65,8 +66,7 @@ class _InkDrop {
   double age;
 }
 
-class _InkWaterState extends State<InkWater>
-    with SingleTickerProviderStateMixin, SceneClock {
+class _InkWaterState extends State<InkWater> with MotionTickers, SceneClock {
   final List<_InkDrop> _drops = [];
   int _count = 0;
   Size _size = Size.zero;

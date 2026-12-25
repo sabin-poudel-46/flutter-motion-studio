@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'demo_kit.dart';
 import 'entry.dart';
@@ -17,15 +17,11 @@ final List<MotionEntry> touchEntries = [
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Draw in the dark with light. Ribbons glow, shed sparks and slowly cool, and every finger has its own.',
-    approach:
-        'A stroke is filled in along a curve between the reported points, wider where the finger was slow. It is drawn as three strips that fade out sideways: halo, colour and a white heart, all added together. Points carry their age, so a ribbon cools from its beginning.',
+    summary: 'Draw in the dark with light. Ribbons glow, shed sparks and slowly cool, and every finger has its own.',
+    approach: 'A stroke is filled in along a curve between the reported points, wider where the finger was slow. It is drawn as three strips that fade out sideways: halo, colour and a white heart, all added together. Points carry their age, so a ribbon cools from its beginning.',
     apis: ['Canvas.drawVertices', 'BlendMode.plus', 'Listener', 'Ticker'],
-    performance:
-        'Three meshes per ribbon and no blur. The clock stops when everything has faded.',
-    accessibility:
-        'For play: do not put anything that matters behind it. With reduced motion strokes stay still until the next one.',
+    performance: 'Three meshes per ribbon and no blur. The clock stops when everything has faded.',
+    accessibility: 'For play: do not put anything that matters behind it. With reduced motion strokes stay still until the next one.',
     keywords: ['draw', 'trail', 'neon', 'multi-touch', 'glow', 'finger'],
     hint: 'Draw with one finger or several',
     fullBleed: true,
@@ -87,20 +83,16 @@ LightPainting(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Anything you put in it turns to rubber: pull, and it stretches and wobbles back.',
-    approach:
-        'A sheet of 361 knots, each tied to its neighbours and to its place by springs. A finger drags the knots around it along. The picture of the child is stretched over the sheet, and its slopes are lit as if it stood proud where it is pulled.',
+    summary: 'Anything you put in it turns to rubber: pull, and it stretches and wobbles back.',
+    approach: 'A sheet of 361 knots, each tied to its neighbours and to its place by springs. A finger drags the knots around it along. The picture of the child is stretched over the sheet, and its slopes are lit as if it stood proud where it is pulled.',
     apis: [
       'Canvas.drawVertices',
       'ImageShader',
       'OffsetLayer.toImageSync',
       'Ticker',
     ],
-    performance:
-        'The child is captured once per pull, not per frame. The springs are solved four times a frame. At rest the child is painted as usual and nothing runs.',
-    accessibility:
-        'The child keeps its gestures and semantics. With reduced motion it follows the finger and returns without wobbling.',
+    performance: 'The child is captured once per pull, not per frame. The springs are solved four times a frame. At rest the child is painted as usual and nothing runs.',
+    accessibility: 'The child keeps its gestures and semantics. With reduced motion it follows the finger and returns without wobbling.',
     keywords: ['rubber', 'mesh', 'warp', 'jelly', 'squash', 'image', 'cloth'],
     hint: 'Pull the picture and let go',
     fullBleed: true,
@@ -155,15 +147,12 @@ ElasticPicture(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Strum across the strings: each bends, slips off the finger, and rings with light until it is still.',
-    approach:
-        'A held string is two lines meeting under the finger. Let go, it swings in the first three ways a real string can, mixed by where it was plucked, slowed down so that you can see it. The soft shape around it is the blur of the whole swing.',
+    summary: 'Strum across the strings: each bends, slips off the finger, and rings with light until it is still.',
+    approach: 'A held string is two lines meeting under the finger. Let go, it swings in the first three ways a real string can, mixed by where it was plucked, slowed down so that you can see it. The soft shape around it is the blur of the whole swing.',
     apis: ['CustomPainter', 'Listener', 'MaskFilter.blur', 'Ticker'],
     performance:
         'Only ringing strings have a blur. The clock stops when all are still.',
-    accessibility:
-        'Silent by itself. Give people another way to do what a string does. With reduced motion a touched string lights up without swinging.',
+    accessibility: 'Silent by itself. Give people another way to do what a string does. With reduced motion a touched string lights up without swinging.',
     keywords: ['music', 'instrument', 'guitar', 'pluck', 'vibration', 'strum'],
     hint: 'Strum the strings',
     fullBleed: true,

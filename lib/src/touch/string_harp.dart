@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart';
 
 import '../core/clock.dart';
+import '../core/motion.dart';
 
 /// Strings that can be plucked and strummed.
 ///
@@ -64,7 +65,7 @@ class _Cord {
 }
 
 class _StringHarpState extends State<StringHarp>
-    with SingleTickerProviderStateMixin, SceneClock {
+    with MotionTickers, SceneClock {
   late List<_Cord> _cords = List.generate(widget.strings, (_) => _Cord());
   final Map<int, Offset> _fingers = {};
   Size _size = Size.zero;

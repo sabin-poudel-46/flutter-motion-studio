@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart';
 
 import '../core/clock.dart';
+import '../core/motion.dart';
 import '../core/shading.dart';
 
 /// Puts a sheet of water over any widget.
@@ -56,7 +57,7 @@ class _Drop {
 }
 
 class _WaterRippleState extends State<WaterRipple>
-    with SingleTickerProviderStateMixin, SceneClock {
+    with MotionTickers, SceneClock {
   final List<_Drop> _drops = [];
   Uniforms? _uniforms;
   Offset? _last;

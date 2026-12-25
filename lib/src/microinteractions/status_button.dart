@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -78,8 +78,7 @@ class StatusButton extends StatefulWidget {
   State<StatusButton> createState() => _StatusButtonState();
 }
 
-class _StatusButtonState extends State<StatusButton>
-    with TickerProviderStateMixin {
+class _StatusButtonState extends State<StatusButton> with MotionTickers {
   late final AnimationController _spin = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1100),

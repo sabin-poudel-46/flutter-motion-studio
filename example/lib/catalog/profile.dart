@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'demo_kit.dart';
 import 'entry.dart';
@@ -20,20 +20,16 @@ final List<MotionEntry> profileEntries = [
     category: _c,
     complexity: Complexity.simple,
     technique: Technique.explicit,
-    summary:
-        'The picture springs up, a gradient ring sweeps round it, and a badge lands last.',
-    approach:
-        'Three overlapping intervals on one controller. The ring rotates as it is drawn, so its start point travels as well as its end.',
+    summary: 'The picture springs up, a gradient ring sweeps round it, and a badge lands last.',
+    approach: 'Three overlapping intervals on one controller. The ring rotates as it is drawn, so its start point travels as well as its end.',
     apis: [
       'AnimationController',
       'Interval',
       'SweepGradient',
       'ScaleTransition',
     ],
-    performance:
-        'Transitions drive the picture and badge without rebuilds. The ring is one arc.',
-    accessibility:
-        'Reduced motion shows the finished avatar. Give the picture its own semantic label.',
+    performance: 'Transitions drive the picture and badge without rebuilds. The ring is one arc.',
+    accessibility: 'Reduced motion shows the finished avatar. Give the picture its own semantic label.',
     replayOnTune: true,
     curve: SpringCurve(),
     curveName: 'SpringCurve()',
@@ -78,15 +74,11 @@ AvatarReveal(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Tap an avatar to grow it into a portrait. Drag the portrait anywhere to throw it back where it came from.',
-    approach:
-        'A PopupRoute carries the avatar on the overlay. Its rectangle and corner radius run from circle to rounded square on a spring, and the drag offset is added on top, so closing mid-drag returns in a straight line.',
+    summary: 'Tap an avatar to grow it into a portrait. Drag the portrait anywhere to throw it back where it came from.',
+    approach: 'A PopupRoute carries the avatar on the overlay. Its rectangle and corner radius run from circle to rounded square on a spring, and the drag offset is added on top, so closing mid-drag returns in a straight line.',
     apis: ['PopupRoute', 'Rect.lerp', 'ClipRRect', 'GestureDetector'],
-    performance:
-        'One clipped child moves on the overlay. The original keeps its layout slot, so the page never reflows.',
-    accessibility:
-        'Announced as a button with an image role. The barrier has a close label, and system back works.',
+    performance: 'One clipped child moves on the overlay. The original keeps its layout slot, so the page never reflows.',
+    accessibility: 'Announced as a button with an image role. The barrier has a close label, and system back works.',
     curve: SpringCurve(damping: 0.78),
     curveName: 'SpringCurve(damping: 0.78)',
     keywords: ['photo viewer', 'zoom', 'collapse', 'hero'],
@@ -167,15 +159,11 @@ ExpandableAvatar(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Cover, avatar and name fold into a compact app bar as the page scrolls, tracking the finger exactly.',
-    approach:
-        'A pinned SliverPersistentHeader maps its shrink offset to a 0 to 1 value, and every position, size and opacity is a lerp of it. There is no controller, so nothing can drift out of sync with the scroll.',
+    summary: 'Cover, avatar and name fold into a compact app bar as the page scrolls, tracking the finger exactly.',
+    approach: 'A pinned SliverPersistentHeader maps its shrink offset to a 0 to 1 value, and every position, size and opacity is a lerp of it. There is no controller, so nothing can drift out of sync with the scroll.',
     apis: ['SliverPersistentHeaderDelegate', 'CustomScrollView', 'lerpDouble'],
-    performance:
-        'Only the header rebuilds during scroll. The cover is clipped, not resized, so images are not resampled.',
-    accessibility:
-        'The motion is the scroll itself and is safe under reduced motion. The parallax on the cover is removed.',
+    performance: 'Only the header rebuilds during scroll. The cover is clipped, not resized, so images are not resampled.',
+    accessibility: 'The motion is the scroll itself and is safe under reduced motion. The parallax on the cover is removed.',
     keywords: ['sliver', 'app bar', 'cover', 'scroll'],
     hint: 'Scroll the page',
     fullBleed: true,
@@ -274,20 +262,16 @@ CustomScrollView(
     category: _c,
     complexity: Complexity.simple,
     technique: Technique.implicit,
-    summary:
-        'Fill, border, width, icon and label all change in one move, and the button gives a little under the finger.',
-    approach:
-        'AnimatedContainer handles the surface and AnimatedSize the width. Outgoing text is positioned absolutely during the swap, so it cannot hold the old width open. The press uses a spring that keeps its velocity if you tap repeatedly.',
+    summary: 'Fill, border, width, icon and label all change in one move, and the button gives a little under the finger.',
+    approach: 'AnimatedContainer handles the surface and AnimatedSize the width. Outgoing text is positioned absolutely during the swap, so it cannot hold the old width open. The press uses a spring that keeps its velocity if you tap repeatedly.',
     apis: [
       'AnimatedContainer',
       'AnimatedSize',
       'AnimatedSwitcher',
       'SpringSimulation',
     ],
-    performance:
-        'Implicit animations only; idle buttons cost nothing. Safe to use in every row of a list.',
-    accessibility:
-        'Exposed as a toggle with its current label. The 48 px default height meets touch target guidance.',
+    performance: 'Implicit animations only; idle buttons cost nothing. Safe to use in every row of a list.',
+    accessibility: 'Exposed as a toggle with its current label. The 48 px default height meets touch target guidance.',
     curve: MotionCurves.enter,
     curveName: 'MotionCurves.enter',
     keywords: ['subscribe', 'unfollow', 'toggle'],
@@ -351,15 +335,11 @@ FollowButton(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.implicit,
-    summary:
-        'Digits roll to their new value one column after another, with soft edges as they pass.',
-    approach:
-        'Each digit is its own TweenAnimationBuilder over a position on a virtual wheel. Columns are keyed by place value, so the units column stays the units column when the number grows a digit.',
+    summary: 'Digits roll to their new value one column after another, with soft edges as they pass.',
+    approach: 'Each digit is its own TweenAnimationBuilder over a position on a virtual wheel. Columns are keyed by place value, so the units column stays the units column when the number grows a digit.',
     apis: ['TweenAnimationBuilder', 'ShaderMask', 'FontFeature.tabularFigures'],
-    performance:
-        'Each column draws at most two glyphs. The ShaderMask creates one small layer per digit.',
-    accessibility:
-        'The whole number is announced once; individual digits are hidden from semantics.',
+    performance: 'Each column draws at most two glyphs. The ShaderMask creates one small layer per digit.',
+    accessibility: 'The whole number is announced once; individual digits are hidden from semantics.',
     curve: MotionCurves.enter,
     curveName: 'MotionCurves.enter',
     replayOnTune: true,
@@ -430,20 +410,16 @@ RollingCounter(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'A locked medal rattles, spins one and a half turns to its earned face, throws off rays and catches the light.',
-    approach:
-        'Rattle, spin, lift, rays and shine are intervals of one controller. The visible face is chosen from the sign of the cosine of the angle, which also decides when to mirror the reverse side.',
+    summary: 'A locked medal rattles, spins one and a half turns to its earned face, throws off rays and catches the light.',
+    approach: 'Rattle, spin, lift, rays and shine are intervals of one controller. The visible face is chosen from the sign of the cosine of the angle, which also decides when to mirror the reverse side.',
     apis: [
       'Matrix4.rotateY',
       'AnimationController',
       'CustomPainter',
       'ShaderMask',
     ],
-    performance:
-        'Two painters under one AnimatedBuilder for under two seconds. The shine mask exists only while it crosses.',
-    accessibility:
-        'Announces the achievement name and whether it is locked. Reduced motion swaps the face directly.',
+    performance: 'Two painters under one AnimatedBuilder for under two seconds. The shine mask exists only while it crosses.',
+    accessibility: 'Announces the achievement name and whether it is locked. Reduced motion swaps the face directly.',
     keywords: ['badge', 'medal', 'reward', 'gamification', '3d'],
     hint: 'Unlock it',
     knobs: const [
@@ -508,15 +484,11 @@ AchievementBadge(
     category: _c,
     complexity: Complexity.simple,
     technique: Technique.implicit,
-    summary:
-        'A gradient ring sweeps to its value with a lit leading cap, and the centre counts along with it.',
-    approach:
-        'TweenAnimationBuilder moves from the current value to the next. The gradient is remapped to the visible arc on each frame, so the tip always has the brightest colour.',
+    summary: 'A gradient ring sweeps to its value with a lit leading cap, and the centre counts along with it.',
+    approach: 'TweenAnimationBuilder moves from the current value to the next. The gradient is remapped to the visible arc on each frame, so the tip always has the brightest colour.',
     apis: ['TweenAnimationBuilder', 'CustomPainter', 'SweepGradient'],
-    performance:
-        'A single CustomPaint. The blurred cap shadow is small and only drawn above zero.',
-    accessibility:
-        'Reports a label and percentage. The animated centre is hidden from semantics so it is not read while counting.',
+    performance: 'A single CustomPaint. The blurred cap shadow is small and only drawn above zero.',
+    accessibility: 'Reports a label and percentage. The animated centre is hidden from semantics so it is not read while counting.',
     curve: MotionCurves.move,
     curveName: 'MotionCurves.move',
     replayOnTune: true,
@@ -594,19 +566,15 @@ ProgressRing(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.implicit,
-    summary:
-        'Profile details turn into a form where they stand. Fields grow around the text, which does not move a pixel out of line.',
-    approach:
-        'Each row always contains the same TextField, read-only until editing starts. Only the surrounding container animates, with every row delayed a little more than the last.',
+    summary: 'Profile details turn into a form where they stand. Fields grow around the text, which does not move a pixel out of line.',
+    approach: 'Each row always contains the same TextField, read-only until editing starts. Only the surrounding container animates, with every row delayed a little more than the last.',
     apis: [
       'AnimatedContainer',
       'AnimatedDefaultTextStyle',
       'TextField.readOnly',
     ],
-    performance:
-        'Rows relayout as their padding changes. Fine for a dozen fields; split longer forms.',
-    accessibility:
-        'Fields keep their labels in both modes and only accept focus while editing.',
+    performance: 'Rows relayout as their padding changes. Fine for a dozen fields; split longer forms.',
+    accessibility: 'Fields keep their labels in both modes and only accept focus while editing.',
     keywords: ['form', 'edit profile', 'inline'],
     hint: 'Press Edit',
     fullBleed: true,
@@ -699,15 +667,11 @@ InlineEditMorph(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.explicit,
-    summary:
-        'Online pulses, away wanes to a crescent, busy opens a bar and offline hollows out, each morphing into the next.',
-    approach:
-        'The dot is a circle with up to three shapes subtracted from it through Path.combine. Each cut-out has its own implicit amount, so any state can blend into any other. A controller runs only for the online pulse.',
+    summary: 'Online pulses, away wanes to a crescent, busy opens a bar and offline hollows out, each morphing into the next.',
+    approach: 'The dot is a circle with up to three shapes subtracted from it through Path.combine. Each cut-out has its own implicit amount, so any state can blend into any other. A controller runs only for the online pulse.',
     apis: ['Path.combine', 'TweenAnimationBuilder', 'AnimationController'],
-    performance:
-        'Path operations on circles are cheap at this size. The pulse ticker stops in every state but online.',
-    accessibility:
-        'Shape carries the meaning, so states are distinguishable without colour. The status name is the semantic label.',
+    performance: 'Path operations on circles are cheap at this size. The pulse ticker stops in every state but online.',
+    accessibility: 'Shape carries the meaning, so states are distinguishable without colour. The status name is the semantic label.',
     loops: true,
     keywords: ['status', 'online', 'away', 'busy', 'badge'],
     hint: 'Pick a status',
@@ -779,15 +743,11 @@ PresenceDot(
     category: _c,
     complexity: Complexity.simple,
     technique: Technique.implicit,
-    summary:
-        'Long text opens downward while the fade on its last line dissolves, so nothing pops in.',
-    approach:
-        'TextPainter measures the collapsed and full heights up front. One tween then drives the height and the strength of the gradient mask together. The text is laid out once at full height and never re-wraps.',
+    summary: 'Long text opens downward while the fade on its last line dissolves, so nothing pops in.',
+    approach: 'TextPainter measures the collapsed and full heights up front. One tween then drives the height and the strength of the gradient mask together. The text is laid out once at full height and never re-wraps.',
     apis: ['TextPainter', 'TweenAnimationBuilder', 'ShaderMask', 'OverflowBox'],
-    performance:
-        'Text is measured on layout changes only. The mask adds one layer the size of the paragraph.',
-    accessibility:
-        'Screen readers get the full text in both states. Text scaling is included in the measurement.',
+    performance: 'Text is measured on layout changes only. The mask adds one layer the size of the paragraph.',
+    accessibility: 'Screen readers get the full text in both states. Text scaling is included in the measurement.',
     curve: MotionCurves.move,
     curveName: 'MotionCurves.move',
     keywords: ['bio', 'expand', 'collapse', 'paragraph'],
@@ -828,20 +788,16 @@ ReadMoreText(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Throw the top card and it leaves at the speed of your finger while the pile rises to meet you.',
-    approach:
-        'Two unbounded controllers hold the card position. On release the finger velocity seeds a SpringSimulation, either off-screen or back to centre. The cards underneath are positioned from the same x value, so they follow the drag live.',
+    summary: 'Throw the top card and it leaves at the speed of your finger while the pile rises to meet you.',
+    approach: 'Two unbounded controllers hold the card position. On release the finger velocity seeds a SpringSimulation, either off-screen or back to centre. The cards underneath are positioned from the same x value, so they follow the drag live.',
     apis: [
       'AnimationController.unbounded',
       'SpringSimulation',
       'GestureDetector',
       'Transform.rotate',
     ],
-    performance:
-        'Each card has a RepaintBoundary, so a drag only recomposites. At most four cards are built.',
-    accessibility:
-        'Accept and reject are custom semantic actions, so the deck works without gestures.',
+    performance: 'Each card has a RepaintBoundary, so a drag only recomposites. At most four cards are built.',
+    accessibility: 'Accept and reject are custom semantic actions, so the deck works without gestures.',
     keywords: ['tinder', 'cards', 'stack', 'dating', 'throw'],
     hint: 'Throw the card left or right',
     knobs: const [

@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart';
 
 import '../core/clock.dart';
+import '../core/motion.dart';
 
 /// Two planets whose dance draws a rose.
 ///
@@ -63,7 +64,7 @@ class PlanetDance extends StatefulWidget {
 }
 
 class _PlanetDanceState extends State<PlanetDance>
-    with SingleTickerProviderStateMixin, SceneClock, StoryClock {
+    with MotionTickers, SceneClock, StoryClock {
   static const start = 1.7, close = 10.7;
 
   @override

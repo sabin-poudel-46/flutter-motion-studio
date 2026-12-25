@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'demo_kit.dart';
 import 'entry.dart';
@@ -42,20 +42,16 @@ final List<MotionEntry> dimensionEntries = [
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'A globe of evenly spaced dots with journeys arcing over it. Flick it and it keeps spinning.',
-    approach:
-        'Dots follow a Fibonacci spiral, which spaces them evenly with no crowding at the poles. They are projected with real perspective, far side first. Arcs take the shortest way over the sphere, lifted in the middle, and vanish exactly where the globe hides them.',
+    summary: 'A globe of evenly spaced dots with journeys arcing over it. Flick it and it keeps spinning.',
+    approach: 'Dots follow a Fibonacci spiral, which spaces them evenly with no crowding at the poles. They are projected with real perspective, far side first. Arcs take the shortest way over the sphere, lifted in the middle, and vanish exactly where the globe hides them.',
     apis: [
       'Canvas.drawRawAtlas',
       'GestureDetector',
       'Ticker',
       'RadialGradient',
     ],
-    performance:
-        'All dots are two draw calls, whatever their number. Without spin and routes the clock stops once it has settled.',
-    accessibility:
-        'Announced as an image: describe your data in semanticLabel. With reduced motion it only turns with the finger.',
+    performance: 'All dots are two draw calls, whatever their number. Without spin and routes the clock stops once it has settled.',
+    accessibility: 'Announced as an image: describe your data in semanticLabel. With reduced motion it only turns with the finger.',
     keywords: [
       'world',
       'planet',
@@ -126,15 +122,11 @@ DotGlobe(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'A glossy tube tied into a mathematical knot. Ask for a different knot and it retraces itself.',
-    approach:
-        'The tube follows a torus knot. A frame carried along the curve keeps it from twisting. Each corner is lit with a soft and a sharp highlight, faces turned away are dropped and the rest are drawn from back to front as one mesh.',
+    summary: 'A glossy tube tied into a mathematical knot. Ask for a different knot and it retraces itself.',
+    approach: 'The tube follows a torus knot. A frame carried along the curve keeps it from twisting. Each corner is lit with a soft and a sharp highlight, faces turned away are dropped and the rest are drawn from back to front as one mesh.',
     apis: ['Canvas.drawVertices', 'Vertices.raw', 'GestureDetector', 'Ticker'],
-    performance:
-        '4,160 corners are lit on the CPU each frame. One or two on screen is fine, a list of them is not. Without idle spin it stops when settled.',
-    accessibility:
-        'Decorative unless labelled. With reduced motion it only turns with the finger and changes knot at once.',
+    performance: '4,160 corners are lit on the CPU each frame. One or two on screen is fine, a list of them is not. Without idle spin it stops when settled.',
+    accessibility: 'Decorative unless labelled. With reduced motion it only turns with the finger and changes knot at once.',
     keywords: ['torus', 'tube', '3d', 'loop', 'abstract', 'glossy', 'infinity'],
     hint: 'Turn it, or tie another',
     fullBleed: true,
@@ -229,13 +221,10 @@ GestureDetector(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Blocks seen from a corner heave like the sea. Tap to drop something in and watch the ring run out.',
-    approach:
-        'Three slow waves set the height of every block, and each tap adds a ring that spreads and dies. Height also picks the colour of the top; the sides are darker shades of it that sink into shadow. The tap is turned back into a place on the ground by undoing the projection.',
+    summary: 'Blocks seen from a corner heave like the sea. Tap to drop something in and watch the ring run out.',
+    approach: 'Three slow waves set the height of every block, and each tap adds a ring that spreads and dies. Height also picks the colour of the top; the sides are darker shades of it that sink into shadow. The tap is turned back into a place on the ground by undoing the projection.',
     apis: ['Canvas.drawVertices', 'Vertices.raw', 'Ticker', 'Listener'],
-    performance:
-        'One mesh with six triangles per block, already in the right order, so nothing is sorted. The clock stops when speed is zero and the rings are gone.',
+    performance: 'One mesh with six triangles per block, already in the right order, so nothing is sorted. The clock stops when speed is zero and the rings are gone.',
     accessibility: 'Decorative. With reduced motion the swell stands still.',
     keywords: ['isometric', 'cubes', 'wave', 'grid', 'terrain', '3d', 'ripple'],
     hint: 'Tap the field',

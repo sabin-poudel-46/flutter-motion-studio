@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'demo_kit.dart';
 import 'entry.dart';
@@ -18,15 +18,12 @@ final List<MotionEntry> assistantEntries = [
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'One soft body, four moods. It draws in while listening, turns over while thinking and pushes out while speaking.',
-    approach:
-        'Each state has a weight and all four ease towards the current one, so there is no moment of switching. Direction carries the meaning: rings travel inwards when you speak and outwards when it does. The outline is a smooth curve through ten moving points.',
+    summary: 'One soft body, four moods. It draws in while listening, turns over while thinking and pushes out while speaking.',
+    approach: 'Each state has a weight and all four ease towards the current one, so there is no moment of switching. Direction carries the meaning: rings travel inwards when you speak and outwards when it does. The outline is a smooth curve through ten moving points.',
     apis: ['Ticker', 'Path.cubicTo', 'RadialGradient', 'Canvas.clipPath'],
     performance:
         'Four gradients and one path per frame. No blur and no shader files.',
-    accessibility:
-        'Announces each state in words. Reduced motion shows a still orb, so pair it with a visible label.',
+    accessibility: 'Announces each state in words. Reduced motion shows a still orb, so pair it with a visible label.',
     keywords: ['ai', 'voice', 'siri', 'assistant', 'chatbot', 'audio', 'blob'],
     hint: 'Move through the conversation',
     loops: true,
@@ -108,15 +105,11 @@ GestureDetector(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Chunks land in bursts, yet words come into view one by one at an even pace.',
-    approach:
-        'Arriving words join a queue. A ticker lets them in at a steady rate that rises when the queue is long, so display never falls far behind. Words that have settled are merged into one span, which keeps long answers cheap.',
+    summary: 'Chunks land in bursts, yet words come into view one by one at an even pace.',
+    approach: 'Arriving words join a queue. A ticker lets them in at a steady rate that rises when the queue is long, so display never falls far behind. Words that have settled are merged into one span, which keeps long answers cheap.',
     apis: ['Ticker', 'Text.rich', 'WidgetSpan', 'RegExp'],
-    performance:
-        'Rebuilds one Text per frame while words arrive. Split very long answers into paragraphs.',
-    accessibility:
-        'The full text is exposed at once and announced when complete, not word by word.',
+    performance: 'Rebuilds one Text per frame while words arrive. Split very long answers into paragraphs.',
+    accessibility: 'The full text is exposed at once and announced when complete, not word by word.',
     keywords: ['ai', 'chatgpt', 'llm', 'token', 'typing', 'chat', 'markdown'],
     hint: 'Ask again',
     knobs: const [
@@ -178,10 +171,8 @@ GestureDetector(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.explicit,
-    summary:
-        'A plan works itself off. Each spinner closes into a tick, a line runs down, and the next step opens up.',
-    approach:
-        'The spinning arc grows into a full ring as a step ends, so the mark you were watching becomes the result. The line starts only then, handing over to the next step. All spinners share one controller, which stops when nothing is running.',
+    summary: 'A plan works itself off. Each spinner closes into a tick, a line runs down, and the next step opens up.',
+    approach: 'The spinning arc grows into a full ring as a step ends, so the mark you were watching becomes the result. The line starts only then, handing over to the next step. All spinners share one controller, which stops when nothing is running.',
     apis: [
       'TweenAnimationBuilder',
       'CustomPainter',
@@ -189,8 +180,7 @@ GestureDetector(
       'AnimatedOpacity',
     ],
     performance: 'One ticker for the whole list, whatever its length.',
-    accessibility:
-        'Each step reads its status, and running or failed steps are announced.',
+    accessibility: 'Each step reads its status, and running or failed steps are announced.',
     keywords: [
       'ai',
       'agent',

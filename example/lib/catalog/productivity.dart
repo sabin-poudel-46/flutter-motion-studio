@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'demo_kit.dart';
 import 'entry.dart';
@@ -15,20 +15,16 @@ final List<MotionEntry> productivityEntries = [
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Pull up and the month folds down to the week you are in. Pull down and it opens again, right under your finger.',
-    approach:
-        'One unbounded controller holds how open it is. A drag writes to it directly; letting go hands its speed to a spring. The chosen week only slides, while the others fade in order of distance, so your day never disappears.',
+    summary: 'Pull up and the month folds down to the week you are in. Pull down and it opens again, right under your finger.',
+    approach: 'One unbounded controller holds how open it is. A drag writes to it directly; letting go hands its speed to a spring. The chosen week only slides, while the others fade in order of distance, so your day never disappears.',
     apis: [
       'AnimationController.unbounded',
       'SpringSimulation',
       'GestureDetector',
       'ClipRect',
     ],
-    performance:
-        'At most six rows. The height animates, so keep heavy content below it in its own RepaintBoundary.',
-    accessibility:
-        'The handle is a button, so no drag is needed. Hidden weeks are hidden from screen readers too.',
+    performance: 'At most six rows. The height animates, so keep heavy content below it in its own RepaintBoundary.',
+    accessibility: 'The handle is a button, so no drag is needed. Hidden weeks are hidden from screen readers too.',
     keywords: [
       'month',
       'week',
@@ -105,17 +101,14 @@ FoldingCalendar(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Hold a row to lift it. It leans as you move, the rest step aside, and it settles where you let go.',
-    approach:
-        'The held row sits exactly under the finger while every other row has a spring to its slot. Slots are recomputed as you cross a neighbour. On release the held row joins the same system, so the drop is just one more spring.',
+    summary: 'Hold a row to lift it. It leans as you move, the rest step aside, and it settles where you let go.',
+    approach: 'The held row sits exactly under the finger while every other row has a spring to its slot. Slots are recomputed as you cross a neighbour. On release the held row joins the same system, so the drop is just one more spring.',
     apis: [
       'GestureDetector.onLongPress',
       'SpringSimulation',
       'CustomSemanticsAction',
     ],
-    performance:
-        'For lists of up to a few dozen rows. It lays out all of them; use ReorderableListView for long lists.',
+    performance: 'For lists of up to a few dozen rows. It lays out all of them; use ReorderableListView for long lists.',
     accessibility: 'Move up and Move down are offered as actions on each row.',
     keywords: ['drag', 'sort', 'list', 'tasks', 'priority', 'todo'],
     hint: 'Hold a row and move it',
@@ -218,13 +211,10 @@ SpringReorder(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Wind it up like a kitchen timer. It clicks into the nearest minute, runs down, and shivers when time is up.',
-    approach:
-        'The controller holds minutes left and animates to zero in real time, so the drawing and the clock are one thing. Dragging adds up small turns instead of reading an absolute angle, which is why passing twelve o\'clock never jumps.',
+    summary: 'Wind it up like a kitchen timer. It clicks into the nearest minute, runs down, and shivers when time is up.',
+    approach: 'The controller holds minutes left and animates to zero in real time, so the drawing and the clock are one thing. Dragging adds up small turns instead of reading an absolute angle, which is why passing twelve o\'clock never jumps.',
     apis: ['AnimationController.animateTo', 'GestureDetector', 'CustomPainter'],
-    performance:
-        'Repaints each frame while running. For long sessions wrap it in a RepaintBoundary.',
+    performance: 'Repaints each frame while running. For long sessions wrap it in a RepaintBoundary.',
     accessibility:
         'A slider in whole minutes, with the time also shown as digits.',
     keywords: ['pomodoro', 'timer', 'countdown', 'clock', 'knob'],
@@ -292,15 +282,11 @@ FocusDial(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Three tongues of flame flicker out of step, leap when the streak grows and go out in a curl of smoke.',
-    approach:
-        'Each tongue is a closed curve whose tip sways on two sine waves of its own. Heat, leap and smoke are three decaying values that any change can push, so relighting it while it dies simply turns the fire round.',
+    summary: 'Three tongues of flame flicker out of step, leap when the streak grows and go out in a curl of smoke.',
+    approach: 'Each tongue is a closed curve whose tip sways on two sine waves of its own. Heat, leap and smoke are three decaying values that any change can push, so relighting it while it dies simply turns the fire round.',
     apis: ['Ticker', 'Path.cubicTo', 'CustomPainter', 'AnimatedSwitcher'],
-    performance:
-        'Three vector paths, no blur or shader. It sleeps when the fire is out.',
-    accessibility:
-        'Reads days and whether the streak is alive. Reduced motion shows a still flame.',
+    performance: 'Three vector paths, no blur or shader. It sleeps when the fire is out.',
+    accessibility: 'Reads days and whether the streak is alive. Reduced motion shows a still flame.',
     keywords: ['fire', 'habit', 'daily', 'duolingo', 'motivation'],
     hint: 'Add a day, or break the streak',
     loops: true,

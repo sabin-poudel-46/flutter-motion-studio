@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -48,7 +48,7 @@ class WaxSeal extends StatefulWidget {
   State<WaxSeal> createState() => _WaxSealState();
 }
 
-class _WaxSealState extends State<WaxSeal> with TickerProviderStateMixin {
+class _WaxSealState extends State<WaxSeal> with MotionTickers {
   late final AnimationController _seal = AnimationController(
     vsync: this,
     duration: widget.sealDuration,

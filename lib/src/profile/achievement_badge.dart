@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -44,7 +44,7 @@ class AchievementBadge extends StatefulWidget {
 }
 
 class _AchievementBadgeState extends State<AchievementBadge>
-    with SingleTickerProviderStateMixin {
+    with MotionTickers {
   late final AnimationController _controller =
       AnimationController(
         vsync: this,

@@ -343,8 +343,7 @@ const componentProperties = <String, List<Property>>{
       'inks',
       'List<Color>',
       'Colours of successive drops.',
-      defaultValue:
-          '[Color(0xFF1B3A8C), Color(0xFFC72C48), Color(0xFF11806A), Color(0xFFE08A1E)]',
+      defaultValue: '[Color(0xFF1B3A8C), Color(0xFFC72C48), Color(0xFF11806A), Color(0xFFE08A1E)]',
     ),
     Property(
       'waterColor',
@@ -443,8 +442,7 @@ const componentProperties = <String, List<Property>>{
       'ringColors',
       'List<Color>',
       'Sweep gradient of the ring. Repeat the first colour last for no seam.',
-      defaultValue:
-          '[Color(0xFFFF7A59), Color(0xFFFFC46B), Color(0xFFE0529C), Color(0xFFFF7A59)]',
+      defaultValue: '[Color(0xFFFF7A59), Color(0xFFFFC46B), Color(0xFFE0529C), Color(0xFFFF7A59)]',
     ),
     Property(
       'badge',
@@ -769,8 +767,7 @@ const componentProperties = <String, List<Property>>{
       'colors',
       'Map<Presence, Color>',
       'Colour per status.',
-      defaultValue:
-          '{ Presence.online: Color(0xFF1FA971), Presence.away: Color(0xFFF0A020), Presence.busy: Color(0xFFE5484D), Presence.offline: Color(0xFF8A92A3), }',
+      defaultValue: '{ Presence.online: Color(0xFF1FA971), Presence.away: Color(0xFFF0A020), Presence.busy: Color(0xFFE5484D), Presence.offline: Color(0xFF8A92A3), }',
     ),
     Property(
       'duration',
@@ -952,8 +949,7 @@ const componentProperties = <String, List<Property>>{
       'labels',
       'Map<TransferPhase, String>',
       'Announced to screen readers for each phase.',
-      defaultValue:
-          '{ TransferPhase.idle: \'Ready to send\', TransferPhase.sending: \'Sending\', TransferPhase.success: \'Sent\', TransferPhase.failed: \'Transfer failed\', }',
+      defaultValue: '{ TransferPhase.idle: \'Ready to send\', TransferPhase.sending: \'Sending\', TransferPhase.success: \'Sent\', TransferPhase.failed: \'Transfer failed\', }',
     ),
   ],
   'WalletStack': [
@@ -1386,8 +1382,7 @@ const componentProperties = <String, List<Property>>{
       'colors',
       'List<Color>',
       'Colours from the hottest to the coolest.',
-      defaultValue:
-          '[Color(0xFFFFF1D0), Color(0xFFFFB057), Color(0xFFFF5B4A), Color(0xFF6E5BFF)]',
+      defaultValue: '[Color(0xFFFFF1D0), Color(0xFFFFB057), Color(0xFFFF5B4A), Color(0xFF6E5BFF)]',
     ),
     Property('intensity', 'double', 'Brightness.', defaultValue: '1'),
     Property('speed', 'double', 'Playback rate.', defaultValue: '1'),
@@ -2788,8 +2783,7 @@ const componentProperties = <String, List<Property>>{
       'burstColors',
       'List<Color>',
       'Colours of the burst dots.',
-      defaultValue:
-          '[Color(0xFFF0385C), Color(0xFFFFB02E), Color(0xFF5AA9E6), Color(0xFF7D6BF2)]',
+      defaultValue: '[Color(0xFFF0385C), Color(0xFFFFB02E), Color(0xFF5AA9E6), Color(0xFF7D6BF2)]',
     ),
     Property(
       'duration',
@@ -3253,8 +3247,7 @@ const componentProperties = <String, List<Property>>{
       'stones',
       'List<FlowStone>',
       'What the lines flow around.',
-      defaultValue:
-          '[FlowStone(Offset(0.63, 0.36), 0.21, Color(0xFFD9431E)), FlowStone(Offset(0.27, 0.71), 0.105, Color(0xFFE9A93A))]',
+      defaultValue: '[FlowStone(Offset(0.63, 0.36), 0.21, Color(0xFFD9431E)), FlowStone(Offset(0.27, 0.71), 0.105, Color(0xFFE9A93A))]',
     ),
     Property(
       'spacing',
@@ -3622,8 +3615,7 @@ const componentProperties = <String, List<Property>>{
       'labels',
       'Map<SaveState, String>',
       'Text for each state.',
-      defaultValue:
-          '{ SaveState.idle: \'No changes\', SaveState.saving: \'Saving…\', SaveState.saved: \'Saved\', SaveState.offline: \'Kept on this device\', SaveState.failed: \'Couldn’t save\', }',
+      defaultValue: '{ SaveState.idle: \'No changes\', SaveState.saving: \'Saving…\', SaveState.saved: \'Saved\', SaveState.offline: \'Kept on this device\', SaveState.failed: \'Couldn’t save\', }',
     ),
     Property(
       'retryLabel',
@@ -3968,8 +3960,7 @@ const componentProperties = <String, List<Property>>{
       'topColors',
       'List<Color>',
       'Colours of the tops from the lowest block to the highest.',
-      defaultValue:
-          '[Color(0xFF1C3AA9), Color(0xFF3E6BF2), Color(0xFFF6F1E4), Color(0xFFF2643D)]',
+      defaultValue: '[Color(0xFF1C3AA9), Color(0xFF3E6BF2), Color(0xFFF6F1E4), Color(0xFFF2643D)]',
     ),
     Property(
       'gap',
@@ -5074,8 +5065,7 @@ const componentProperties = <String, List<Property>>{
       'colors',
       'List<Color>',
       'Bar colours from weakest to strongest.',
-      defaultValue:
-          '[Color(0xFFE5484D), Color(0xFFF08A24), Color(0xFFE2B203), Color(0xFF1C9A62)]',
+      defaultValue: '[Color(0xFFE5484D), Color(0xFFF08A24), Color(0xFFE2B203), Color(0xFF1C9A62)]',
     ),
     Property(
       'labels',
@@ -5321,8 +5311,7 @@ const componentProperties = <String, List<Property>>{
       'colors',
       'List<Color>',
       'One drifting light per colour.',
-      defaultValue:
-          '[Color(0xFFFF7A59), Color(0xFFFFC46B), Color(0xFF5AA9E6), Color(0xFF7D6BF2)]',
+      defaultValue: '[Color(0xFFFF7A59), Color(0xFFFFC46B), Color(0xFF5AA9E6), Color(0xFF7D6BF2)]',
     ),
     Property(
       'backgroundColor',
@@ -5392,8 +5381,7 @@ const componentProperties = <String, List<Property>>{
       'labels',
       'Map<ScanPhase, String>',
       'Announced to screen readers for each phase.',
-      defaultValue:
-          '{ ScanPhase.idle: \'Touch the sensor\', ScanPhase.scanning: \'Reading fingerprint\', ScanPhase.accepted: \'Fingerprint accepted\', ScanPhase.rejected: \'Not recognised\', }',
+      defaultValue: '{ ScanPhase.idle: \'Touch the sensor\', ScanPhase.scanning: \'Reading fingerprint\', ScanPhase.accepted: \'Fingerprint accepted\', ScanPhase.rejected: \'Not recognised\', }',
     ),
   ],
   'FaceScanRing': [
@@ -5650,8 +5638,7 @@ const componentProperties = <String, List<Property>>{
       'colors',
       'List<Color>',
       'Paper colours.',
-      defaultValue:
-          '[Color(0xFFF0442E), Color(0xFFFFB02E), Color(0xFF2FA36B), Color(0xFF3657E0), Color(0xFFE77BB4)]',
+      defaultValue: '[Color(0xFFF0442E), Color(0xFFFFB02E), Color(0xFF2FA36B), Color(0xFF3657E0), Color(0xFFE77BB4)]',
     ),
     Property(
       'origin',
@@ -6122,8 +6109,7 @@ const componentProperties = <String, List<Property>>{
       'colors',
       'List<Color>',
       'Colours, one after another along a ribbon.',
-      defaultValue:
-          '[Color(0xFFFF5D73), Color(0xFFFFB347), Color(0xFF4FD6C2), Color(0xFF7B8CFF)]',
+      defaultValue: '[Color(0xFFFF5D73), Color(0xFFFFB347), Color(0xFF4FD6C2), Color(0xFF7B8CFF)]',
     ),
     Property('width', 'double', 'Width of a slow ribbon.', defaultValue: '15'),
     Property(
@@ -6175,8 +6161,7 @@ const componentProperties = <String, List<Property>>{
       'colors',
       'List<Color>',
       'Colours of ringing strings, from the first to the last.',
-      defaultValue:
-          '[Color(0xFFFF6B5E), Color(0xFFFFC35B), Color(0xFF5FD8B4), Color(0xFF6FA8FF)]',
+      defaultValue: '[Color(0xFFFF6B5E), Color(0xFFFFC35B), Color(0xFF5FD8B4), Color(0xFF6FA8FF)]',
     ),
     Property(
       'restColor',
@@ -6237,8 +6222,7 @@ const componentProperties = <String, List<Property>>{
       'labels',
       'Map<OrbState, String>',
       'Announced to screen readers for each state.',
-      defaultValue:
-          '{ OrbState.idle: \'Ready\', OrbState.listening: \'Listening\', OrbState.thinking: \'Thinking\', OrbState.speaking: \'Speaking\', }',
+      defaultValue: '{ OrbState.idle: \'Ready\', OrbState.listening: \'Listening\', OrbState.thinking: \'Thinking\', OrbState.speaking: \'Speaking\', }',
     ),
   ],
   'StreamingText': [
@@ -7410,8 +7394,7 @@ const componentProperties = <String, List<Property>>{
       'labels',
       'Map<BreathPhase, String>',
       'What to say in each phase.',
-      defaultValue:
-          '{ BreathPhase.inhale: \'Breathe in\', BreathPhase.hold: \'Hold\', BreathPhase.exhale: \'Breathe out\', BreathPhase.rest: \'Rest\', }',
+      defaultValue: '{ BreathPhase.inhale: \'Breathe in\', BreathPhase.hold: \'Hold\', BreathPhase.exhale: \'Breathe out\', BreathPhase.rest: \'Rest\', }',
     ),
     Property(
       'idleLabel',
@@ -7551,8 +7534,7 @@ const componentProperties = <String, List<Property>>{
       'colors',
       'List<Color>',
       'Colours row by row. The length must be a multiple of columns, with at least two rows.',
-      defaultValue:
-          '[Color(0xFF20314F), Color(0xFF3E5C76), Color(0xFFF2A65A), Color(0xFF7A2E4D), Color(0xFFE4572E), Color(0xFFF7D08A), Color(0xFF2A1A3E), Color(0xFF9C2F4F), Color(0xFFF08A4B)]',
+      defaultValue: '[Color(0xFF20314F), Color(0xFF3E5C76), Color(0xFFF2A65A), Color(0xFF7A2E4D), Color(0xFFE4572E), Color(0xFFF7D08A), Color(0xFF2A1A3E), Color(0xFF9C2F4F), Color(0xFFF08A4B)]',
     ),
     Property(
       'drift',

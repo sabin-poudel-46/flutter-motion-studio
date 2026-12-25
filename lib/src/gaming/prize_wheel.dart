@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -70,8 +70,7 @@ class PrizeWheel extends StatefulWidget {
 }
 
 /// Spins a [PrizeWheel].
-class PrizeWheelState extends State<PrizeWheel>
-    with SingleTickerProviderStateMixin {
+class PrizeWheelState extends State<PrizeWheel> with MotionTickers {
   late final AnimationController _spin =
       AnimationController(vsync: this, duration: widget.duration, value: 1)
         ..addListener(_tick)

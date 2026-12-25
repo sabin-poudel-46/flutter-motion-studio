@@ -5,6 +5,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 
 import '../core/clock.dart';
+import '../core/motion.dart';
 import '../core/noise.dart';
 import '../core/particles.dart';
 import '../core/space.dart';
@@ -77,7 +78,7 @@ class Genesis extends StatefulWidget {
 }
 
 class _GenesisState extends State<Genesis>
-    with SingleTickerProviderStateMixin, SceneClock, StoryClock {
+    with MotionTickers, SceneClock, StoryClock {
   static const _burst = 1.25, _gather = 3.1, _whole = 5.6, _leave = 8.4;
   static const _end = 11.2;
 
@@ -316,9 +317,8 @@ class _GenesisPainter extends CustomPainter {
           ..style = PaintingStyle.stroke
           ..strokeWidth = r * 0.05 * (1 - u)
           ..blendMode = BlendMode.plus
-          ..color = _heat(
-            0.3,
-          ).withValues(alpha: (0.6 * (1 - u) * power).clamp(0, 1)),
+          ..color = _heat(0.3)
+              .withValues(alpha: (0.6 * (1 - u) * power).clamp(0, 1)),
       );
     }
 
@@ -429,9 +429,8 @@ class _GenesisPainter extends CustomPainter {
         Path()..addPolygon([for (final i in face) corners[i].$1], true),
         Paint()
           ..blendMode = BlendMode.plus
-          ..color = _heat(
-            0.75 - 0.5 * pane,
-          ).withValues(alpha: (show * (0.035 + 0.3 * pane)).clamp(0, 1)),
+          ..color = _heat(0.75 - 0.5 * pane)
+              .withValues(alpha: (show * (0.035 + 0.3 * pane)).clamp(0, 1)),
       );
     }
     for (final (index, (a, b)) in scene._edges.indexed) {

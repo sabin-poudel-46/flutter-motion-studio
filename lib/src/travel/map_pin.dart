@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -58,7 +58,7 @@ class MapPin extends StatefulWidget {
   State<MapPin> createState() => _MapPinState();
 }
 
-class _MapPinState extends State<MapPin> with SingleTickerProviderStateMixin {
+class _MapPinState extends State<MapPin> with MotionTickers {
   late final AnimationController _drop = AnimationController(
     vsync: this,
     duration: widget.delay + widget.duration,

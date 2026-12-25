@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -44,8 +44,7 @@ class LiquidSwipe extends StatefulWidget {
   State<LiquidSwipe> createState() => _LiquidSwipeState();
 }
 
-class _LiquidSwipeState extends State<LiquidSwipe>
-    with TickerProviderStateMixin {
+class _LiquidSwipeState extends State<LiquidSwipe> with MotionTickers {
   /// Reveal progress, 0 at rest and 1 when the next page covers everything.
   late final AnimationController _progress = AnimationController.unbounded(
     vsync: this,

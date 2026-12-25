@@ -19,7 +19,7 @@ The thumb widens under your finger, crosses the track and squashes slightly agai
 This sample is compiled and mounted by the test suite.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
 
 class Example extends StatefulWidget {

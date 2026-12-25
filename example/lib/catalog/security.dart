@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_motion_studio/flutter_motion_studio.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'demo_kit.dart';
 import 'entry.dart';
@@ -15,10 +15,8 @@ final List<MotionEntry> securityEntries = [
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Ridges fill outwards while the sensor reads. They draw together into a tick, or shake and stay put.',
-    approach:
-        'It never decides anything. You set the phase from a real check, and scanning loops until you do. Each ridge is a path trimmed from its middle, which lets the same shapes fill, hold a moving highlight and withdraw to make room for the result.',
+    summary: 'Ridges fill outwards while the sensor reads. They draw together into a tick, or shake and stay put.',
+    approach: 'It never decides anything. You set the phase from a real check, and scanning loops until you do. Each ridge is a path trimmed from its middle, which lets the same shapes fill, hold a moving highlight and withdraw to make room for the result.',
     apis: [
       'PathMetric.extractPath',
       'CustomPainter',
@@ -26,8 +24,7 @@ final List<MotionEntry> securityEntries = [
       'Canvas.clipRect',
     ],
     performance: 'Five short paths. It ticks only while reading or resolving.',
-    accessibility:
-        'A live region announces each phase, including rejection. Results differ in shape as well as colour.',
+    accessibility: 'A live region announces each phase, including rejection. Results differ in shape as well as colour.',
     keywords: ['biometric', 'touch id', 'unlock', 'authentication', 'sensor'],
     hint: 'Start reading, then answer',
     knobs: const [
@@ -116,10 +113,8 @@ GestureDetector(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Marks around a face light up in each direction you look. When the scan is confirmed they join into one ring.',
-    approach:
-        'You pass which directions are captured. Each mark reads the direction it points in and springs to its new length. Closing is a separate step you trigger, so a full ring of marks is never mistaken for a confirmed scan.',
+    summary: 'Marks around a face light up in each direction you look. When the scan is confirmed they join into one ring.',
+    approach: 'You pass which directions are captured. Each mark reads the direction it points in and springs to its new length. Closing is a separate step you trigger, so a full ring of marks is never mistaken for a confirmed scan.',
     apis: ['ValuesBuilder', 'SpringCurve', 'CustomPainter', 'ClipOval'],
     performance: 'The camera preview is not rebuilt; only the ring repaints.',
     accessibility:
@@ -203,14 +198,11 @@ GestureDetector(
     category: _c,
     complexity: Complexity.intermediate,
     technique: Technique.explicit,
-    summary:
-        'The key turns, the shackle jumps free and swings aside. Locking snaps it back with a knock.',
-    approach:
-        'Opening and closing share a timeline but not a feeling: opening is a loose spring, closing accelerates and hits. A refused attempt rattles the whole lock and never opens it, even for a frame.',
+    summary: 'The key turns, the shackle jumps free and swings aside. Locking snaps it back with a knock.',
+    approach: 'Opening and closing share a timeline but not a feeling: opening is a loose spring, closing accelerates and hits. A refused attempt rattles the whole lock and never opens it, even for a frame.',
     apis: ['AnimationController', 'SpringCurve', 'CustomPainter', 'Path.arcTo'],
     performance: 'One vector drawing, still when idle.',
-    accessibility:
-        'Announces Locked or Unlocked. The open shackle shows the state without relying on colour.',
+    accessibility: 'Announces Locked or Unlocked. The open shackle shows the state without relying on colour.',
     keywords: ['lock', 'unlock', 'secure', 'vault', 'privacy', 'key'],
     hint: 'Try it with and without the key',
     knobs: const [
@@ -282,15 +274,11 @@ PadlockMorph(
     category: _c,
     complexity: Complexity.advanced,
     technique: Technique.explicit,
-    summary:
-        'Private text hides under drifting dust. Touch it and the dust is blown away from your finger.',
-    approach:
-        'Specks have no stored state: position and brightness are computed from the clock and a number. A front spreads from the touch, pushing specks ahead of it, and the content is clipped just behind it. Before that, the content is not painted at all, so no letter shapes leak through.',
+    summary: 'Private text hides under drifting dust. Touch it and the dust is blown away from your finger.',
+    approach: 'Specks have no stored state: position and brightness are computed from the clock and a number. A front spreads from the touch, pushing specks ahead of it, and the content is clipped just behind it. Before that, the content is not painted at all, so no letter shapes leak through.',
     apis: ['Canvas.drawRawPoints', 'CustomClipper', 'Ticker', 'Float32List'],
-    performance:
-        'Three draw calls per veil. The ticker stops when revealed. Limit how many are visible at once.',
-    accessibility:
-        'Hidden content is hidden from screen readers too, with a label that says how to show it.',
+    performance: 'Three draw calls per veil. The ticker stops when revealed. Limit how many are visible at once.',
+    accessibility: 'Hidden content is hidden from screen readers too, with a label that says how to show it.',
     keywords: ['blur', 'redact', 'privacy', 'hide', 'sensitive', 'telegram'],
     hint: 'Tap the hidden part',
     loops: true,

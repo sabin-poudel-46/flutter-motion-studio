@@ -2,8 +2,8 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' show PointMode;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -66,8 +66,7 @@ class WeatherScene extends StatefulWidget {
   State<WeatherScene> createState() => _WeatherSceneState();
 }
 
-class _WeatherSceneState extends State<WeatherScene>
-    with SingleTickerProviderStateMixin {
+class _WeatherSceneState extends State<WeatherScene> with MotionTickers {
   late final Ticker _ticker;
   final ValueNotifier<double> _time = ValueNotifier(0);
   double _before = 0;
@@ -239,9 +238,8 @@ class _SkyPainter extends CustomPainter {
           sun,
           (34 + i * 24) * swell,
           Paint()
-            ..color = const Color(
-              0xFFFFE9A8,
-            ).withValues(alpha: 0.13 * clear * (1 - night)),
+            ..color = const Color(0xFFFFE9A8)
+                .withValues(alpha: 0.13 * clear * (1 - night)),
         );
       }
       canvas.drawCircle(
@@ -258,9 +256,8 @@ class _SkyPainter extends CustomPainter {
           moon,
           58,
           Paint()
-            ..color = const Color(
-              0xFFF1EFDF,
-            ).withValues(alpha: 0.09 * clear * night),
+            ..color = const Color(0xFFF1EFDF)
+                .withValues(alpha: 0.09 * clear * night),
         )
         ..drawPath(
           Path.combine(
@@ -409,9 +406,8 @@ class _SkyPainter extends CustomPainter {
         Paint()
           ..strokeWidth = depth == 0 ? 1.3 : 2.1
           ..strokeCap = StrokeCap.round
-          ..color = const Color(
-            0xFFDCEBFA,
-          ).withValues(alpha: depth == 0 ? 0.42 : 0.66),
+          ..color = const Color(0xFFDCEBFA)
+              .withValues(alpha: depth == 0 ? 0.42 : 0.66),
       );
     }
     final ring = Paint()

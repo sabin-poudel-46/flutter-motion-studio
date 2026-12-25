@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/motion.dart';
 
@@ -63,8 +63,7 @@ class StampCard extends StatefulWidget {
   State<StampCard> createState() => _StampCardState();
 }
 
-class _StampCardState extends State<StampCard>
-    with SingleTickerProviderStateMixin {
+class _StampCardState extends State<StampCard> with MotionTickers {
   late final AnimationController _press =
       AnimationController(vsync: this, duration: widget.duration, value: 1)
         ..addStatusListener((s) {
