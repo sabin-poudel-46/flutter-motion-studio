@@ -16,6 +16,7 @@ class FlowProgressBar extends StatefulWidget {
     this.trackColor,
     this.showLabel = true,
     this.duration = const Duration(milliseconds: 700),
+    this.curve = MotionCurves.move,
     this.flowPeriod = const Duration(milliseconds: 1100),
     this.semanticLabel = 'Progress',
   });
@@ -40,6 +41,9 @@ class FlowProgressBar extends StatefulWidget {
 
   /// Time to reach a new value.
   final Duration duration;
+
+  /// Easing towards a new value.
+  final Curve curve;
 
   /// Time for the stripes to advance by one.
   final Duration flowPeriod;
@@ -92,7 +96,7 @@ class _FlowProgressBarState extends State<FlowProgressBar> with MotionTickers {
         builder: (context, color, _) => TweenAnimationBuilder<double>(
           tween: Tween(begin: 0, end: widget.value.clamp(0, 1)),
           duration: time,
-          curve: MotionCurves.move,
+          curve: widget.curve,
           builder: (context, t, _) => Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -101,7 +105,7 @@ class _FlowProgressBarState extends State<FlowProgressBar> with MotionTickers {
                 Align(
                   alignment: Alignment(-1 + 2 * t, 0),
                   child: _Bubble(
-                    text: '${(t * 100).round()}%',
+                    text: '${(t.clamp(0, 1) * 100).round()}%',
                     color: color!,
                     done: _done && t > 0.995,
                   ),

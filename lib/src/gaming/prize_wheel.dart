@@ -71,6 +71,9 @@ class PrizeWheel extends StatefulWidget {
 
 /// Spins a [PrizeWheel].
 class PrizeWheelState extends State<PrizeWheel> with MotionTickers {
+  /// Created by [PrizeWheel]. Reach it through a [GlobalKey].
+  PrizeWheelState();
+
   late final AnimationController _spin =
       AnimationController(vsync: this, duration: widget.duration, value: 1)
         ..addListener(_tick)

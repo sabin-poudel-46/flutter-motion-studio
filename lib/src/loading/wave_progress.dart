@@ -19,6 +19,7 @@ class WaveProgress extends StatefulWidget {
     this.textStyle,
     this.period = const Duration(milliseconds: 2200),
     this.levelDuration = const Duration(milliseconds: 1200),
+    this.curve = MotionCurves.move,
     this.showLabel = true,
   });
 
@@ -43,6 +44,9 @@ class WaveProgress extends StatefulWidget {
   /// Time to reach a new level.
   final Duration levelDuration;
 
+  /// Easing towards a new level.
+  final Curve curve;
+
   /// Whether to show the percentage.
   final bool showLabel;
 
@@ -64,8 +68,7 @@ class _WaveProgressState extends State<WaveProgress> with MotionTickers {
 
   double get _shown =>
       _from +
-      (widget.value.clamp(0, 1) - _from) *
-          MotionCurves.move.transform(_level.value);
+      (widget.value.clamp(0, 1) - _from) * widget.curve.transform(_level.value);
 
   @override
   void didChangeDependencies() {
@@ -84,7 +87,7 @@ class _WaveProgressState extends State<WaveProgress> with MotionTickers {
       _from =
           _from +
           (oldWidget.value.clamp(0, 1) - _from) *
-              MotionCurves.move.transform(_level.value);
+              oldWidget.curve.transform(_level.value);
       Motion.play(context, _level);
     }
   }

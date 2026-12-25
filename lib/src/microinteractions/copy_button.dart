@@ -18,6 +18,7 @@ class CopyButton extends StatefulWidget {
     this.resetAfter = const Duration(milliseconds: 1800),
     this.duration = const Duration(milliseconds: 480),
     this.onCopied,
+    this.onFailed,
   });
 
   /// Text placed on the clipboard.
@@ -44,6 +45,10 @@ class CopyButton extends StatefulWidget {
   /// Called once the text is on the clipboard.
   final VoidCallback? onCopied;
 
+  /// Called with the reason when the platform refuses, as a browser can. The
+  /// button then stays at rest.
+  final ValueChanged<Object>? onFailed;
+
   @override
   State<CopyButton> createState() => _CopyButtonState();
 }
@@ -52,8 +57,14 @@ class _CopyButtonState extends State<CopyButton> {
   bool _copied = false;
   Timer? _timer;
 
-  void _copy() {
-    unawaited(Clipboard.setData(ClipboardData(text: widget.text)));
+  Future<void> _copy() async {
+    try {
+      await Clipboard.setData(ClipboardData(text: widget.text));
+    } on PlatformException catch (e) {
+      if (mounted) widget.onFailed?.call(e);
+      return;
+    }
+    if (!mounted) return;
     widget.onCopied?.call();
     _timer?.cancel();
     setState(() => _copied = true);

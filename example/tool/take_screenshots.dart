@@ -18,7 +18,7 @@ const _tablet = Size(834, 1112);
 const _phone = Size(393, 852);
 
 void main() {
-  final out = Directory(env('OUT', '../docs/assets/screenshots'));
+  final out = Directory(env('OUT', '../doc/assets/screenshots'));
   final only = env('ONLY');
   setUpAll(prepare);
 

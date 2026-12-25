@@ -6,6 +6,9 @@ import '../core/motion.dart';
 
 /// Fires a [ConfettiBurst].
 class ConfettiController extends ChangeNotifier {
+  /// Creates a controller. Dispose it when you are done.
+  ConfettiController();
+
   int _shots = 0;
 
   /// Launches a new burst.

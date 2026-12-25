@@ -1329,6 +1329,12 @@ const componentProperties = <String, List<Property>>{
       'Time for the bars to grow.',
       defaultValue: 'Duration(milliseconds: 760)',
     ),
+    Property(
+      'curve',
+      'Curve',
+      'Easing of each bar.',
+      defaultValue: 'MotionCurves.enter',
+    ),
   ],
   'Daybreak': [
     Property(
@@ -1635,6 +1641,12 @@ const componentProperties = <String, List<Property>>{
       'Duration',
       'Time to travel to a new position.',
       defaultValue: 'Duration(milliseconds: 1400)',
+    ),
+    Property(
+      'curve',
+      'Curve',
+      'Easing of the way to a new position.',
+      defaultValue: 'MotionCurves.move',
     ),
     Property(
       'semanticLabel',
@@ -2212,6 +2224,12 @@ const componentProperties = <String, List<Property>>{
       defaultValue: 'Duration(milliseconds: 1100)',
     ),
     Property(
+      'curve',
+      'Curve',
+      'Easing of the drawing.',
+      defaultValue: 'MotionCurves.move',
+    ),
+    Property(
       'semanticLabel',
       'String',
       'Accessibility label.',
@@ -2348,6 +2366,12 @@ const componentProperties = <String, List<Property>>{
       'Duration',
       'Length of the entrance.',
       defaultValue: 'Duration(milliseconds: 1100)',
+    ),
+    Property(
+      'curve',
+      'Curve',
+      'Easing of each cell.',
+      defaultValue: 'Curves.easeOutBack',
     ),
     Property(
       'semanticLabel',
@@ -2865,6 +2889,11 @@ const componentProperties = <String, List<Property>>{
       'VoidCallback?',
       'Called once the text is on the clipboard.',
     ),
+    Property(
+      'onFailed',
+      'ValueChanged<Object>?',
+      'Called with the reason when the platform refuses, as a browser can. The button then stays at rest.',
+    ),
   ],
   'CountBadge': [
     Property('count', 'int', 'Number to show.', isRequired: true),
@@ -3163,6 +3192,12 @@ const componentProperties = <String, List<Property>>{
       'Duration',
       'Length of the change between plain and printed.',
       defaultValue: 'Duration(milliseconds: 1100)',
+    ),
+    Property(
+      'curve',
+      'Curve',
+      'Easing of the change.',
+      defaultValue: 'Curves.easeInOut',
     ),
   ],
   'Kaleidoscope': [
@@ -3762,6 +3797,12 @@ const componentProperties = <String, List<Property>>{
       'Length of the change.',
       defaultValue: 'Duration(milliseconds: 460)',
     ),
+    Property(
+      'curve',
+      'Curve',
+      'Easing of the scroll to the paragraph in focus.',
+      defaultValue: 'MotionCurves.move',
+    ),
   ],
   'StampCard': [
     Property('slots', 'int', 'Number of places on the card.', isRequired: true),
@@ -4274,6 +4315,12 @@ const componentProperties = <String, List<Property>>{
       defaultValue: 'Duration(milliseconds: 1500)',
     ),
     Property(
+      'curve',
+      'Curve',
+      'Easing of each word.',
+      defaultValue: 'MotionCurves.move',
+    ),
+    Property(
       'lockedLabel',
       'String',
       'Read out in place of the covered text.',
@@ -4365,6 +4412,12 @@ const componentProperties = <String, List<Property>>{
       'Duration',
       'Length of the change. Ending is quicker.',
       defaultValue: 'Duration(milliseconds: 1300)',
+    ),
+    Property(
+      'curve',
+      'Curve',
+      'Easing of the colour that pours in.',
+      defaultValue: 'MotionCurves.move',
     ),
     Property(
       'onActivated',
@@ -6884,6 +6937,12 @@ const componentProperties = <String, List<Property>>{
       defaultValue: 'Duration(milliseconds: 1500)',
     ),
     Property(
+      'curve',
+      'Curve',
+      'Easing of each tile.',
+      defaultValue: 'Curves.easeInOutSine',
+    ),
+    Property(
       'onSettled',
       'VoidCallback?',
       'Called when the last tile lies flat.',
@@ -6913,6 +6972,12 @@ const componentProperties = <String, List<Property>>{
       'Duration',
       'Time until everything is gone.',
       defaultValue: 'Duration(milliseconds: 2600)',
+    ),
+    Property(
+      'curve',
+      'Curve',
+      'Easing of the fire. Best kept without overshoot.',
+      defaultValue: 'Curves.easeInOutSine',
     ),
     Property(
       'onSettled',
@@ -7651,6 +7716,12 @@ const componentProperties = <String, List<Property>>{
       defaultValue: 'Duration(milliseconds: 1200)',
     ),
     Property(
+      'curve',
+      'Curve',
+      'Easing towards a new level.',
+      defaultValue: 'MotionCurves.move',
+    ),
+    Property(
       'showLabel',
       'bool',
       'Whether to show the percentage.',
@@ -7745,6 +7816,12 @@ const componentProperties = <String, List<Property>>{
       'Duration',
       'Time to reach a new value.',
       defaultValue: 'Duration(milliseconds: 700)',
+    ),
+    Property(
+      'curve',
+      'Curve',
+      'Easing towards a new value.',
+      defaultValue: 'MotionCurves.move',
     ),
     Property(
       'flowPeriod',

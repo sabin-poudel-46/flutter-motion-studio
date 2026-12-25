@@ -47,6 +47,9 @@ class CartFlight extends StatefulWidget {
 
 /// Launches flights. Obtain it with [CartFlight.of].
 class CartFlightState extends State<CartFlight> with MotionTickers {
+  /// Created by [CartFlight]. Reach it through a [GlobalKey].
+  CartFlightState();
+
   final List<_Flight> _flights = [];
   _CartTargetState? _target;
 

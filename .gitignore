@@ -35,3 +35,9 @@ migrate_working_dir/
 *.jks
 *.keystore
 key.properties
+
+# Golden tests
+**/failures/
+
+# Left behind if tool/check_docs.dart is interrupted
+/lib/src/doc_samples/

@@ -20,6 +20,7 @@ class TileTurn extends StatefulWidget {
     this.spread = 0.6,
     this.backColor = const Color(0xFF101418),
     this.duration = const Duration(milliseconds: 1500),
+    this.curve = Curves.easeInOutSine,
     this.onSettled,
   });
 
@@ -40,6 +41,9 @@ class TileTurn extends StatefulWidget {
 
   /// Length of the change.
   final Duration duration;
+
+  /// Easing of each tile.
+  final Curve curve;
 
   /// Called when the last tile lies flat.
   final VoidCallback? onSettled;
@@ -113,7 +117,7 @@ class _TilePainter extends CapturePainter {
           if ((u < 0.5) != front) continue;
           final up = u > 0 && u < 1;
           if (up != raised) continue;
-          final e = Curves.easeInOutSine.transform(u);
+          final e = config.curve.transform(u);
           // Folds away from the wave: the axis is square to its direction.
           final axis = away.distance < 1 ? math.pi / 4 : away.direction;
           final angle = (front ? e : e - 1) * math.pi;

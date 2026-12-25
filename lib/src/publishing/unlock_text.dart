@@ -17,6 +17,7 @@ class UnlockText extends StatelessWidget {
     this.style,
     this.coverColor,
     this.duration = const Duration(milliseconds: 1500),
+    this.curve = MotionCurves.move,
     this.lockedLabel = 'The rest is locked',
   });
 
@@ -41,6 +42,9 @@ class UnlockText extends StatelessWidget {
 
   /// Time to uncover everything.
   final Duration duration;
+
+  /// Easing of each word.
+  final Curve curve;
 
   /// Read out in place of the covered text.
   final String lockedLabel;
@@ -71,6 +75,7 @@ class UnlockText extends StatelessWidget {
                 width: box.maxWidth,
                 free: open,
                 t: t,
+                curve: curve,
                 cover: coverColor ?? ink.withValues(alpha: ink.a * 0.16),
               ),
             ),
@@ -108,11 +113,13 @@ class _Covered extends StatefulWidget {
     required this.width,
     required this.free,
     required this.t,
+    required this.curve,
     required this.cover,
   });
 
   final String text;
   final TextStyle style;
+  final Curve curve;
   final TextScaler scaler;
   final TextDirection direction;
   final double width;
@@ -176,15 +183,22 @@ class _CoveredState extends State<_Covered> {
   @override
   Widget build(BuildContext context) => CustomPaint(
     size: _painter!.size,
-    painter: _CoverPainter(_painter!, _words, widget.t, widget.cover),
+    painter: _CoverPainter(
+      _painter!,
+      _words,
+      widget.t,
+      widget.curve,
+      widget.cover,
+    ),
   );
 }
 
 class _CoverPainter extends CustomPainter {
-  _CoverPainter(this.text, this.words, this.t, this.color);
+  _CoverPainter(this.text, this.words, this.t, this.curve, this.color);
   final TextPainter text;
   final List<Rect> words;
   final double t;
+  final Curve curve;
   final Color color;
 
   @override
@@ -198,9 +212,7 @@ class _CoverPainter extends CustomPainter {
     const each = 0.28;
     for (final (i, r) in words.indexed) {
       final from = (1 - each) * i / words.length;
-      final own = MotionCurves.move.transform(
-        ((t - from) / each).clamp(0.0, 1.0),
-      );
+      final own = curve.transform(((t - from) / each).clamp(0.0, 1.0));
       if (own >= 1) continue;
       final left = r.left + r.width * own;
       hidden.addRect(

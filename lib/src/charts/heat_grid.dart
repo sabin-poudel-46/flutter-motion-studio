@@ -21,6 +21,7 @@ class HeatGrid extends StatefulWidget {
     this.emptyColor,
     this.onInspect,
     this.duration = const Duration(milliseconds: 1100),
+    this.curve = Curves.easeOutBack,
     this.semanticLabel = 'Activity',
   }) : assert(rows > 0);
 
@@ -50,6 +51,9 @@ class HeatGrid extends StatefulWidget {
 
   /// Length of the entrance.
   final Duration duration;
+
+  /// Easing of each cell.
+  final Curve curve;
 
   /// Accessibility label.
   final String semanticLabel;
@@ -196,7 +200,7 @@ class _HeatPainter extends CustomPainter {
         Rect.fromLTWH((i ~/ rows) * pitch, (i % rows) * pitch, cell, cell);
     for (var i = 0; i < values.length; i++) {
       final wave = (i ~/ rows + i % rows) / span * 0.62;
-      final t = Curves.easeOutBack.transform(
+      final t = config.curve.transform(
         ((enter.value - wave) / 0.38).clamp(0.0, 1.0),
       );
       final tint = ((enter.value - wave - 0.08) / 0.3).clamp(0.0, 1.0);

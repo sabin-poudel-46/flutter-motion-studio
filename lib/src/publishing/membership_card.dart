@@ -18,6 +18,7 @@ class MembershipCard extends StatelessWidget {
     this.accentColor = const Color(0xFFF0B95B),
     this.width = 300,
     this.duration = const Duration(milliseconds: 1300),
+    this.curve = MotionCurves.move,
     this.onActivated,
   });
 
@@ -45,6 +46,9 @@ class MembershipCard extends StatelessWidget {
   /// Length of the change. Ending is quicker.
   final Duration duration;
 
+  /// Easing of the colour that pours in.
+  final Curve curve;
+
   /// Called when the card has filled.
   final VoidCallback? onActivated;
 
@@ -65,7 +69,7 @@ class MembershipCard extends StatelessWidget {
           if (active) Motion.report(onActivated);
         },
         builder: (context, t, _) {
-          final pour = MotionCurves.move.transform((t / 0.72).clamp(0, 1));
+          final pour = curve.transform((t / 0.72).clamp(0, 1));
           // Text turns light as the colour passes under it.
           Color ink(double from) => Color.lerp(
             scheme.onSurface,

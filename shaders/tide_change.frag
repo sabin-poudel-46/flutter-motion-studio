@@ -72,47 +72,47 @@ void main() {
 
   float behind = smoothstep(-px, px, back);
   float inside = smoothstep(-px, px, depth);
+  // One way out of main: several break the build on Windows.
   if (behind <= 0.0 && inside <= 0.0) {
     fragColor = vec4(0.0);
-    return;
+  } else {
+    // Seen through the water everything sways, most near the surface. It clears
+    // as the water settles.
+    float calm = 1.0 - smoothstep(0.62, 1.0, uProgress);
+    float d = max(depth, 0.0);
+    float sway = calm * (0.35 + exp(-d * 3.0));
+    vec2 shift = vec2(sin(p.y * 15.0 + uTime * 3.1) + 0.6 * sin(p.y * 31.0 - uTime * 4.3),
+                      cos(p.x * 13.0 + uTime * 2.7)) * 0.011 * sway;
+    // The surface is a lens: it magnifies a narrow strip below it.
+    shift.y -= 0.075 * exp(-d * 17.0) * calm;
+    vec3 c = child(uv + shift * unit / uSize).rgb;
+    float thick = calm * (0.62 * (1.0 - exp(-d * 2.4)) + 0.16);
+    c = mix(c, uWater, clamp(thick, 0.0, 0.9));
+    c += uFoam * caustic(p * 7.5) * calm * 0.34 * exp(-d * 1.1);
+
+    // Bubbles are carried up with it.
+    for (int i = 0; i < 2; i++) {
+      float s = 7.0 + float(i) * 6.0;
+      vec2 q = vec2(p.x * s, p.y * s + uTime * (1.7 + float(i)));
+      vec2 cell = floor(q);
+      float own = hash(cell + float(i) * 31.0);
+      vec2 o = fract(q) - 0.5 - vec2(0.28 * sin(uTime * 2.0 + own * 40.0), 0.2 * (own - 0.5));
+      float r = 0.05 + 0.13 * fract(own * 7.0);
+      float b = length(o);
+      float ring_ = smoothstep(0.05, 0.0, abs(b - r)) * 0.55 + smoothstep(r * 0.5, 0.0, length(o + r * 0.38)) * 0.8;
+      c += uFoam * ring_ * step(0.7, own) * calm * smoothstep(0.02, 0.14, depth);
+    }
+
+    // Foam and a bright meniscus along the edge.
+    float froth = noise(vec2(p.x * 26.0 + uTime * 1.2, p.y * 26.0)) * 0.6 + noise(p * 61.0) * 0.4;
+    float line = smoothstep(0.011, 0.003, depth);
+    float spill = smoothstep(0.05, 0.0, depth) * smoothstep(0.42, 0.66, froth);
+    c = mix(c, uFoam, clamp(line + spill * 0.8, 0.0, 1.0));
+
+    // The wave behind is only a strip of darker water.
+    vec3 rear = mix(uWater, uFoam, 0.2 + 0.35 * smoothstep(0.012, 0.0, back));
+    vec3 color = mix(rear, c, inside);
+    float cover = max(inside, behind * 0.86);
+    fragColor = vec4(clamp(color, 0.0, 1.0) * cover, cover);
   }
-
-  // Seen through the water everything sways, most near the surface. It clears
-  // as the water settles.
-  float calm = 1.0 - smoothstep(0.62, 1.0, uProgress);
-  float d = max(depth, 0.0);
-  float sway = calm * (0.35 + exp(-d * 3.0));
-  vec2 shift = vec2(sin(p.y * 15.0 + uTime * 3.1) + 0.6 * sin(p.y * 31.0 - uTime * 4.3),
-                    cos(p.x * 13.0 + uTime * 2.7)) * 0.011 * sway;
-  // The surface is a lens: it magnifies a narrow strip below it.
-  shift.y -= 0.075 * exp(-d * 17.0) * calm;
-  vec3 c = child(uv + shift * unit / uSize).rgb;
-  float thick = calm * (0.62 * (1.0 - exp(-d * 2.4)) + 0.16);
-  c = mix(c, uWater, clamp(thick, 0.0, 0.9));
-  c += uFoam * caustic(p * 7.5) * calm * 0.34 * exp(-d * 1.1);
-
-  // Bubbles are carried up with it.
-  for (int i = 0; i < 2; i++) {
-    float s = 7.0 + float(i) * 6.0;
-    vec2 q = vec2(p.x * s, p.y * s + uTime * (1.7 + float(i)));
-    vec2 cell = floor(q);
-    float own = hash(cell + float(i) * 31.0);
-    vec2 o = fract(q) - 0.5 - vec2(0.28 * sin(uTime * 2.0 + own * 40.0), 0.2 * (own - 0.5));
-    float r = 0.05 + 0.13 * fract(own * 7.0);
-    float b = length(o);
-    float ring_ = smoothstep(0.05, 0.0, abs(b - r)) * 0.55 + smoothstep(r * 0.5, 0.0, length(o + r * 0.38)) * 0.8;
-    c += uFoam * ring_ * step(0.7, own) * calm * smoothstep(0.02, 0.14, depth);
-  }
-
-  // Foam and a bright meniscus along the edge.
-  float froth = noise(vec2(p.x * 26.0 + uTime * 1.2, p.y * 26.0)) * 0.6 + noise(p * 61.0) * 0.4;
-  float line = smoothstep(0.011, 0.003, depth);
-  float spill = smoothstep(0.05, 0.0, depth) * smoothstep(0.42, 0.66, froth);
-  c = mix(c, uFoam, clamp(line + spill * 0.8, 0.0, 1.0));
-
-  // The wave behind is only a strip of darker water.
-  vec3 rear = mix(uWater, uFoam, 0.2 + 0.35 * smoothstep(0.012, 0.0, back));
-  vec3 color = mix(rear, c, inside);
-  float cover = max(inside, behind * 0.86);
-  fragColor = vec4(clamp(color, 0.0, 1.0) * cover, cover);
 }

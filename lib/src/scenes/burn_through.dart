@@ -18,6 +18,7 @@ class BurnThrough extends StatefulWidget {
     this.origin = Alignment.center,
     this.emberColor = const Color(0xFFFF7A2B),
     this.duration = const Duration(milliseconds: 2600),
+    this.curve = Curves.easeInOutSine,
     this.onSettled,
   });
 
@@ -32,6 +33,9 @@ class BurnThrough extends StatefulWidget {
 
   /// Time until everything is gone.
   final Duration duration;
+
+  /// Easing of the fire. Best kept without overshoot.
+  final Curve curve;
 
   /// Called when the old scene is gone.
   final VoidCallback? onSettled;
@@ -69,7 +73,7 @@ class _BurnThroughState extends ChangeoverState<BurnThrough> {
     return reach;
   }
 
-  double get _progress => Curves.easeInOutSine.transform(change.value);
+  double get _progress => widget.curve.transform(change.value);
 
   @override
   Widget wrapLeaving(Widget child) => ShaderEffect(

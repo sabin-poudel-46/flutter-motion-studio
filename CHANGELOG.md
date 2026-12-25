@@ -1,3 +1,22 @@
+## 0.5.0
+
+First release on pub.dev.
+
+- **Breaking**: needs Flutter 3.47, and uses `material_ui` in place of
+  `package:flutter/material.dart`, which Flutter 3.50 deprecated. Apps have to
+  import `material_ui` too, or components cannot see their theme. See
+  [Flutter's guide](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui).
+- New: `MotionScope` pauses, resumes, slows, speeds up or delays every component
+  below it. `MotionTickers` lets your own widgets take part.
+- New: a `curve` for `BurnThrough`, `FlowProgressBar`, `FocusParagraphs`,
+  `HalftonePicture`, `HeatGrid`, `MembershipCard`, `PollBars`, `SunArc`,
+  `TileTurn`, `TrendChart`, `UnlockText` and `WaveProgress`.
+- Fixed: `CopyButton` said that it had copied, and threw, when a browser refused
+  the clipboard. It now stays at rest and calls the new `onFailed`.
+- Fixed: two shaders returned early, which can break the build on Windows.
+- Every component is now also tested paused, at a tenth and at six times its
+  speed, and from right to left.
+
 ## 0.4.0
 
 - 38 motion graphics in eleven new categories: generative, fluid, particles,

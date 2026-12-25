@@ -1,17 +1,18 @@
 name: flutter_motion_studio
 description: >-
-  206 configurable Flutter animations: interface motion for auth, commerce,
-  charts, chat and reading, plus shader, particle and 3D motion graphics.
-  Interruptible, accessible and dependency-free.
-version: 0.4.0
+  206 animated widgets and routes for apps, from sign-in, charts and chat to
+  shaders, particles and 3D. Customizable, interruptible, accessible and tested.
+version: 0.5.0
 homepage: https://github.com/sabin-poudel-46/flutter-motion-studio
 repository: https://github.com/sabin-poudel-46/flutter-motion-studio
 issue_tracker: https://github.com/sabin-poudel-46/flutter-motion-studio/issues
+documentation: https://github.com/sabin-poudel-46/flutter-motion-studio/blob/main/doc/animations/README.md
 topics:
   - animation
   - ui
   - widget
   - transitions
+  - shader
 
 environment:
   sdk: ^3.13.0
@@ -28,8 +29,20 @@ dev_dependencies:
     sdk: flutter
 
 screenshots:
-  - description: The showcase application
-    path: docs/assets/screenshots/home-light.png
+  - description: The showcase app, with every component, live controls and code
+    path: doc/assets/screenshots/home-light.png
+  - description: TitleSequence, a composition of moving type
+    path: doc/assets/animations/compositions/title-sequence.gif
+  - description: AuthModeMorph, sign-in turning into sign-up
+    path: doc/assets/animations/authentication/signup-transition.gif
+  - description: MorphChart, one set of data changing its shape
+    path: doc/assets/animations/charts/morph-chart.gif
+  - description: DayNightToggle
+    path: doc/assets/animations/settings/day-night-toggle.gif
+  - description: LikeButton
+    path: doc/assets/animations/microinteractions/like-button.gif
+  - description: Tuning a component in the showcase and copying its code
+    path: doc/assets/screenshots/detail-dark.png
 
 flutter:
   shaders:

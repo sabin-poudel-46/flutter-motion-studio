@@ -21,6 +21,7 @@ class PollBars extends StatelessWidget {
     this.color,
     this.backgroundColor,
     this.duration = const Duration(milliseconds: 760),
+    this.curve = MotionCurves.enter,
   });
 
   /// Answers.
@@ -56,6 +57,9 @@ class PollBars extends StatelessWidget {
   /// Time for the bars to grow.
   final Duration duration;
 
+  /// Easing of each bar.
+  final Curve curve;
+
   @override
   Widget build(BuildContext context) {
     assert(options.length == votes.length, 'Every option needs its votes');
@@ -67,7 +71,7 @@ class PollBars extends StatelessWidget {
     return ValuesBuilder(
       values: [for (final v in votes) show && all > 0 ? v / all : 0],
       duration: Motion.duration(context, duration),
-      curve: MotionCurves.enter,
+      curve: curve,
       stagger: 0.25,
       builder: (context, shares) => Column(
         mainAxisSize: MainAxisSize.min,

@@ -18,6 +18,7 @@ class SunArc extends StatefulWidget {
     this.startLabel = 'Sunrise',
     this.endLabel = 'Sunset',
     this.duration = const Duration(milliseconds: 1400),
+    this.curve = MotionCurves.move,
     this.semanticLabel = 'Sun position',
   });
 
@@ -42,6 +43,9 @@ class SunArc extends StatefulWidget {
 
   /// Time to travel to a new position.
   final Duration duration;
+
+  /// Easing of the way to a new position.
+  final Curve curve;
 
   /// Accessibility label.
   final String semanticLabel;
@@ -99,7 +103,7 @@ class _SunArcState extends State<SunArc> {
             context,
             _dragging ? const Duration(milliseconds: 90) : widget.duration,
           ),
-          curve: _dragging ? Curves.linear : MotionCurves.move,
+          curve: _dragging ? Curves.linear : widget.curve,
           builder: (context, p, _) => SpringBuilder(
             value: _dragging ? 1 : 0,
             builder: (context, held, _) => CustomPaint(

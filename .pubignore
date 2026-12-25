@@ -36,6 +36,25 @@ migrate_working_dir/
 *.keystore
 key.properties
 
-# Not needed by apps that use the package
-docs/assets/animations/
+# Kept in the repository only. A few pictures are for the page on pub.dev.
 .github/
+.metadata
+tool/
+doc/assets/animations/*/*
+!doc/assets/animations/authentication/signup-transition.gif
+!doc/assets/animations/charts/morph-chart.gif
+!doc/assets/animations/compositions/title-sequence.gif
+!doc/assets/animations/microinteractions/like-button.gif
+!doc/assets/animations/settings/day-night-toggle.gif
+doc/assets/screenshots/*
+!doc/assets/screenshots/home-light.png
+!doc/assets/screenshots/detail-dark.png
+example/android/
+example/ios/
+example/macos/
+example/web/
+example/integration_test/
+example/test/
+example/tool/
+test/goldens/failures/
+lib/src/doc_samples/

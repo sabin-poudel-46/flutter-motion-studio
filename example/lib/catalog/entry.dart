@@ -482,7 +482,7 @@ class MotionEntry {
   /// Whether the piece can fill the whole screen.
   bool get immersive => category.isArt && fullBleed;
 
-  String get gifPath => 'docs/assets/animations/${category.name}/$id.gif';
+  String get gifPath => 'doc/assets/animations/${category.name}/$id.gif';
 
   String fullCode(KnobValues k) => [
     "import 'package:flutter_motion_studio/flutter_motion_studio.dart';",

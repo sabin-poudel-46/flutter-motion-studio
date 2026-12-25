@@ -15,4 +15,4 @@ flutter run
 | `test/` | The component matrix, the snippets and the app itself |
 | `integration_test/` | Plays every component on a real device |
 
-To add a component, see [Architecture](../docs/guides/architecture.md).
+To add a component, see [Architecture](../doc/guides/architecture.md).

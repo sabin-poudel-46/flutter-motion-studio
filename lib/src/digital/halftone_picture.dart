@@ -22,6 +22,7 @@ class HalftonePicture extends StatefulWidget {
     this.lens = 62,
     this.slip = 0.8,
     this.duration = const Duration(milliseconds: 1100),
+    this.curve = Curves.easeInOut,
   });
 
   /// The picture. Expected to fill its box and to hold still.
@@ -44,6 +45,9 @@ class HalftonePicture extends StatefulWidget {
 
   /// Length of the change between plain and printed.
   final Duration duration;
+
+  /// Easing of the change.
+  final Curve curve;
 
   @override
   State<HalftonePicture> createState() => _HalftonePictureState();
@@ -111,7 +115,7 @@ class _HalftonePictureState extends State<HalftonePicture>
       active: () => _print > 0,
       uniforms: (u, size) => u
         ..number(math.max(3, widget.dot))
-        ..number(Curves.easeInOut.transform(_print))
+        ..number(widget.curve.transform(_print))
         ..color(widget.paper)
         ..pair(_lens.dx, _lens.dy)
         ..pair(widget.lens * _open, _open > 0 ? 1 : 0)

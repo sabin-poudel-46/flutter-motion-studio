@@ -19,6 +19,7 @@ class FocusParagraphs extends StatefulWidget {
     this.dim = 0.5,
     this.anchor = 0.35,
     this.duration = const Duration(milliseconds: 460),
+    this.curve = MotionCurves.move,
   });
 
   /// The text, paragraph by paragraph.
@@ -47,6 +48,9 @@ class FocusParagraphs extends StatefulWidget {
 
   /// Length of the change.
   final Duration duration;
+
+  /// Easing of the scroll to the paragraph in focus.
+  final Curve curve;
 
   @override
   State<FocusParagraphs> createState() => _FocusParagraphsState();
@@ -81,7 +85,7 @@ class _FocusParagraphsState extends State<FocusParagraphs> {
       target,
       alignment: widget.anchor,
       duration: Motion.duration(context, widget.duration),
-      curve: MotionCurves.move,
+      curve: widget.curve,
     );
   }
 

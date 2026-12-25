@@ -22,6 +22,7 @@ class TrendChart extends StatefulWidget {
     this.color = const Color(0xFF257DE0),
     this.strokeWidth = 2.5,
     this.drawDuration = const Duration(milliseconds: 1100),
+    this.curve = MotionCurves.move,
     this.semanticLabel = 'Trend',
   });
 
@@ -55,6 +56,9 @@ class TrendChart extends StatefulWidget {
 
   /// Time to draw the line when it first appears.
   final Duration drawDuration;
+
+  /// Easing of the drawing.
+  final Curve curve;
 
   /// Accessibility label.
   final String semanticLabel;
@@ -161,6 +165,7 @@ class _TrendChartState extends State<TrendChart> with MotionTickers {
                       size: Size.fromHeight(widget.height),
                       painter: _TrendPainter(
                         draw: _draw,
+                        curve: widget.curve,
                         values: shown.sublist(0, shown.length - 2),
                         low: shown[shown.length - 2],
                         high: shown.last,
@@ -187,6 +192,7 @@ class _TrendChartState extends State<TrendChart> with MotionTickers {
 class _TrendPainter extends CustomPainter {
   _TrendPainter({
     required this.draw,
+    required this.curve,
     required this.values,
     required this.low,
     required this.high,
@@ -200,6 +206,7 @@ class _TrendPainter extends CustomPainter {
   }) : super(repaint: draw);
 
   final Animation<double> draw;
+  final Curve curve;
   final List<double> values;
   final double low;
   final double high;
@@ -232,7 +239,7 @@ class _TrendPainter extends CustomPainter {
       Offset(size.width, size.height - 0.5),
       Paint()..color = grid,
     );
-    final t = MotionCurves.move.transform(draw.value);
+    final t = curve.transform(draw.value);
     final line = Path()..moveTo(point(0).dx, point(0).dy);
     for (var i = 1; i <= last; i++) {
       final p = point(i);

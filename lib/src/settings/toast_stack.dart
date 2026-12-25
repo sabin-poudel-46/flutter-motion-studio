@@ -88,6 +88,9 @@ class ToastStack extends StatefulWidget {
 
 /// State of a [ToastStack]. Obtain it with [ToastStack.of].
 class ToastStackState extends State<ToastStack> {
+  /// Created by [ToastStack]. Reach it through a [GlobalKey].
+  ToastStackState();
+
   final List<_Entry> _entries = [];
   int _nextId = 0;
 

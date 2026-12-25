@@ -3,7 +3,7 @@
 //   flutter test tool/record_gifs.dart
 //   ONLY=like-button,otp-input flutter test tool/record_gifs.dart
 //
-// See docs/guides/recording.md.
+// See doc/guides/recording.md.
 import 'dart:io';
 import 'dart:ui' as ui;
 

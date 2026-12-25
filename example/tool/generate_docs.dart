@@ -1,4 +1,4 @@
-// Writes docs/animations and the generated parts of the README from the
+// Writes doc/animations and the generated parts of the README from the
 // catalog, so the documentation cannot drift from the app.
 //
 //   flutter test tool/generate_docs.dart
@@ -10,45 +10,59 @@ import 'package:motion_studio_showcase/catalog/properties.g.dart';
 
 const _root = '..';
 
-/// Shown in the README, two per category.
-/// Motion graphics shown first in the README.
+/// pub.dev shows the README too, where raw HTML needs whole addresses.
+const _repository = 'https://github.com/sabin-poudel-46/flutter-motion-studio';
+const _files =
+    'https://raw.githubusercontent.com/sabin-poudel-46/flutter-motion-studio/main';
+
+/// Motion graphics shown first in the README. Pick small GIFs: every visitor
+/// loads all of them.
 const _featuredArt = [
-  'daybreak',
-  'tide-change',
-  'burn-through',
   'title-sequence',
-  'knot-ribbon',
-  'northern-lights',
-  'plasma-globe',
+  'burn-through',
   'sliced-text',
+  'plasma-globe',
 ];
 
+/// The rest of the README gallery.
 const _featured = [
-  'page-curl',
-  'book-shelf',
-  'topic-bubbles',
-  'wax-seal',
   'signup-transition',
   'day-night-toggle',
-  'treasure-chest',
   'morph-chart',
-  'cart-flight',
-  'wallet-stack',
+  'treasure-chest',
   'split-flap',
   'padlock-morph',
   'reaction-picker',
-  'vinyl-player',
-  'folding-calendar',
-  'stroke-guide',
-  'water-fill',
+  'wax-seal',
   'thermostat-dial',
-  'achievement-unlock',
-  'floating-dock',
-  'liquid-pull-to-refresh',
+  'water-fill',
+  'cart-flight',
   'like-button',
-  'loading-to-success',
-  'flip-card',
 ];
+
+/// Components that keep to the clock on the wall.
+const _realTime = {'FocusDial', 'VoiceRecorder'};
+
+/// Components that the navigator runs.
+const _routes = {
+  'ArcHero',
+  'CircularRevealRoute',
+  'ContainerMorph',
+  'DragDismissRoute',
+  'ExpandableAvatar',
+  'SharedAxisRoute',
+  'showElasticSheet',
+  'showSpringDialog',
+};
+
+String _playback(MotionEntry e) {
+  const scope = '[`MotionScope`](../../guides/integration.md#playback)';
+  if (_routes.contains(e.component)) {
+    return 'The navigator runs this one, so a $scope does not reach it.';
+  }
+  return 'Pause, slow down or delay it with a $scope around it.'
+      '${_realTime.contains(e.component) ? ' It measures real time, so it ignores `speed`.' : ''}';
+}
 
 MotionEntry _entry(String id) => catalog.firstWhere((e) => e.id == id);
 
@@ -101,8 +115,8 @@ String _example(MotionEntry e, String snippets) {
         '${m[2]!.trim().split('\n').map((l) => '  ${l.trim()}\n').join()}'
         '  @override\n${m[1]} ',
   );
-  return "import 'package:material_ui/material_ui.dart';\n"
-      "import 'package:flutter_motion_studio/flutter_motion_studio.dart';\n\n"
+  return "import 'package:flutter_motion_studio/flutter_motion_studio.dart';\n"
+      "import 'package:material_ui/material_ui.dart';\n\n"
       '${source.trim()}';
 }
 
@@ -157,13 +171,17 @@ ${[for (final p in properties) '| `${p.name}` | `${_cell(p.type)}` | ${p.isRequi
 ${e.knobs.isEmpty ? '' : '\nAdjustable live in the showcase: ${e.knobs.map((k) => k.label.toLowerCase()).join(', ')}.\n'}
 ## Dependencies
 
-Flutter only. To take just this component, copy:
+Flutter and `material_ui`. To take just this component, copy:
 
 ${[for (final f in componentFiles[e.component]!) '- [`$f`](../../../$f)'].join('\n')}
 ${componentFiles[e.component]!.any((f) => f.endsWith('.frag')) ? '\nList the shader under `flutter: shaders:` in your `pubspec.yaml`.\n' : ''}
 ## Performance
 
 ${e.performance}
+
+## Playback
+
+${_playback(e)}
 
 ## Accessibility
 
@@ -235,7 +253,7 @@ String _readmeCounts() {
     final all = _in(c);
     final implicit = all.where((e) => e.technique == Technique.implicit).length;
     out.writeln(
-      '| [${c.label}](docs/animations/${c.name}/README.md) | ${all.length} | $implicit | ${all.length - implicit} |',
+      '| [${c.label}](doc/animations/${c.name}/README.md) | ${all.length} | $implicit | ${all.length - implicit} |',
     );
   }
   final implicit = _count((e) => e.technique == Technique.implicit);
@@ -252,7 +270,7 @@ String _readmeGallery(List<String> ids) {
     out.writeln('  <tr>');
     for (final e in pair) {
       out.writeln(
-        '    <td width="50%" valign="top"><a href="docs/animations/${e.category.name}/${e.id}.md"><img src="${e.gifPath}" alt="${e.name}"></a><br><b>${e.name}</b> · ${e.category.label}<br><code>${e.component}</code></td>',
+        '    <td width="50%" valign="top"><a href="$_repository/blob/main/doc/animations/${e.category.name}/${e.id}.md"><img src="$_files/${e.gifPath}" alt="${e.name}"></a><br><b>${e.name}</b> · ${e.category.label}<br><code>${e.component}</code></td>',
       );
     }
     out.writeln('  </tr>');
@@ -267,14 +285,14 @@ void main() {
     for (final e in catalog) {
       expect(File('$_root/${e.gifPath}').existsSync(), isTrue, reason: e.id);
       _write(
-        'docs/animations/${e.category.name}/${e.id}.md',
+        'doc/animations/${e.category.name}/${e.id}.md',
         _page(e, snippets),
       );
     }
     for (final c in MotionCategory.values) {
-      _write('docs/animations/${c.name}/README.md', _gallery(c));
+      _write('doc/animations/${c.name}/README.md', _gallery(c));
     }
-    _write('docs/animations/README.md', _index());
+    _write('doc/animations/README.md', _index());
 
     var readme = File('$_root/README.md').readAsStringSync();
     for (final (name, text) in [
